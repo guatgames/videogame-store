@@ -1,1 +1,13 @@
 @import "tailwindcss";
+
+:root {
+  --font-family: "Instrument Sans", sans-serif;
+  --bg-color: #121314;
+  --color-white: #EEEFF6;
+  --color-cards: #111519;
+  --bg-blue-texts: #142A45;
+  --text-blue-primary: #3688F5;
+  --text-blue-primary: #1C59A4;
+  --text-grey-primary: #9AA3AD;
+  --text-grey-secondary: #69737E;
+}
