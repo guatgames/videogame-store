@@ -12,8 +12,12 @@
     "astro": "astro"
   },
   "dependencies": {
+    "@haq/astro-ssr": "npm:@jsr/haq__astro-ssr@^0.1.5",
     "@tailwindcss/vite": "^4.3.5",
     "astro": "^7.4.14",
     "tailwindcss": "^4.3.5"
+  },
+  "allowScripts": {
+    "bcrypt@6.0.0": true
   }
 }
