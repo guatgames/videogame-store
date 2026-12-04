@@ -1,0 +1,169 @@
+---
+interface ProductCategory {
+    name: string;
+    slug: string;
+}
+
+interface ProductPlatform {
+    name: string;
+    slug: string;
+}
+
+interface Product {
+    id: string;
+    slug: string;
+    title: string;
+    categories: ProductCategory[];
+    rating: number;
+    platforms: ProductPlatform[];
+    price: number;
+    image?: string;
+}
+
+interface Props {
+    product: Product;
+}
+
+const { product } = Astro.props;
+const { title, categories, rating, platforms, price, image } = product;
+
+// Will be used in the future to gen endpoints
+const productHref = `/products/${product.slug}`;
+const categoryHref = (category: ProductCategory) =>
+    `/categories/${category.slug}`;
+const platformHref = (platform: ProductPlatform) =>
+    `/platforms/${platform.slug}`;
+
+const formattedPrice = `Q${price.toLocaleString("es-GT")}`;
+const formattedRating = rating.toFixed(1);
+const platformLabel = platforms.length === 1 ? "Plataforma" : "Plataformas";
+
+const visibleCategories = categories.slice(0, 2);
+const remainingCategories = categories.length - visibleCategories.length;
+---
+
+<article
+    class="group relative overflow-hidden border-2 border-(--border-color) bg-(--bg-color) transition-[transform] duration-10000 ease-in-out hover:-translate-y-1"
+>
+    <a
+        href={productHref}
+        class="absolute inset-0 z-0 focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-(--text-blue-primary)"
+        aria-label={`Ver detalles de ${title}`}
+    ></a>
+
+    <div class="flex aspect-square w-full items-center justify-center bg-(--color-white)">
+        {
+            image ? (
+                <img
+                    src={image}
+                    alt={title}
+                    loading="lazy"
+                    decoding="async"
+                    class="h-full w-full object-cover object-center"
+                />
+            ) : (
+                <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.5"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    class="h-14 w-14 text-[#C7CBD1]"
+                    aria-hidden="true"
+                >
+                    <rect x="3" y="4" width="18" height="16" rx="2" />
+                    <circle cx="9" cy="10" r="2" />
+                    <path d="m21 15-4.5-4.5L9 18" />
+                </svg>
+            )
+        }
+    </div>
+
+    <div class="p-5">
+        <h3 class="truncate text-[18px] font-semibold text-(--color-white) sm:text-[20px]">
+            {title}
+        </h3>
+
+        <div class="mt-2 flex items-center justify-between gap-3">
+            <div class="flex min-w-0 flex-1 flex-wrap items-center gap-1.5">
+                {
+                    visibleCategories.map((category) => (
+                        <a
+                            href={categoryHref(category)}
+                            class="relative z-10 bg-(--text-blue-thirds) px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-(--text-blue-primary) focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--text-blue-primary)"
+                        >
+                            {category.name}
+                        </a>
+                    ))
+                }
+                {
+                    remainingCategories > 0 && (
+                        <span
+                            class="bg-(--text-blue-thirds) px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-(--text-blue-primary)"
+                            aria-label={`${remainingCategories} categorías más`}
+                            title={categories
+                                .slice(2)
+                                .map((category) => category.name)
+                                .join(", ")}
+                        >
+                            +{remainingCategories}
+                        </span>
+                    )
+                }
+            </div>
+
+            <span
+                class="flex shrink-0 items-center gap-1"
+                aria-label={`Calificación: ${formattedRating} de 5`}
+            >
+                <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    viewBox="0 0 20 20"
+                    fill="var(--text-blue-primary)"
+                    class="h-3 w-3"
+                    aria-hidden="true"
+                >
+                    <path
+                        d="M10 1.5l2.6 5.27 5.82.85-4.21 4.1.99 5.79L10 14.77l-5.2 2.74.99-5.79-4.21-4.1 5.82-.85L10 1.5z"
+                    />
+                </svg>
+                <span class="text-[12px] text-(--text-blue-primary)">
+                    {formattedRating}
+                </span>
+            </span>
+        </div>
+
+        <hr class="my-4 border-0 border-t border-solid border-(--border-color)" />
+
+        <div class="flex items-end justify-between gap-4">
+            <div class="min-w-0">
+                <p class="text-[11px] text-[#7A7E85]">{platformLabel}</p>
+                <p class="mt-0.5 flex flex-wrap items-center gap-x-1 text-[12px] text-[#B0B5BD]">
+                    {
+                        platforms.map((platform, index) => (
+                            <>
+                                <a
+                                    href={platformHref(platform)}
+                                    class="relative z-10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--text-blue-primary)"
+                                >
+                                    {platform.name}
+                                </a>
+                                {index < platforms.length - 1 && (
+                                    <span aria-hidden="true" class="text-[#7A7E85]">
+                                        ,
+                                    </span>
+                                )}
+                            </>
+                        ))
+                    }
+                </p>
+            </div>
+
+            <p class="shrink-0 text-[18px] font-bold text-white sm:text-[20px]">
+                {formattedPrice}
+            </p>
+        </div>
+    </div>
+</article>
