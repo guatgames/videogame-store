@@ -43,7 +43,7 @@ const remainingCategories = categories.length - visibleCategories.length;
 ---
 
 <article
-    class="group relative overflow-hidden border-2 border-(--border-color) bg-(--bg-color) transition-[transform] duration-10000 ease-in-out hover:-translate-y-1"
+    class="group relative flex h-full flex-col overflow-hidden border-2 border-(--border-color) bg-(--bg-color) transition-[transform] duration-10000 ease-in-out hover:-translate-y-1"
 >
     <a
         href={productHref}
@@ -51,7 +51,7 @@ const remainingCategories = categories.length - visibleCategories.length;
         aria-label={`Ver detalles de ${title}`}
     ></a>
 
-    <div class="flex aspect-square w-full items-center justify-center bg-(--color-white)">
+    <div class="flex aspect-square w-full shrink-0 items-center justify-center bg-(--color-white)">
         {
             image ? (
                 <img
@@ -81,18 +81,18 @@ const remainingCategories = categories.length - visibleCategories.length;
         }
     </div>
 
-    <div class="p-5">
-        <h3 class="truncate text-[18px] font-semibold text-(--color-white) sm:text-[20px]">
+    <div class="flex flex-1 flex-col p-3 sm:p-5">
+        <h3 class="truncate text-[16px] font-semibold text-(--color-white) sm:text-[20px]">
             {title}
         </h3>
 
-        <div class="mt-2 flex items-center justify-between gap-3">
-            <div class="flex min-w-0 flex-1 flex-wrap items-center gap-1.5">
+        <div class="mt-2 flex items-center justify-between gap-2 sm:gap-3">
+            <div class="flex min-w-0 flex-1 flex-wrap items-center gap-1 sm:gap-1.5">
                 {
                     visibleCategories.map((category) => (
                         <a
                             href={categoryHref(category)}
-                            class="relative z-10 bg-(--text-blue-thirds) px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-(--text-blue-primary) focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--text-blue-primary)"
+                            class="relative z-10 bg-(--text-blue-thirds) px-1.5 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-(--text-blue-primary) sm:px-2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--text-blue-primary)"
                         >
                             {category.name}
                         </a>
@@ -101,7 +101,7 @@ const remainingCategories = categories.length - visibleCategories.length;
                 {
                     remainingCategories > 0 && (
                         <span
-                            class="bg-(--text-blue-thirds) px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-(--text-blue-primary)"
+                            class="bg-(--text-blue-thirds) px-1.5 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-(--text-blue-primary) sm:px-2"
                             aria-label={`${remainingCategories} categorías más`}
                             title={categories
                                 .slice(2)
@@ -122,25 +122,25 @@ const remainingCategories = categories.length - visibleCategories.length;
                     xmlns="http://www.w3.org/2000/svg"
                     viewBox="0 0 20 20"
                     fill="var(--text-blue-primary)"
-                    class="h-3 w-3"
+                    class="h-2.5 w-2.5 sm:h-3 sm:w-3"
                     aria-hidden="true"
                 >
                     <path
                         d="M10 1.5l2.6 5.27 5.82.85-4.21 4.1.99 5.79L10 14.77l-5.2 2.74.99-5.79-4.21-4.1 5.82-.85L10 1.5z"
                     />
                 </svg>
-                <span class="text-[12px] text-(--text-blue-primary)">
+                <span class="text-[11px] text-(--text-blue-primary) sm:text-[12px]">
                     {formattedRating}
                 </span>
             </span>
         </div>
 
-        <hr class="my-4 border-0 border-t border-solid border-(--border-color)" />
+        <hr class="my-3 border-0 border-t border-solid border-(--border-color) sm:my-4" />
 
-        <div class="flex items-end justify-between gap-4">
+        <div class="mt-auto flex items-end justify-between gap-2 sm:gap-4">
             <div class="min-w-0">
-                <p class="text-[11px] text-[#7A7E85]">{platformLabel}</p>
-                <p class="mt-0.5 flex flex-wrap items-center gap-x-1 text-[12px] text-[#B0B5BD]">
+                <p class="text-[10px] text-[#7A7E85] sm:text-[11px]">{platformLabel}</p>
+                <p class="mt-0.5 flex flex-wrap items-center gap-x-0.5 text-[11px] text-[#B0B5BD] sm:gap-x-1 sm:text-[12px]">
                     {
                         platforms.map((platform, index) => (
                             <>
@@ -161,7 +161,7 @@ const remainingCategories = categories.length - visibleCategories.length;
                 </p>
             </div>
 
-            <p class="shrink-0 text-[18px] font-bold text-white sm:text-[20px]">
+            <p class="shrink-0 whitespace-nowrap text-[16px] font-bold text-white sm:text-[20px]">
                 {formattedPrice}
             </p>
         </div>

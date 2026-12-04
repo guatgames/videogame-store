@@ -1,8 +1,122 @@
 ---
 import MainLayout from "../layout/MainLayout.astro";
+import ProductCard from "../components/ProductCard.astro";
 
+interface Product {
+    id: string;
+    slug: string;
+    title: string;
+    categories: { name: string; slug: string }[];
+    rating: number;
+    platforms: { name: string; slug: string }[];
+    price: number;
+    image?: string;
+}
+
+const featuredProducts: Product[] = [
+    {
+        id: "grand-theft-auto-vi",
+        slug: "grand-theft-auto-vi",
+        title: "Grand Theft Auto VI",
+        categories: [
+            { name: "Acción", slug: "accion" },
+            { name: "Aventura", slug: "aventura" },
+        ],
+        rating: 4.9,
+        platforms: [
+            { name: "PS5", slug: "ps5" },
+            { name: "Xbox Series X / S", slug: "xbox-series-x-s" },
+        ],
+        price: 850,
+        image: "img/videogames/gta6.png"
+     },
+    {
+        id: "grand-theft-auto-vi-limited-edition",
+        slug: "grand-theft-auto-vi-limited-edition",
+        title: "Grand Theft Auto VI Edicion Limitada",
+        categories: [
+            { name: "Limitado", slug: "limited" },
+        ],
+        rating: 2.3,
+        platforms: [
+            { name: "PS5", slug: "ps5" },
+            { name: "Xbox Series X / S", slug: "xbox-series-x-s" },
+        ],
+        price: 1700,
+        image: "img/products/gta6LimitedEdition.png"
+    },  
+    {
+        id: "play-5",
+        slug: "play-5",
+        title: "PlayStation 5",
+        categories: [
+            { name: "Consola", slug: "console" },
+        ],
+        rating: 4.9,
+        platforms: [
+            { name: "PS5", slug: "ps5" },
+        ],
+        price: 1700,
+        image: "img/products/play5.png"
+    },  
+    {
+        id: "headphones",
+        slug: "headphones",
+        title: "headphones",
+        categories: [
+            { name: "Auriculares", slug: "headphones" },
+        ],
+        rating: 4.9,
+        platforms: [
+            { name: "PS5", slug: "ps5" },
+            { name: "PS4", slug: "ps4" },
+      { name: "Xbox Seriex X/S", slug: "xbox" },
+            { name: "PC", slug: "pc" },
+        ],
+        price: 220,
+        image: "img/products/headphones.png"
+    },  
+
+];
 ---
 
-<MainLayout>
+<MainLayout
+    title="Inicio | Videogame Store"
+    description="Descubre los productos destacados de Videogame Store."
+>
+    <div class="bg-(--bg-color)">
+        <section
+            class="relative h-[320px] w-full overflow-hidden sm:h-[380px] md:h-[420px] xl:h-[480px] border-2 border-(--border-color)"
+            aria-labelledby="hero-title"
+        >
+                <img
+                    src="img/hero.png"
+                    alt="Portada de Videogame Store"
+                    class="absolute inset-0 h-full w-full object-cover object-center"
+                />
+            
+        </section>
+
+        <section
+            class="mx-auto max-w-7xl px-4 py-10 sm:px-6 sm:py-12"
+            aria-labelledby="featured-products-title"
+        >
+            <h2
+                id="featured-products-title"
+                class="mb-6 text-left text-[28px] font-bold leading-tight text-(--color-white) sm:mb-8 md:text-[32px] lg:text-[36px]"
+            >
+                Productos Destacados
+            </h2>
+
+            <div
+                class="grid grid-cols-2 gap-3 sm:gap-6 lg:grid-cols-4"
+            >
+                {
+                    featuredProducts.map((product) => (
+                        <ProductCard product={product} />
+                    ))
+                }
+            </div>
+        </section>
+    </div>
 </MainLayout>
-	
