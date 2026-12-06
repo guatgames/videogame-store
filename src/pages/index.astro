@@ -11,6 +11,7 @@ interface Product {
     platforms: { name: string; slug: string }[];
     price: number;
     image?: string;
+    type: "product" | "videogame";
 }
 
 const featuredProducts: Product[] = [
@@ -28,7 +29,8 @@ const featuredProducts: Product[] = [
             { name: "Xbox Series X / S", slug: "xbox-series-x-s" },
         ],
         price: 850,
-        image: "img/videogames/gta6.png"
+        image: "img/videogames/gta6.png",
+        type: "videogame",
      },
     {
         id: "grand-theft-auto-vi-limited-edition",
@@ -43,7 +45,8 @@ const featuredProducts: Product[] = [
             { name: "Xbox Series X / S", slug: "xbox-series-x-s" },
         ],
         price: 1700,
-        image: "img/products/gta6LimitedEdition.png"
+        image: "img/products/gta6LimitedEdition.png",
+        type: "videogame",
     },  
     {
         id: "play-5",
@@ -57,7 +60,8 @@ const featuredProducts: Product[] = [
             { name: "PS5", slug: "ps5" },
         ],
         price: 1700,
-        image: "img/products/play5.png"
+        image: "img/products/play5.png",
+        type: "product",
     },  
     {
         id: "headphones",
@@ -74,7 +78,8 @@ const featuredProducts: Product[] = [
             { name: "PC", slug: "pc" },
         ],
         price: 220,
-        image: "img/products/headphones.png"
+        image: "img/products/headphones.png",
+        type: "product",
     },  
 
 ];

@@ -9,6 +9,8 @@ interface ProductPlatform {
     slug: string;
 }
 
+type ProductType = "product" | "videogame";
+
 interface Product {
     id: string;
     slug: string;
@@ -18,17 +20,23 @@ interface Product {
     platforms: ProductPlatform[];
     price: number;
     image?: string;
+    type?: ProductType;
 }
 
 interface Props {
     product: Product;
+  // Videogame or Product, Product as default
+    type?: ProductType;
 }
 
-const { product } = Astro.props;
+const { product, type } = Astro.props;
 const { title, categories, rating, platforms, price, image } = product;
 
-// Will be used in the future to gen endpoints
-const productHref = `/products/${product.slug}`;
+const productType = type ?? product.type ?? "product";
+const productBasePath =
+    productType === "videogame" ? "/videogames" : "/products";
+
+const productHref = `${productBasePath}/${product.slug}`;
 const categoryHref = (category: ProductCategory) =>
     `/categories/${category.slug}`;
 const platformHref = (platform: ProductPlatform) =>
