@@ -1,0 +1,126 @@
+---
+import MainLayout from "../layout/MainLayout.astro";
+import FilterCategoryCard from "../components/FilterCategoryCard.astro";
+import Consoles from "../icons/products/Consoles.astro";
+import Controllers from "../icons/products/Controllers.astro";
+import Headphones from "../icons/products/Headphones.astro";
+import Keyboards from "../icons/products/Keyboards.astro";
+import Mice from "../icons/products/Mice.astro";
+import Monitors from "../icons/products/Monitors.astro";
+import Accessories from "../icons/products/Accessories.astro";
+import Collectibles from "../icons/products/Collectibles.astro";
+
+const categoryHref = (slug: string) => `/products/categories/${slug}`;
+---
+
+<MainLayout
+    title="Productos | Videogame Store"
+    description="Explora las categorías de productos de Videogame Store: consolas, mandos, auriculares, teclados, ratones, monitores, accesorios y coleccionables."
+>
+    <div class="bg-(--bg-color)">
+        <section
+            class="flex h-[160px] w-full items-center justify-center bg-(--bg-blue-texts) sm:h-[220px] md:h-[260px]"
+            aria-labelledby="products-title"
+        >
+            <h1
+                id="products-title"
+                class="px-4 text-center text-4xl font-bold leading-tight text-(--text-blue-primary) sm:text-5xl md:text-6xl"
+            >
+                Productos
+            </h1>
+        </section>
+
+        <div class="mx-auto max-w-7xl px-4 py-10 sm:px-6 sm:py-12">
+            <section aria-labelledby="categories-title">
+                <h2
+                    id="categories-title"
+                    class="mb-6 text-left text-[24px] font-bold leading-tight text-(--color-white) sm:mb-8 sm:text-[28px] md:text-[32px]"
+                >
+                    Categorías
+                </h2>
+
+                <div class="grid grid-cols-2 gap-4 lg:grid-cols-4 lg:gap-5">
+                    <FilterCategoryCard
+                        name="Consolas"
+                        href={categoryHref("consoles")}
+                        labelPosition="bottom-right"
+                        iconPosition="top-left"
+                        ariaLabel="Ver productos de la categoría Consolas"
+                    >
+                        <Consoles slot="icon" />
+                    </FilterCategoryCard>
+
+                    <FilterCategoryCard
+                        name="Mandos"
+                        href={categoryHref("controls")}
+                        labelPosition="bottom-left"
+                        iconPosition="top-right"
+                        ariaLabel="Ver productos de la categoría Mandos"
+                    >
+                        <Controllers slot="icon" />
+                    </FilterCategoryCard>
+
+                    <FilterCategoryCard
+                        name="Auriculares"
+                        href={categoryHref("headphnes")}
+                        labelPosition="top-left"
+                        iconPosition="bottom-right"
+                        ariaLabel="Ver productos de la categoría Auriculares"
+                    >
+                        <Headphones slot="icon" />
+                    </FilterCategoryCard>
+
+                    <FilterCategoryCard
+                        name="Teclados"
+                        href={categoryHref("keyboards")}
+                        labelPosition="top-right"
+                        iconPosition="bottom-left"
+                        ariaLabel="Ver productos de la categoría Teclados"
+                    >
+                        <Keyboards slot="icon" />
+                    </FilterCategoryCard>
+
+                    <FilterCategoryCard
+                        name="Ratones"
+                        href={categoryHref("mouses")}
+                        labelPosition="top-right"
+                        iconPosition="bottom-left"
+                        ariaLabel="Ver productos de la categoría Ratones"
+                    >
+                        <Mice slot="icon" />
+                    </FilterCategoryCard>
+
+                    <FilterCategoryCard
+                        name="Monitores"
+                        href={categoryHref("monitors")}
+                        labelPosition="bottom-left"
+                        iconPosition="top-right"
+                        ariaLabel="Ver productos de la categoría Monitores"
+                    >
+                        <Monitors slot="icon" />
+                    </FilterCategoryCard>
+
+                    <FilterCategoryCard
+                        name="Accesorios"
+                        href={categoryHref("accessories")}
+                        labelPosition="top-left"
+                        iconPosition="bottom-right"
+                        ariaLabel="Ver productos de la categoría Accesorios"
+                    >
+                        <Accessories slot="icon" />
+                    </FilterCategoryCard>
+
+                    <FilterCategoryCard
+                        name="Coleccionables"
+                        href={categoryHref("collectibles")}
+                        labelPosition="bottom-right"
+                        iconPosition="top-left"
+                        ariaLabel="Ver productos de la categoría Coleccionables"
+                    >
+                        <Collectibles slot="icon" />
+                    </FilterCategoryCard>
+                </div>
+            </section>
+        </div>
+    </div>
+</MainLayout>

@@ -9,8 +9,8 @@ import Family from "../icons/filters/Family.astro";
 import MagicWand from "../icons/filters/MagicWand.astro";
 import Star from "../icons/filters/Star.astro";
 
-const platformHref = (slug: string) => `/platforms/${slug}`;
-const categoryHref = (slug: string) => `/categories/${slug}`;
+const platformHref = (slug: string) => `/videogames/platforms/${slug}`;
+const categoryHref = (slug: string) => `/videogames/categories/${slug}`;
 ---
 
 <MainLayout
@@ -83,7 +83,7 @@ const categoryHref = (slug: string) => `/categories/${slug}`;
                 <div class="grid grid-cols-2 gap-4 lg:grid-cols-4 lg:gap-5">
                     <FilterCategoryCard
                         name="Deportes"
-                        href={categoryHref("deportes")}
+                        href={categoryHref("sports")}
                         labelPosition="bottom-left"
                         iconPosition="top-right"
                         ariaLabel="Ver videojuegos de la categoría Deportes"
@@ -93,7 +93,7 @@ const categoryHref = (slug: string) => `/categories/${slug}`;
 
                     <FilterCategoryCard
                         name="Familiar"
-                        href={categoryHref("familiar")}
+                        href={categoryHref("family")}
                         labelPosition="top-left"
                         iconPosition="bottom-right"
                         ariaLabel="Ver videojuegos de la categoría Familiar"
@@ -103,7 +103,7 @@ const categoryHref = (slug: string) => `/categories/${slug}`;
 
                     <FilterCategoryCard
                         name="Fantasia"
-                        href={categoryHref("fantasia")}
+                        href={categoryHref("fantasy")}
                         labelPosition="bottom-right"
                         iconPosition="top-left"
                         ariaLabel="Ver videojuegos de la categoría Fantasia"
@@ -113,7 +113,7 @@ const categoryHref = (slug: string) => `/categories/${slug}`;
 
                     <FilterCategoryCard
                         name="Plataformas"
-                        href={categoryHref("plataformas")}
+                        href={categoryHref("plataforms")}
                         labelPosition="top-right"
                         iconPosition="bottom-left"
                         ariaLabel="Ver videojuegos de la categoría Plataformas"
