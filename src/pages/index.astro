@@ -1,77 +1,9 @@
 ---
 import MainLayout from "../layout/MainLayout.astro";
 import ProductCard from "../components/ProductCard.astro";
-import type { Product } from "../types/product";
+import { getFeaturedProducts } from "../services/featured";
 
-const featuredProducts: Product[] = [
-    {
-        id: "grand-theft-auto-vi",
-        slug: "grand-theft-auto-vi",
-        title: "Grand Theft Auto VI",
-        categories: [
-            { name: "Acción", slug: "accion" },
-            { name: "Aventura", slug: "aventura" },
-        ],
-        rating: 4.9,
-        platforms: [
-            { name: "PS5", slug: "ps5" },
-            { name: "Xbox Series X / S", slug: "xbox-series-x-s" },
-        ],
-        price: 850,
-        image: "img/videogames/gta6.png",
-        type: "videogame",
-     },
-    {
-        id: "grand-theft-auto-vi-limited-edition",
-        slug: "grand-theft-auto-vi-limited-edition",
-        title: "Grand Theft Auto VI Edicion Limitada",
-        categories: [
-            { name: "Limitado", slug: "limited" },
-        ],
-        rating: 2.3,
-        platforms: [
-            { name: "PS5", slug: "ps5" },
-            { name: "Xbox Series X / S", slug: "xbox-series-x-s" },
-        ],
-        price: 1700,
-        image: "img/products/gta6LimitedEdition.png",
-        type: "videogame",
-    },  
-    {
-        id: "play-5",
-        slug: "play-5",
-        title: "PlayStation 5",
-        categories: [
-            { name: "Consola", slug: "console" },
-        ],
-        rating: 4.9,
-        platforms: [
-            { name: "PS5", slug: "ps5" },
-        ],
-        price: 1700,
-        image: "img/products/play5.png",
-        type: "product",
-    },  
-    {
-        id: "headphones",
-        slug: "headphones",
-        title: "headphones",
-        categories: [
-            { name: "Auriculares", slug: "headphones" },
-        ],
-        rating: 4.9,
-        platforms: [
-            { name: "PS5", slug: "ps5" },
-            { name: "PS4", slug: "ps4" },
-      { name: "Xbox Seriex X/S", slug: "xbox" },
-            { name: "PC", slug: "pc" },
-        ],
-        price: 220,
-        image: "img/products/headphones.png",
-        type: "product",
-    },  
-
-];
+const featuredProducts = await getFeaturedProducts();
 ---
 
 <MainLayout

@@ -1,0 +1,29 @@
+[
+  {
+    "id": "play-5",
+    "slug": "play-5",
+    "title": "PlayStation 5",
+    "categories": [{ "name": "Consola", "slug": "console" }],
+    "rating": 4.9,
+    "platforms": [{ "name": "PS5", "slug": "ps5" }],
+    "price": 1700,
+    "image": "img/products/play5.png",
+    "type": "product"
+  },
+  {
+    "id": "headphones",
+    "slug": "headphones",
+    "title": "Auriculares",
+    "categories": [{ "name": "Auriculares", "slug": "headphones" }],
+    "rating": 4.9,
+    "platforms": [
+      { "name": "PS5", "slug": "ps5" },
+      { "name": "PS4", "slug": "ps4" },
+      { "name": "Xbox Seriex X/S", "slug": "xbox" },
+      { "name": "PC", "slug": "pc" }
+    ],
+    "price": 220,
+    "image": "img/products/headphones.png",
+    "type": "product"
+  }
+]

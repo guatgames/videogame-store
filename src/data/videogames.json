@@ -1,0 +1,33 @@
+[
+  {
+    "id": "grand-theft-auto-vi",
+    "slug": "grand-theft-auto-vi",
+    "title": "Grand Theft Auto VI",
+    "categories": [
+      { "name": "Acción", "slug": "accion" },
+      { "name": "Aventura", "slug": "aventura" }
+    ],
+    "rating": 4.9,
+    "platforms": [
+      { "name": "PS5", "slug": "ps5" },
+      { "name": "Xbox Series X / S", "slug": "xbox-series-x-s" }
+    ],
+    "price": 850,
+    "image": "img/videogames/gta6.png",
+    "type": "videogame"
+  },
+  {
+    "id": "grand-theft-auto-vi-limited-edition",
+    "slug": "grand-theft-auto-vi-limited-edition",
+    "title": "Grand Theft Auto VI Edicion Limitada",
+    "categories": [{ "name": "Limitado", "slug": "limited" }],
+    "rating": 2.3,
+    "platforms": [
+      { "name": "PS5", "slug": "ps5" },
+      { "name": "Xbox Series X / S", "slug": "xbox-series-x-s" }
+    ],
+    "price": 1700,
+    "image": "img/products/gta6LimitedEdition.png",
+    "type": "videogame"
+  }
+]
