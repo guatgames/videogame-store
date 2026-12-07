@@ -1,0 +1,127 @@
+---
+import MainLayout from "../layout/MainLayout.astro";
+import FilterCategoryCard from "../components/FilterCategoryCard.astro";
+import Switch2 from "../icons/filters/Switch2.astro";
+import PlaystationFill from "../icons/filters/PlaystationFill.astro";
+import Xbox from "../icons/filters/Xbox.astro";
+import Sports from "../icons/filters/Sports.astro";
+import Family from "../icons/filters/Family.astro";
+import MagicWand from "../icons/filters/MagicWand.astro";
+import Star from "../icons/filters/Star.astro";
+
+const platformHref = (slug: string) => `/platforms/${slug}`;
+const categoryHref = (slug: string) => `/categories/${slug}`;
+---
+
+<MainLayout
+    title="Videojuegos | Videogame Store"
+    description="Explora nuestro catálogo de videojuegos por plataforma y categoría en Videogame Store. Comienza eligiendo una categoria de videojuegos de tu interes"
+>
+    <div class="bg-(--bg-color)">
+        <section
+            class="flex h-[160px] w-full items-center justify-center bg-(--bg-blue-texts) sm:h-[220px] md:h-[260px]"
+            aria-labelledby="videogames-title"
+        >
+            <h1
+                id="videogames-title"
+                class="px-4 text-center text-4xl font-bold leading-tight text-(--text-blue-primary) sm:text-5xl md:text-6xl"
+            >
+                Videojuegos
+            </h1>
+        </section>
+
+        <div class="mx-auto max-w-7xl px-4 py-10 sm:px-6 sm:py-12">
+            <section aria-labelledby="platforms-title">
+                <h2
+                    id="platforms-title"
+                    class="mb-6 text-left text-[24px] font-bold leading-tight text-(--color-white) sm:mb-8 sm:text-[28px] md:text-[32px]"
+                >
+                    Plataforma
+                </h2>
+
+                <div class="grid grid-cols-2 gap-4 sm:grid-cols-3 sm:gap-5 lg:grid-cols-4">
+                    <FilterCategoryCard
+                        name="Switch 2"
+                        href={platformHref("switch-2")}
+                        labelPosition="bottom-right"
+                        iconPosition="top-left"
+                        ariaLabel="Ver videojuegos de la plataforma Switch 2"
+                    >
+                        <Switch2 slot="icon" />
+                    </FilterCategoryCard>
+
+                    <FilterCategoryCard
+                        name="Playstation 5"
+                        href={platformHref("ps5")}
+                        labelPosition="top-left"
+                        iconPosition="bottom-right"
+                        ariaLabel="Ver videojuegos de la plataforma Playstation 5"
+                    >
+                        <PlaystationFill slot="icon" />
+                    </FilterCategoryCard>
+
+                    <FilterCategoryCard
+                        name="Xbox Series S/X"
+                        href={platformHref("xbox-series-x-s")}
+                        labelPosition="bottom-left"
+                        iconPosition="top-right"
+                        ariaLabel="Ver videojuegos de la plataforma Xbox Series S/X"
+                    >
+                        <Xbox slot="icon" />
+                    </FilterCategoryCard>
+                </div>
+            </section>
+
+            <section class="mt-10 sm:mt-14" aria-labelledby="categories-title">
+                <h2
+                    id="categories-title"
+                    class="mb-6 text-left text-[24px] font-bold leading-tight text-(--color-white) sm:mb-8 sm:text-[28px] md:text-[32px]"
+                >
+                    Categorias
+                </h2>
+
+                <div class="grid grid-cols-2 gap-4 lg:grid-cols-4 lg:gap-5">
+                    <FilterCategoryCard
+                        name="Deportes"
+                        href={categoryHref("deportes")}
+                        labelPosition="bottom-left"
+                        iconPosition="top-right"
+                        ariaLabel="Ver videojuegos de la categoría Deportes"
+                    >
+                        <Sports slot="icon" />
+                    </FilterCategoryCard>
+
+                    <FilterCategoryCard
+                        name="Familiar"
+                        href={categoryHref("familiar")}
+                        labelPosition="top-left"
+                        iconPosition="bottom-right"
+                        ariaLabel="Ver videojuegos de la categoría Familiar"
+                    >
+                        <Family slot="icon" />
+                    </FilterCategoryCard>
+
+                    <FilterCategoryCard
+                        name="Fantasia"
+                        href={categoryHref("fantasia")}
+                        labelPosition="bottom-right"
+                        iconPosition="top-left"
+                        ariaLabel="Ver videojuegos de la categoría Fantasia"
+                    >
+                        <MagicWand slot="icon" />
+                    </FilterCategoryCard>
+
+                    <FilterCategoryCard
+                        name="Plataformas"
+                        href={categoryHref("plataformas")}
+                        labelPosition="top-right"
+                        iconPosition="bottom-left"
+                        ariaLabel="Ver videojuegos de la categoría Plataformas"
+                    >
+                        <Star slot="icon" />
+                    </FilterCategoryCard>
+                </div>
+            </section>
+        </div>
+    </div>
+</MainLayout>
