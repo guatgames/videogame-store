@@ -1,11 +1,9 @@
 ---
 import Navbar from "../components/Navbar.astro";
 import Footer from "../components/Footer.astro";
+import type { LayoutProps } from "../types/layout";
 
-interface Props {
-    title?: string;
-    description?: string;
-}
+type Props = LayoutProps;
 
 const {
     title = "Videogame Store",

@@ -1,33 +1,7 @@
 ---
-interface ProductCategory {
-    name: string;
-    slug: string;
-}
+import type { ProductCardProps, ProductCategory, ProductPlatform } from "../types/product";
 
-interface ProductPlatform {
-    name: string;
-    slug: string;
-}
-
-type ProductType = "product" | "videogame";
-
-interface Product {
-    id: string;
-    slug: string;
-    title: string;
-    categories: ProductCategory[];
-    rating: number;
-    platforms: ProductPlatform[];
-    price: number;
-    image?: string;
-    type?: ProductType;
-}
-
-interface Props {
-    product: Product;
-  // Videogame or Product, Product as default
-    type?: ProductType;
-}
+type Props = ProductCardProps;
 
 const { product, type } = Astro.props;
 const { title, categories, rating, platforms, price, image } = product;

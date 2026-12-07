@@ -1,18 +1,7 @@
 ---
 import MainLayout from "../layout/MainLayout.astro";
 import ProductCard from "../components/ProductCard.astro";
-
-interface Product {
-    id: string;
-    slug: string;
-    title: string;
-    categories: { name: string; slug: string }[];
-    rating: number;
-    platforms: { name: string; slug: string }[];
-    price: number;
-    image?: string;
-    type: "product" | "videogame";
-}
+import type { Product } from "../types/product";
 
 const featuredProducts: Product[] = [
     {
