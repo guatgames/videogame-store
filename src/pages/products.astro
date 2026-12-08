@@ -10,6 +10,7 @@ import Mice from "../icons/products/Mice.astro";
 import Monitors from "../icons/products/Monitors.astro";
 import Accessories from "../icons/products/Accessories.astro";
 import Collectibles from "../icons/products/Collectibles.astro";
+import Limited from "../icons/products/Limited.astro";
 import { getProductCategories } from "../services/product-categories";
 
 const categories = await getProductCategories();
@@ -26,6 +27,7 @@ const iconMap = {
     monitors: Monitors,
     accessories: Accessories,
     collectibles: Collectibles,
+    limited: Limited,
 } as const;
 ---
 

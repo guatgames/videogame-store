@@ -15,9 +15,8 @@ import { getVideogameCategories } from "../services/videogame-categories";
 const platforms = await getVideogamePlatforms();
 const categories = await getVideogameCategories();
 
-const platformHref = (slug: string) => `/videogames/platforms/${slug}`;
-const categoryHref = (slug: string) =>
-    slug === "all" ? "/videogames/list" : `/videogames/categories/${slug}`;
+const platformHref = (slug: string) => `/videogames/list/${slug}`;
+const categoryHref = (slug: string) => `/videogames/list/${slug}`;
 
 const platformIconMap = {
     switch2: Switch2,

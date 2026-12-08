@@ -1,0 +1,36 @@
+---
+import type { GetStaticPaths } from "astro";
+import MainLayout from "../../../layout/MainLayout.astro";
+import ProductListing from "../../../components/ProductListing.astro";
+import { getVideogames } from "../../../services/videogames";
+import { getVideogameCategories } from "../../../services/videogame-categories";
+import { getVideogamePlatforms } from "../../../services/videogame-platforms";
+
+export const getStaticPaths = (async () => {
+    const categories = await getVideogameCategories();
+    const platforms = await getVideogamePlatforms();
+
+    return [...categories, ...platforms].map((filter) => ({
+        params: { slug: filter.slug },
+    }));
+}) satisfies GetStaticPaths;
+
+const videogames = await getVideogames();
+const categories = await getVideogameCategories();
+const platforms = await getVideogamePlatforms();
+---
+
+<MainLayout
+    title="Lista de Videojuegos | Videogame Store"
+    description="Explora el catálogo completo de videojuegos de Videogame Store por categoría y plataforma: deportes, familiar, fantasía, plataformas, Switch 2, PlayStation y Xbox."
+>
+    <ProductListing
+        products={videogames}
+        categories={categories}
+        platforms={platforms}
+        initialCategory={Astro.params.slug}
+        heading="Videojuegos"
+        allTitle="Todos los videojuegos"
+        emptyMessage="No se encontraron videojuegos que coincidan con tu búsqueda. Prueba con otra categoría, plataforma o término."
+    />
+</MainLayout>

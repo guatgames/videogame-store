@@ -2,38 +2,68 @@
 import ProductCard from "./ProductCard.astro";
 import FilterButton from "./FilterButton.astro";
 import FilterCarousel from "./FilterCarousel.astro";
-import type { Product, ProductCategory } from "../types/product";
+import type {
+    Product,
+    ProductCategory,
+    ProductPlatform,
+} from "../types/product";
 import type { FilterNavItem } from "../types/filter";
 
 interface Props {
     products: Product[];
     categories: FilterNavItem[];
+    platforms?: FilterNavItem[];
     initialCategory?: string;
+    heading?: string;
+    allTitle?: string;
+    emptyMessage?: string;
 }
 
 interface FilterOption {
     name: string;
     slug: string;
+    type: "category" | "platform";
 }
 
-const { products, categories, initialCategory }: Props = Astro.props;
+const {
+    products,
+    categories,
+    platforms = [],
+    initialCategory,
+    heading = "Productos",
+    allTitle = "Todos los productos",
+    emptyMessage = "No se encontraron productos que coincidan con tu búsqueda. Prueba con otra categoría o término.",
+}: Props = Astro.props;
 
-// Filters come straight from product-categories.json
-const filters: FilterOption[] = categories;
+// Filters come from the category JSON plus the platform JSON
+const categoryOptions: FilterOption[] = categories.map(
+    (category: FilterNavItem): FilterOption => ({
+        name: category.name,
+        slug: category.slug,
+        type: "category",
+    }),
+);
+const platformOptions: FilterOption[] = platforms.map(
+    (platform: FilterNavItem): FilterOption => ({
+        name: platform.name,
+        slug: platform.slug,
+        type: "platform",
+    }),
+);
+const filters: FilterOption[] = [...categoryOptions, ...platformOptions];
+
 const allFilter: FilterOption =
-    filters.find(
+    categoryOptions.find(
         (filter: FilterOption): boolean =>
             filter.name.toLowerCase() === "todos",
-    ) ?? filters[0]!;
+    ) ?? { name: "Todos", slug: "all", type: "category" };
 const allFilterSlug: string = allFilter.slug;
-const activeCategory: FilterOption =
+const activeFilter: FilterOption =
     filters.find(
         (filter: FilterOption): boolean => filter.slug === initialCategory,
     ) ?? allFilter;
 const activeTitle: string =
-    activeCategory.slug === allFilterSlug
-        ? "Todos los productos"
-        : activeCategory.name;
+    activeFilter.slug === allFilterSlug ? allTitle : activeFilter.name;
 ---
 
 <div class="bg-(--bg-color)">
@@ -45,12 +75,16 @@ const activeTitle: string =
             id="products-list-hero-title"
             class="px-4 text-center text-4xl font-bold leading-tight text-(--text-blue-primary) sm:text-5xl md:text-6xl"
         >
-            Productos
+            {heading}
         </h1>
     </section>
 
     <div class="mx-auto max-w-7xl px-4 py-10 sm:px-6 sm:py-12">
-        <section aria-labelledby="products-list-title" data-show-all={allFilterSlug}>
+        <section
+            aria-labelledby="products-list-title"
+            data-show-all={allFilterSlug}
+            data-all-title={allTitle}
+        >
             <div class="flex flex-wrap items-center gap-3 lg:flex-nowrap">
                 <svg
                     xmlns="http://www.w3.org/2000/svg"
@@ -87,11 +121,13 @@ const activeTitle: string =
                     className="order-3 w-full lg:order-2 lg:w-auto lg:flex-1"
                 >
                     {
-                        filters.map((category: FilterOption) => (
+                        filters.map((filter: FilterOption) => (
                             <FilterButton
-                                name={category.name}
-                                slug={category.slug}
-                                active={category.slug === activeCategory.slug}
+                                name={filter.name}
+                                slug={filter.slug}
+                                filterType={filter.type}
+                                active={filter.slug === activeFilter.slug &&
+                                    filter.type === activeFilter.type}
                             />
                         ))
                     }
@@ -113,22 +149,37 @@ const activeTitle: string =
             >
                 {
                     products.map((product: Product) => {
-                        const matchesInitialCategory: boolean =
-                            activeCategory.slug === allFilterSlug ||
-                            product.categories.some(
-                                (category: ProductCategory): boolean =>
-                                    category.slug === activeCategory.slug,
-                            );
+                        const matchesInitialFilter: boolean =
+                            activeFilter.slug === allFilterSlug ||
+                            (activeFilter.type === "platform"
+                                ? product.platforms.some(
+                                      (
+                                          platform: ProductPlatform,
+                                      ): boolean =>
+                                          platform.slug === activeFilter.slug,
+                                  )
+                                : product.categories.some(
+                                      (
+                                          category: ProductCategory,
+                                      ): boolean =>
+                                          category.slug === activeFilter.slug,
+                                  ));
 
                         return (
                             <div
                                 class="h-full"
-                                hidden={!matchesInitialCategory}
+                                hidden={!matchesInitialFilter}
                                 data-product-item
                                 data-categories={product.categories
                                     .map(
                                         (category: ProductCategory): string =>
                                             category.slug,
+                                    )
+                                    .join(" ")}
+                                data-platforms={product.platforms
+                                    .map(
+                                        (platform: ProductPlatform): string =>
+                                            platform.slug,
                                     )
                                     .join(" ")}
                                 data-title={product.title}
@@ -145,14 +196,15 @@ const activeTitle: string =
                 class="mt-8 hidden border border-(--border-color) bg-(--color-cards) px-6 py-12 text-center text-sm text-(--text-grey-primary)"
                 role="status"
             >
-                No se encontraron productos que coincidan con tu búsqueda.
-                Prueba con otra categoría o término.
+                {emptyMessage}
             </p>
         </section>
     </div>
 </div>
 
 <script>
+    type FilterType = "category" | "platform";
+
     // Normalize text for accent-insensitive matching
     const normalizeText = (value: string): string =>
         value
@@ -161,7 +213,7 @@ const activeTitle: string =
             .replace(/[\u0300-\u036f]/g, "")
             .trim();
 
-    const categoryButtons: HTMLButtonElement[] = Array.from(
+    const filterButtons: HTMLButtonElement[] = Array.from(
         document.querySelectorAll<HTMLButtonElement>("button[data-category]"),
     );
     const productItems: HTMLElement[] = Array.from(
@@ -175,16 +227,24 @@ const activeTitle: string =
         document.querySelector<HTMLElement>("[data-empty-state]");
     const listingSection: HTMLElement | null =
         document.querySelector<HTMLElement>("[data-show-all]");
-    const allCategorySlug: string = listingSection?.dataset.showAll ?? "";
+    const allFilterSlug: string = listingSection?.dataset.showAll ?? "";
+    const allFilterTitle: string =
+        listingSection?.dataset.allTitle ?? "Todos los productos";
 
-    const initialButton: HTMLButtonElement | undefined = categoryButtons.find(
+    const getButtonType = (button: HTMLButtonElement): FilterType =>
+        button.dataset.filterType === "platform" ? "platform" : "category";
+
+    const initialButton: HTMLButtonElement | undefined = filterButtons.find(
         (button: HTMLButtonElement): boolean =>
             button.getAttribute("aria-pressed") === "true",
     );
-    let activeCategory: string =
-        initialButton?.dataset.category ?? allCategorySlug;
+    let activeFilter: string =
+        initialButton?.dataset.category ?? allFilterSlug;
+    let activeFilterType: FilterType = initialButton
+        ? getButtonType(initialButton)
+        : "category";
 
-    // Filter by the active category and the search query
+    // Filter by the active category/platform and the search query
     const applyFilters = (): void => {
         const query: string = normalizeText(searchInput?.value ?? "");
         let visibleCount: number = 0;
@@ -193,13 +253,19 @@ const activeTitle: string =
             const categories: string[] = (item.dataset.categories ?? "")
                 .split(/\s+/)
                 .filter(Boolean);
-            const matchesCategory: boolean =
-                activeCategory === allCategorySlug ||
-                categories.includes(activeCategory);
+            const platforms: string[] = (item.dataset.platforms ?? "")
+                .split(/\s+/)
+                .filter(Boolean);
+
+            const matchesFilter: boolean =
+                activeFilter === allFilterSlug ||
+                (activeFilterType === "platform"
+                    ? platforms.includes(activeFilter)
+                    : categories.includes(activeFilter));
             const matchesSearch: boolean =
                 query.length === 0 ||
                 normalizeText(item.dataset.title ?? "").includes(query);
-            const isVisible: boolean = matchesCategory && matchesSearch;
+            const isVisible: boolean = matchesFilter && matchesSearch;
 
             item.hidden = !isVisible;
             if (isVisible) visibleCount += 1;
@@ -211,29 +277,38 @@ const activeTitle: string =
     };
 
     // Update the active pill and the dynamic heading
-    const setActiveCategory = (slug: string, name: string): void => {
-        activeCategory = slug;
+    const setActiveFilter = (
+        slug: string,
+        name: string,
+        type: FilterType,
+    ): void => {
+        activeFilter = slug;
+        activeFilterType = type;
 
-        categoryButtons.forEach((button: HTMLButtonElement): void => {
+        filterButtons.forEach((button: HTMLButtonElement): void => {
             button.setAttribute(
                 "aria-pressed",
-                String(button.dataset.category === slug),
+                String(
+                    button.dataset.category === slug &&
+                        getButtonType(button) === type,
+                ),
             );
         });
 
         if (resultsTitle) {
             resultsTitle.textContent =
-                slug === allCategorySlug ? "Todos los productos" : name;
+                slug === allFilterSlug ? allFilterTitle : name;
         }
 
         applyFilters();
     };
 
-    categoryButtons.forEach((button: HTMLButtonElement): void => {
+    filterButtons.forEach((button: HTMLButtonElement): void => {
         button.addEventListener("click", (): void => {
-            setActiveCategory(
-                button.dataset.category ?? "todos",
+            setActiveFilter(
+                button.dataset.category ?? allFilterSlug,
                 button.dataset.categoryName ?? button.textContent?.trim() ?? "",
+                getButtonType(button),
             );
         });
     });
@@ -248,7 +323,7 @@ const activeTitle: string =
     if (requestedCategory) {
         const query: string = normalizeText(requestedCategory);
         const matchedButton: HTMLButtonElement | undefined =
-            categoryButtons.find((button: HTMLButtonElement): boolean => {
+            filterButtons.find((button: HTMLButtonElement): boolean => {
                 const aliases: string[] = (button.dataset.aliases ?? "")
                     .split(/\s+/)
                     .filter(Boolean)
@@ -262,9 +337,10 @@ const activeTitle: string =
             });
 
         if (matchedButton) {
-            setActiveCategory(
-                matchedButton.dataset.category ?? "todos",
+            setActiveFilter(
+                matchedButton.dataset.category ?? allFilterSlug,
                 matchedButton.dataset.categoryName ?? "",
+                getButtonType(matchedButton),
             );
         } else {
             applyFilters();
@@ -273,10 +349,11 @@ const activeTitle: string =
         applyFilters();
     }
 
-    // Bring the preselected category into view inside the carousel
-    const activeButton: HTMLButtonElement | undefined = categoryButtons.find(
+    // Bring the preselected filter into view inside the carousel
+    const activeButton: HTMLButtonElement | undefined = filterButtons.find(
         (button: HTMLButtonElement): boolean =>
-            button.dataset.category === activeCategory,
+            button.dataset.category === activeFilter &&
+            getButtonType(button) === activeFilterType,
     );
     const activeTrack: HTMLElement | null =
         activeButton?.closest<HTMLElement>("[data-carousel-track]") ?? null;
