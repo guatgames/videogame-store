@@ -1,0 +1,309 @@
+---
+import ProductCard from "./ProductCard.astro";
+import FilterButton from "./FilterButton.astro";
+import FilterCarousel from "./FilterCarousel.astro";
+import type { Product, ProductCategory } from "../types/product";
+import type { FilterNavItem } from "../types/filter";
+
+interface Props {
+    products: Product[];
+    categories: FilterNavItem[];
+    initialCategory?: string;
+}
+
+interface FilterOption {
+    name: string;
+    slug: string;
+}
+
+const { products, categories, initialCategory }: Props = Astro.props;
+
+// Filters come straight from product-categories.json
+const filters: FilterOption[] = categories;
+const allFilter: FilterOption =
+    filters.find(
+        (filter: FilterOption): boolean =>
+            filter.name.toLowerCase() === "todos",
+    ) ?? filters[0]!;
+const allFilterSlug: string = allFilter.slug;
+const activeCategory: FilterOption =
+    filters.find(
+        (filter: FilterOption): boolean => filter.slug === initialCategory,
+    ) ?? allFilter;
+const activeTitle: string =
+    activeCategory.slug === allFilterSlug
+        ? "Todos los productos"
+        : activeCategory.name;
+---
+
+<div class="bg-(--bg-color)">
+    <section
+        class="flex h-[160px] w-full items-center justify-center bg-(--bg-blue-texts) sm:h-[220px] md:h-[260px]"
+        aria-labelledby="products-list-hero-title"
+    >
+        <h1
+            id="products-list-hero-title"
+            class="px-4 text-center text-4xl font-bold leading-tight text-(--text-blue-primary) sm:text-5xl md:text-6xl"
+        >
+            Productos
+        </h1>
+    </section>
+
+    <div class="mx-auto max-w-7xl px-4 py-10 sm:px-6 sm:py-12">
+        <section aria-labelledby="products-list-title" data-show-all={allFilterSlug}>
+            <div class="flex flex-wrap items-center gap-3 lg:flex-nowrap">
+                <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    viewBox="0 0 24 24"
+                    fill="currentColor"
+                    class="h-5 w-5 shrink-0 text-(--color-white)"
+                    aria-hidden="true"
+                >
+                    <path d="M3 4h18l-7 8v6l-4 2v-8L3 4z" />
+                </svg>
+
+                <div class="relative min-w-0 flex-1 lg:order-3 lg:ml-auto lg:w-56 lg:flex-none xl:w-64">
+                    <label for="product-search" class="sr-only">Buscar productos</label>
+                    <input
+                        id="product-search"
+                        data-product-search
+                        type="search"
+                        placeholder="Buscar.."
+                        autocomplete="off"
+                        class="w-full border-b border-(--border-color) bg-transparent py-1.5 pr-8 text-sm text-(--color-white) placeholder:text-(--text-grey-secondary) focus:border-(--text-blue-primary) focus:outline-none"
+                    />
+                    <svg
+                        xmlns="http://www.w3.org/2000/svg"
+                        viewBox="0 0 24 24"
+                        fill="currentColor"
+                        class="pointer-events-none absolute right-0 top-1/2 h-5 w-5 -translate-y-1/2 text-(--color-white)"
+                        aria-hidden="true"
+                    >
+                        <path d="M19.6 21l-6.3-6.3q-.75.6-1.72.95T9.5 16q-2.72 0-4.61-1.89Q3 12.23 3 9.5t1.89-4.61T9.5 3t4.61 1.89T16 9.5q0 1.1-.35 2.07T14.7 13.3L21 19.6 19.6 21ZM9.5 14q1.88 0 3.19-1.31T14 9.5t-1.31-3.19T9.5 5 6.31 6.31 5 9.5t1.31 3.19T9.5 14Z" />
+                    </svg>
+                </div>
+
+                <FilterCarousel
+                    className="order-3 w-full lg:order-2 lg:w-auto lg:flex-1"
+                >
+                    {
+                        filters.map((category: FilterOption) => (
+                            <FilterButton
+                                name={category.name}
+                                slug={category.slug}
+                                active={category.slug === activeCategory.slug}
+                            />
+                        ))
+                    }
+                </FilterCarousel>
+            </div>
+
+            <h2
+                id="products-list-title"
+                data-results-title
+                aria-live="polite"
+                class="mt-8 text-left text-[22px] font-bold leading-tight text-(--color-white) sm:mt-10 sm:text-[26px] md:text-[30px]"
+            >
+                {activeTitle}
+            </h2>
+
+            <div
+                id="product-grid"
+                class="mt-4 grid grid-cols-2 gap-3 sm:mt-5 sm:gap-5 md:grid-cols-3 md:gap-6 lg:grid-cols-4"
+            >
+                {
+                    products.map((product: Product) => {
+                        const matchesInitialCategory: boolean =
+                            activeCategory.slug === allFilterSlug ||
+                            product.categories.some(
+                                (category: ProductCategory): boolean =>
+                                    category.slug === activeCategory.slug,
+                            );
+
+                        return (
+                            <div
+                                class="h-full"
+                                hidden={!matchesInitialCategory}
+                                data-product-item
+                                data-categories={product.categories
+                                    .map(
+                                        (category: ProductCategory): string =>
+                                            category.slug,
+                                    )
+                                    .join(" ")}
+                                data-title={product.title}
+                            >
+                                <ProductCard product={product} />
+                            </div>
+                        );
+                    })
+                }
+            </div>
+
+            <p
+                data-empty-state
+                class="mt-8 hidden border border-(--border-color) bg-(--color-cards) px-6 py-12 text-center text-sm text-(--text-grey-primary)"
+                role="status"
+            >
+                No se encontraron productos que coincidan con tu búsqueda.
+                Prueba con otra categoría o término.
+            </p>
+        </section>
+    </div>
+</div>
+
+<script>
+    // Normalize text for accent-insensitive matching
+    const normalizeText = (value: string): string =>
+        value
+            .toLowerCase()
+            .normalize("NFD")
+            .replace(/[\u0300-\u036f]/g, "")
+            .trim();
+
+    const categoryButtons: HTMLButtonElement[] = Array.from(
+        document.querySelectorAll<HTMLButtonElement>("button[data-category]"),
+    );
+    const productItems: HTMLElement[] = Array.from(
+        document.querySelectorAll<HTMLElement>("[data-product-item]"),
+    );
+    const searchInput: HTMLInputElement | null =
+        document.querySelector<HTMLInputElement>("[data-product-search]");
+    const resultsTitle: HTMLElement | null =
+        document.querySelector<HTMLElement>("[data-results-title]");
+    const emptyState: HTMLElement | null =
+        document.querySelector<HTMLElement>("[data-empty-state]");
+    const listingSection: HTMLElement | null =
+        document.querySelector<HTMLElement>("[data-show-all]");
+    const allCategorySlug: string = listingSection?.dataset.showAll ?? "";
+
+    const initialButton: HTMLButtonElement | undefined = categoryButtons.find(
+        (button: HTMLButtonElement): boolean =>
+            button.getAttribute("aria-pressed") === "true",
+    );
+    let activeCategory: string =
+        initialButton?.dataset.category ?? allCategorySlug;
+
+    // Filter by the active category and the search query
+    const applyFilters = (): void => {
+        const query: string = normalizeText(searchInput?.value ?? "");
+        let visibleCount: number = 0;
+
+        productItems.forEach((item: HTMLElement): void => {
+            const categories: string[] = (item.dataset.categories ?? "")
+                .split(/\s+/)
+                .filter(Boolean);
+            const matchesCategory: boolean =
+                activeCategory === allCategorySlug ||
+                categories.includes(activeCategory);
+            const matchesSearch: boolean =
+                query.length === 0 ||
+                normalizeText(item.dataset.title ?? "").includes(query);
+            const isVisible: boolean = matchesCategory && matchesSearch;
+
+            item.hidden = !isVisible;
+            if (isVisible) visibleCount += 1;
+        });
+
+        if (emptyState) {
+            emptyState.classList.toggle("hidden", visibleCount > 0);
+        }
+    };
+
+    // Update the active pill and the dynamic heading
+    const setActiveCategory = (slug: string, name: string): void => {
+        activeCategory = slug;
+
+        categoryButtons.forEach((button: HTMLButtonElement): void => {
+            button.setAttribute(
+                "aria-pressed",
+                String(button.dataset.category === slug),
+            );
+        });
+
+        if (resultsTitle) {
+            resultsTitle.textContent =
+                slug === allCategorySlug ? "Todos los productos" : name;
+        }
+
+        applyFilters();
+    };
+
+    categoryButtons.forEach((button: HTMLButtonElement): void => {
+        button.addEventListener("click", (): void => {
+            setActiveCategory(
+                button.dataset.category ?? "todos",
+                button.dataset.categoryName ?? button.textContent?.trim() ?? "",
+            );
+        });
+    });
+
+    searchInput?.addEventListener("input", applyFilters);
+
+    // Read ?categoria= on the client because the page is statically rendered
+    const requestedCategory: string | null = new URLSearchParams(
+        window.location.search,
+    ).get("categoria");
+
+    if (requestedCategory) {
+        const query: string = normalizeText(requestedCategory);
+        const matchedButton: HTMLButtonElement | undefined =
+            categoryButtons.find((button: HTMLButtonElement): boolean => {
+                const aliases: string[] = (button.dataset.aliases ?? "")
+                    .split(/\s+/)
+                    .filter(Boolean)
+                    .map(normalizeText);
+
+                return (
+                    normalizeText(button.dataset.category ?? "") === query ||
+                    normalizeText(button.dataset.categoryName ?? "") === query ||
+                    aliases.includes(query)
+                );
+            });
+
+        if (matchedButton) {
+            setActiveCategory(
+                matchedButton.dataset.category ?? "todos",
+                matchedButton.dataset.categoryName ?? "",
+            );
+        } else {
+            applyFilters();
+        }
+    } else {
+        applyFilters();
+    }
+
+    // Bring the preselected category into view inside the carousel
+    const activeButton: HTMLButtonElement | undefined = categoryButtons.find(
+        (button: HTMLButtonElement): boolean =>
+            button.dataset.category === activeCategory,
+    );
+    const activeTrack: HTMLElement | null =
+        activeButton?.closest<HTMLElement>("[data-carousel-track]") ?? null;
+
+    if (activeButton && activeTrack) {
+        const buttonRect: DOMRect = activeButton.getBoundingClientRect();
+        const trackRect: DOMRect = activeTrack.getBoundingClientRect();
+        const targetLeft: number =
+            activeTrack.scrollLeft +
+            (buttonRect.left - trackRect.left) -
+            (activeTrack.clientWidth - buttonRect.width) / 2;
+
+        activeTrack.scrollTo({
+            left: Math.max(0, targetLeft),
+            behavior: "smooth",
+        });
+    }
+
+    // Keep the shared relative icon paths working from this nested route
+    document
+        .querySelectorAll<HTMLImageElement>('img[src^="icons/"]')
+        .forEach((image: HTMLImageElement): void => {
+            const src: string | null = image.getAttribute("src");
+            if (src) image.src = `/${src}`;
+        });
+
+    const favicon: HTMLLinkElement | null =
+        document.querySelector<HTMLLinkElement>('link[rel="icon"]');
+    if (favicon) favicon.href = "/icons/logo_gaming.png";
+</script>

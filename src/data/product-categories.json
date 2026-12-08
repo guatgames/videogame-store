@@ -1,5 +1,12 @@
 [
   {
+    "name": "Todos",
+    "slug": "all",
+    "icon": "all",
+    "labelPosition": "bottom-left",
+    "iconPosition": "top-right"
+  },
+  {
     "name": "Consolas",
     "slug": "consoles",
     "icon": "consoles",
@@ -15,7 +22,7 @@
   },
   {
     "name": "Auriculares",
-    "slug": "headphnes",
+    "slug": "headphones",
     "icon": "headphones",
     "labelPosition": "top-left",
     "iconPosition": "bottom-right"
@@ -54,5 +61,12 @@
     "icon": "collectibles",
     "labelPosition": "bottom-right",
     "iconPosition": "top-left"
+  },
+  {
+    "name": "Limitado",
+    "slug": "limited",
+    "icon": "limited",
+    "labelPosition": "top-left",
+    "iconPosition": "bottom-right"
   }
 ]

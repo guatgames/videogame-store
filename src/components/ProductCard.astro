@@ -6,6 +6,15 @@ type Props = ProductCardProps;
 const { product, type } = Astro.props;
 const { title, categories, rating, platforms, price, image } = product;
 
+// Keep relative image paths working from nested routes
+const imageSrc = image
+    ? /^(?:[a-z][a-z\d+.-]*:)?\/\//i.test(image) ||
+      image.startsWith("/") ||
+      image.startsWith("data:")
+        ? image
+        : `/${image}`
+    : undefined;
+
 const productType = type ?? product.type ?? "product";
 const productBasePath =
     productType === "videogame" ? "/videogames" : "/products";
@@ -35,9 +44,9 @@ const remainingCategories = categories.length - visibleCategories.length;
 
     <div class="flex aspect-square w-full shrink-0 items-center justify-center bg-(--color-white)">
         {
-            image ? (
+            imageSrc ? (
                 <img
-                    src={image}
+                    src={imageSrc}
                     alt={title}
                     loading="lazy"
                     decoding="async"

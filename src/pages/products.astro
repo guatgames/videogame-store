@@ -1,6 +1,7 @@
 ---
 import MainLayout from "../layout/MainLayout.astro";
 import FilterCategoryCard from "../components/FilterCategoryCard.astro";
+import All from "../icons/All.astro";
 import Consoles from "../icons/products/Consoles.astro";
 import Controllers from "../icons/products/Controllers.astro";
 import Headphones from "../icons/products/Headphones.astro";
@@ -12,9 +13,11 @@ import Collectibles from "../icons/products/Collectibles.astro";
 import { getProductCategories } from "../services/product-categories";
 
 const categories = await getProductCategories();
-const categoryHref = (slug: string) => `/products/categories/${slug}`;
+const categoryHref = (slug: string) =>
+    slug === "all" ? "/products/list" : `/products/list/${slug}`;
 
 const iconMap = {
+    all: All,
     consoles: Consoles,
     controllers: Controllers,
     headphones: Headphones,

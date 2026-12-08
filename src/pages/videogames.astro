@@ -1,6 +1,7 @@
 ---
 import MainLayout from "../layout/MainLayout.astro";
 import FilterCategoryCard from "../components/FilterCategoryCard.astro";
+import All from "../icons/All.astro";
 import Switch2 from "../icons/filters/Switch2.astro";
 import PlaystationFill from "../icons/filters/PlaystationFill.astro";
 import Xbox from "../icons/filters/Xbox.astro";
@@ -15,7 +16,8 @@ const platforms = await getVideogamePlatforms();
 const categories = await getVideogameCategories();
 
 const platformHref = (slug: string) => `/videogames/platforms/${slug}`;
-const categoryHref = (slug: string) => `/videogames/categories/${slug}`;
+const categoryHref = (slug: string) =>
+    slug === "all" ? "/videogames/list" : `/videogames/categories/${slug}`;
 
 const platformIconMap = {
     switch2: Switch2,
@@ -24,6 +26,7 @@ const platformIconMap = {
 } as const;
 
 const categoryIconMap = {
+    all: All,
     sports: Sports,
     family: Family,
     "magic-wand": MagicWand,

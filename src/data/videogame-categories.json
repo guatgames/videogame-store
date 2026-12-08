@@ -1,5 +1,12 @@
 [
   {
+    "name": "Todos",
+    "slug": "all",
+    "icon": "all",
+    "labelPosition": "bottom-left",
+    "iconPosition": "top-right"
+  },
+  {
     "name": "Deportes",
     "slug": "sports",
     "icon": "sports",

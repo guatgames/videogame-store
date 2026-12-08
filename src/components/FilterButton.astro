@@ -1,0 +1,31 @@
+---
+interface Props {
+    name: string;
+    slug: string;
+    aliases?: string[];
+    active?: boolean;
+    className?: string;
+}
+
+const {
+    name,
+    slug,
+    aliases = [],
+    active = false,
+    className = "",
+} = Astro.props;
+---
+
+<button
+    type="button"
+    data-category={slug}
+    data-category-name={name}
+    data-aliases={aliases.join(" ")}
+    aria-pressed={active}
+    class:list={[
+        "shrink-0 snap-start cursor-pointer border border-(--border-color) bg-transparent px-4 py-1.5 text-xs font-semibold text-(--text-grey-primary) transition-colors hover:border-(--text-blue-primary) hover:text-(--color-white) focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--text-blue-primary) aria-pressed:border-(--text-blue-primary) aria-pressed:bg-(--text-blue-primary) aria-pressed:text-(--color-white) sm:text-sm",
+        className,
+    ]}
+>
+    {name}
+</button>

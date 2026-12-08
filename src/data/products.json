@@ -1,13 +1,30 @@
 [
   {
+    "id": "gta-vi-collector",
+    "slug": "gta-vi-collector",
+    "title": "GTA VI Coleccionista",
+    "categories": [
+      { "name": "Limitado", "slug": "limited" },
+      { "name": "Coleccionables", "slug": "collectibles" }
+    ],
+    "rating": 4.8,
+    "platforms": [
+      { "name": "PS5", "slug": "ps5" },
+      { "name": "Xbox Series X / S", "slug": "xbox-series-x-s" }
+    ],
+    "price": 1700,
+    "image": "/img/products/gta6LimitedEdition.png",
+    "type": "product"
+  },
+  {
     "id": "play-5",
     "slug": "play-5",
     "title": "PlayStation 5",
-    "categories": [{ "name": "Consola", "slug": "console" }],
+    "categories": [{ "name": "Consolas", "slug": "consoles" }],
     "rating": 4.9,
     "platforms": [{ "name": "PS5", "slug": "ps5" }],
     "price": 1700,
-    "image": "img/products/play5.png",
+    "image": "/img/products/play5.png",
     "type": "product"
   },
   {
@@ -19,11 +36,160 @@
     "platforms": [
       { "name": "PS5", "slug": "ps5" },
       { "name": "PS4", "slug": "ps4" },
-      { "name": "Xbox Seriex X/S", "slug": "xbox" },
+      { "name": "Xbox Series X / S", "slug": "xbox-series-x-s" },
       { "name": "PC", "slug": "pc" }
     ],
     "price": 220,
-    "image": "img/products/headphones.png",
+    "image": "/img/products/headphones.png",
+    "type": "product"
+  },
+  {
+    "id": "dualsense",
+    "slug": "dualsense",
+    "title": "Control DualSense",
+    "categories": [{ "name": "Mandos", "slug": "controls" }],
+    "rating": 4.8,
+    "platforms": [{ "name": "PS5", "slug": "ps5" }],
+    "price": 550,
+    "type": "product"
+  },
+  {
+    "id": "xbox-series-x",
+    "slug": "xbox-series-x",
+    "title": "Xbox Series X",
+    "categories": [{ "name": "Consolas", "slug": "consoles" }],
+    "rating": 4.7,
+    "platforms": [{ "name": "Xbox Series X / S", "slug": "xbox-series-x-s" }],
+    "price": 2500,
+    "type": "product"
+  },
+  {
+    "id": "nintendo-switch-2",
+    "slug": "nintendo-switch-2",
+    "title": "Nintendo Switch 2",
+    "categories": [{ "name": "Consolas", "slug": "consoles" }],
+    "rating": 4.8,
+    "platforms": [{ "name": "Switch 2", "slug": "switch-2" }],
+    "price": 2800,
+    "type": "product"
+  },
+  {
+    "id": "keyboard-rgb",
+    "slug": "keyboard-rgb",
+    "title": "Teclado Mecánico RGB",
+    "categories": [{ "name": "Teclados", "slug": "keyboards" }],
+    "rating": 4.6,
+    "platforms": [{ "name": "PC", "slug": "pc" }],
+    "price": 450,
+    "type": "product"
+  },
+  {
+    "id": "monitor-odyssey",
+    "slug": "monitor-odyssey",
+    "title": "Monitor Samsung Odyssey G5",
+    "categories": [{ "name": "Monitores", "slug": "monitors" }],
+    "rating": 4.7,
+    "platforms": [{ "name": "PC", "slug": "pc" }],
+    "price": 1800,
+    "type": "product"
+  },
+  {
+    "id": "mouse-logitech-g-pro",
+    "slug": "mouse-logitech-g-pro",
+    "title": "Ratón Logitech G Pro",
+    "categories": [{ "name": "Ratones", "slug": "mouses" }],
+    "rating": 4.8,
+    "platforms": [{ "name": "PC", "slug": "pc" }],
+    "price": 500,
+    "type": "product"
+  },
+  {
+    "id": "control-xbox",
+    "slug": "control-xbox",
+    "title": "Control Xbox Inalámbrico",
+    "categories": [{ "name": "Mandos", "slug": "controls" }],
+    "rating": 4.6,
+    "platforms": [
+      { "name": "Xbox Series X / S", "slug": "xbox-series-x-s" },
+      { "name": "PC", "slug": "pc" }
+    ],
+    "price": 400,
+    "type": "product"
+  },
+  {
+    "id": "keyboard-redragon",
+    "slug": "keyboard-redragon",
+    "title": "Teclado Redragon Kumara",
+    "categories": [{ "name": "Teclados", "slug": "keyboards" }],
+    "rating": 4.4,
+    "platforms": [{ "name": "PC", "slug": "pc" }],
+    "price": 250,
+    "type": "product"
+  },
+  {
+    "id": "monitor-lg-ultragear",
+    "slug": "monitor-lg-ultragear",
+    "title": "Monitor LG UltraGear",
+    "categories": [{ "name": "Monitores", "slug": "monitors" }],
+    "rating": 4.7,
+    "platforms": [{ "name": "PC", "slug": "pc" }],
+    "price": 2200,
+    "type": "product"
+  },
+  {
+    "id": "mouse-razer-deathadder",
+    "slug": "mouse-razer-deathadder",
+    "title": "Ratón Razer DeathAdder",
+    "categories": [{ "name": "Ratones", "slug": "mouses" }],
+    "rating": 4.5,
+    "platforms": [{ "name": "PC", "slug": "pc" }],
+    "price": 350,
+    "type": "product"
+  },
+  {
+    "id": "headphones-hyperx",
+    "slug": "headphones-hyperx",
+    "title": "Audífonos HyperX Cloud III",
+    "categories": [{ "name": "Auriculares", "slug": "headphones" }],
+    "rating": 4.7,
+    "platforms": [
+      { "name": "PC", "slug": "pc" },
+      { "name": "PS5", "slug": "ps5" }
+    ],
+    "price": 350,
+    "type": "product"
+  },
+  {
+    "id": "master-chief-figure",
+    "slug": "master-chief-figure",
+    "title": "Figura Coleccionable Master Chief",
+    "categories": [{ "name": "Coleccionables", "slug": "collectibles" }],
+    "rating": 4.9,
+    "platforms": [{ "name": "Xbox Series X / S", "slug": "xbox-series-x-s" }],
+    "price": 650,
+    "type": "product"
+  },
+  {
+    "id": "dualsense-charging-station",
+    "slug": "dualsense-charging-station",
+    "title": "Base de Carga DualSense",
+    "categories": [{ "name": "Accesorios", "slug": "accessories" }],
+    "rating": 4.5,
+    "platforms": [{ "name": "PS5", "slug": "ps5" }],
+    "price": 180,
+    "type": "product"
+  },
+  {
+    "id": "controller-thumb-grips",
+    "slug": "controller-thumb-grips",
+    "title": "Grips para Mando",
+    "categories": [{ "name": "Accesorios", "slug": "accessories" }],
+    "rating": 4.3,
+    "platforms": [
+      { "name": "PS5", "slug": "ps5" },
+      { "name": "Xbox Series X / S", "slug": "xbox-series-x-s" }
+    ],
+    "price": 60,
     "type": "product"
   }
 ]
