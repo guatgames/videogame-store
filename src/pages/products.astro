@@ -9,8 +9,21 @@ import Mice from "../icons/products/Mice.astro";
 import Monitors from "../icons/products/Monitors.astro";
 import Accessories from "../icons/products/Accessories.astro";
 import Collectibles from "../icons/products/Collectibles.astro";
+import { getProductCategories } from "../services/product-categories";
 
+const categories = await getProductCategories();
 const categoryHref = (slug: string) => `/products/categories/${slug}`;
+
+const iconMap = {
+    consoles: Consoles,
+    controllers: Controllers,
+    headphones: Headphones,
+    keyboards: Keyboards,
+    mice: Mice,
+    monitors: Monitors,
+    accessories: Accessories,
+    collectibles: Collectibles,
+} as const;
 ---
 
 <MainLayout
@@ -40,85 +53,22 @@ const categoryHref = (slug: string) => `/products/categories/${slug}`;
                 </h2>
 
                 <div class="grid grid-cols-2 gap-4 lg:grid-cols-4 lg:gap-5">
-                    <FilterCategoryCard
-                        name="Consolas"
-                        href={categoryHref("consoles")}
-                        labelPosition="bottom-right"
-                        iconPosition="top-left"
-                        ariaLabel="Ver productos de la categoría Consolas"
-                    >
-                        <Consoles slot="icon" />
-                    </FilterCategoryCard>
-
-                    <FilterCategoryCard
-                        name="Mandos"
-                        href={categoryHref("controls")}
-                        labelPosition="bottom-left"
-                        iconPosition="top-right"
-                        ariaLabel="Ver productos de la categoría Mandos"
-                    >
-                        <Controllers slot="icon" />
-                    </FilterCategoryCard>
-
-                    <FilterCategoryCard
-                        name="Auriculares"
-                        href={categoryHref("headphnes")}
-                        labelPosition="top-left"
-                        iconPosition="bottom-right"
-                        ariaLabel="Ver productos de la categoría Auriculares"
-                    >
-                        <Headphones slot="icon" />
-                    </FilterCategoryCard>
-
-                    <FilterCategoryCard
-                        name="Teclados"
-                        href={categoryHref("keyboards")}
-                        labelPosition="top-right"
-                        iconPosition="bottom-left"
-                        ariaLabel="Ver productos de la categoría Teclados"
-                    >
-                        <Keyboards slot="icon" />
-                    </FilterCategoryCard>
-
-                    <FilterCategoryCard
-                        name="Ratones"
-                        href={categoryHref("mouses")}
-                        labelPosition="top-right"
-                        iconPosition="bottom-left"
-                        ariaLabel="Ver productos de la categoría Ratones"
-                    >
-                        <Mice slot="icon" />
-                    </FilterCategoryCard>
-
-                    <FilterCategoryCard
-                        name="Monitores"
-                        href={categoryHref("monitors")}
-                        labelPosition="bottom-left"
-                        iconPosition="top-right"
-                        ariaLabel="Ver productos de la categoría Monitores"
-                    >
-                        <Monitors slot="icon" />
-                    </FilterCategoryCard>
-
-                    <FilterCategoryCard
-                        name="Accesorios"
-                        href={categoryHref("accessories")}
-                        labelPosition="top-left"
-                        iconPosition="bottom-right"
-                        ariaLabel="Ver productos de la categoría Accesorios"
-                    >
-                        <Accessories slot="icon" />
-                    </FilterCategoryCard>
-
-                    <FilterCategoryCard
-                        name="Coleccionables"
-                        href={categoryHref("collectibles")}
-                        labelPosition="bottom-right"
-                        iconPosition="top-left"
-                        ariaLabel="Ver productos de la categoría Coleccionables"
-                    >
-                        <Collectibles slot="icon" />
-                    </FilterCategoryCard>
+                    {
+                        categories.map((category) => {
+                            const Icon = iconMap[category.icon as keyof typeof iconMap];
+                            return (
+                                <FilterCategoryCard
+                                    name={category.name}
+                                    href={categoryHref(category.slug)}
+                                    labelPosition={category.labelPosition}
+                                    iconPosition={category.iconPosition}
+                                    ariaLabel={`Ver productos de la categoría ${category.name}`}
+                                >
+                                    {Icon && <Icon slot="icon" />}
+                                </FilterCategoryCard>
+                            );
+                        })
+                    }
                 </div>
             </section>
         </div>

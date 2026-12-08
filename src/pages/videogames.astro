@@ -8,9 +8,27 @@ import Sports from "../icons/filters/Sports.astro";
 import Family from "../icons/filters/Family.astro";
 import MagicWand from "../icons/filters/MagicWand.astro";
 import Star from "../icons/filters/Star.astro";
+import { getVideogamePlatforms } from "../services/videogame-platforms";
+import { getVideogameCategories } from "../services/videogame-categories";
+
+const platforms = await getVideogamePlatforms();
+const categories = await getVideogameCategories();
 
 const platformHref = (slug: string) => `/videogames/platforms/${slug}`;
 const categoryHref = (slug: string) => `/videogames/categories/${slug}`;
+
+const platformIconMap = {
+    switch2: Switch2,
+    playstation: PlaystationFill,
+    xbox: Xbox,
+} as const;
+
+const categoryIconMap = {
+    sports: Sports,
+    family: Family,
+    "magic-wand": MagicWand,
+    star: Star,
+} as const;
 ---
 
 <MainLayout
@@ -40,35 +58,22 @@ const categoryHref = (slug: string) => `/videogames/categories/${slug}`;
                 </h2>
 
                 <div class="grid grid-cols-2 gap-4 sm:grid-cols-3 sm:gap-5 lg:grid-cols-4">
-                    <FilterCategoryCard
-                        name="Switch 2"
-                        href={platformHref("switch-2")}
-                        labelPosition="bottom-right"
-                        iconPosition="top-left"
-                        ariaLabel="Ver videojuegos de la plataforma Switch 2"
-                    >
-                        <Switch2 slot="icon" />
-                    </FilterCategoryCard>
-
-                    <FilterCategoryCard
-                        name="Playstation 5"
-                        href={platformHref("ps5")}
-                        labelPosition="top-left"
-                        iconPosition="bottom-right"
-                        ariaLabel="Ver videojuegos de la plataforma Playstation 5"
-                    >
-                        <PlaystationFill slot="icon" />
-                    </FilterCategoryCard>
-
-                    <FilterCategoryCard
-                        name="Xbox Series S/X"
-                        href={platformHref("xbox-series-x-s")}
-                        labelPosition="bottom-left"
-                        iconPosition="top-right"
-                        ariaLabel="Ver videojuegos de la plataforma Xbox Series S/X"
-                    >
-                        <Xbox slot="icon" />
-                    </FilterCategoryCard>
+                    {
+                        platforms.map((platform) => {
+                            const Icon = platformIconMap[platform.icon as keyof typeof platformIconMap];
+                            return (
+                                <FilterCategoryCard
+                                    name={platform.name}
+                                    href={platformHref(platform.slug)}
+                                    labelPosition={platform.labelPosition}
+                                    iconPosition={platform.iconPosition}
+                                    ariaLabel={`Ver videojuegos de la plataforma ${platform.name}`}
+                                >
+                                    {Icon && <Icon slot="icon" />}
+                                </FilterCategoryCard>
+                            );
+                        })
+                    }
                 </div>
             </section>
 
@@ -81,45 +86,22 @@ const categoryHref = (slug: string) => `/videogames/categories/${slug}`;
                 </h2>
 
                 <div class="grid grid-cols-2 gap-4 lg:grid-cols-4 lg:gap-5">
-                    <FilterCategoryCard
-                        name="Deportes"
-                        href={categoryHref("sports")}
-                        labelPosition="bottom-left"
-                        iconPosition="top-right"
-                        ariaLabel="Ver videojuegos de la categoría Deportes"
-                    >
-                        <Sports slot="icon" />
-                    </FilterCategoryCard>
-
-                    <FilterCategoryCard
-                        name="Familiar"
-                        href={categoryHref("family")}
-                        labelPosition="top-left"
-                        iconPosition="bottom-right"
-                        ariaLabel="Ver videojuegos de la categoría Familiar"
-                    >
-                        <Family slot="icon" />
-                    </FilterCategoryCard>
-
-                    <FilterCategoryCard
-                        name="Fantasia"
-                        href={categoryHref("fantasy")}
-                        labelPosition="bottom-right"
-                        iconPosition="top-left"
-                        ariaLabel="Ver videojuegos de la categoría Fantasia"
-                    >
-                        <MagicWand slot="icon" />
-                    </FilterCategoryCard>
-
-                    <FilterCategoryCard
-                        name="Plataformas"
-                        href={categoryHref("plataforms")}
-                        labelPosition="top-right"
-                        iconPosition="bottom-left"
-                        ariaLabel="Ver videojuegos de la categoría Plataformas"
-                    >
-                        <Star slot="icon" />
-                    </FilterCategoryCard>
+                    {
+                        categories.map((category) => {
+                            const Icon = categoryIconMap[category.icon as keyof typeof categoryIconMap];
+                            return (
+                                <FilterCategoryCard
+                                    name={category.name}
+                                    href={categoryHref(category.slug)}
+                                    labelPosition={category.labelPosition}
+                                    iconPosition={category.iconPosition}
+                                    ariaLabel={`Ver videojuegos de la categoría ${category.name}`}
+                                >
+                                    {Icon && <Icon slot="icon" />}
+                                </FilterCategoryCard>
+                            );
+                        })
+                    }
                 </div>
             </section>
         </div>

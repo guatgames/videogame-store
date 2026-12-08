@@ -1,0 +1,30 @@
+[
+  {
+    "name": "Deportes",
+    "slug": "sports",
+    "icon": "sports",
+    "labelPosition": "bottom-left",
+    "iconPosition": "top-right"
+  },
+  {
+    "name": "Familiar",
+    "slug": "family",
+    "icon": "family",
+    "labelPosition": "top-left",
+    "iconPosition": "bottom-right"
+  },
+  {
+    "name": "Fantasia",
+    "slug": "fantasy",
+    "icon": "magic-wand",
+    "labelPosition": "bottom-right",
+    "iconPosition": "top-left"
+  },
+  {
+    "name": "Plataformas",
+    "slug": "plataforms",
+    "icon": "star",
+    "labelPosition": "top-right",
+    "iconPosition": "bottom-left"
+  }
+]

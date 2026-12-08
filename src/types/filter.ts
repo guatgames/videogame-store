@@ -7,3 +7,11 @@ export interface FilterCategoryCardProps {
   iconPosition?: FilterPosition;
   ariaLabel?: string;
 }
+
+export interface FilterNavItem {
+  name: string;
+  slug: string;
+  icon: string;
+  labelPosition?: FilterPosition;
+  iconPosition?: FilterPosition;
+}

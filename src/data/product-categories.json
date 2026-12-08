@@ -1,0 +1,58 @@
+[
+  {
+    "name": "Consolas",
+    "slug": "consoles",
+    "icon": "consoles",
+    "labelPosition": "bottom-right",
+    "iconPosition": "top-left"
+  },
+  {
+    "name": "Mandos",
+    "slug": "controls",
+    "icon": "controllers",
+    "labelPosition": "bottom-left",
+    "iconPosition": "top-right"
+  },
+  {
+    "name": "Auriculares",
+    "slug": "headphnes",
+    "icon": "headphones",
+    "labelPosition": "top-left",
+    "iconPosition": "bottom-right"
+  },
+  {
+    "name": "Teclados",
+    "slug": "keyboards",
+    "icon": "keyboards",
+    "labelPosition": "top-right",
+    "iconPosition": "bottom-left"
+  },
+  {
+    "name": "Ratones",
+    "slug": "mouses",
+    "icon": "mice",
+    "labelPosition": "top-right",
+    "iconPosition": "bottom-left"
+  },
+  {
+    "name": "Monitores",
+    "slug": "monitors",
+    "icon": "monitors",
+    "labelPosition": "bottom-left",
+    "iconPosition": "top-right"
+  },
+  {
+    "name": "Accesorios",
+    "slug": "accessories",
+    "icon": "accessories",
+    "labelPosition": "top-left",
+    "iconPosition": "bottom-right"
+  },
+  {
+    "name": "Coleccionables",
+    "slug": "collectibles",
+    "icon": "collectibles",
+    "labelPosition": "bottom-right",
+    "iconPosition": "top-left"
+  }
+]
