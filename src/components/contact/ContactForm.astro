@@ -1,0 +1,141 @@
+---
+const formId = "contact-form";
+const statusId = "contact-form-status";
+---
+
+<section
+    class="flex flex-col border border-(--border-color) bg-(--color-cards) p-5 sm:p-8"
+    aria-labelledby="contact-form-title"
+>
+    <h2 id="contact-form-title" class="sr-only">Formulario de contacto</h2>
+
+    <form
+        id={formId}
+        data-contact-form
+        aria-describedby={statusId}
+        class="flex h-full flex-col justify-between gap-8"
+    >
+        <div class="flex flex-col gap-6">
+            <div>
+                <label
+                    for="name"
+                    class="text-xl font-bold text-(--color-white) sm:text-2xl"
+                >
+                    Nombre
+                </label>
+                <input
+                    id="name"
+                    type="text"
+                    name="name"
+                    required
+                    autocomplete="name"
+                    placeholder="Angel David Alfaro Ochoa"
+                    class="w-full border-0 border-b border-(--border-color) bg-transparent py-2 text-base text-(--color-white) transition-colors placeholder:text-(--text-grey-secondary) focus:border-(--text-blue-primary) focus:outline-none sm:text-lg"
+                />
+            </div>
+
+            <div>
+                <label
+                    for="email"
+                    class="text-xl font-bold text-(--color-white) sm:text-2xl"
+                >
+                    Correo
+                </label>
+                <input
+                    id="email"
+                    type="email"
+                    name="email"
+                    required
+                    autocomplete="email"
+                    placeholder="ejemplo@gmail.com"
+                    class="w-full border-0 border-b border-(--border-color) bg-transparent py-2 text-base text-(--color-white) transition-colors placeholder:text-(--text-grey-secondary) focus:border-(--text-blue-primary) focus:outline-none sm:text-lg"
+                />
+            </div>
+
+            <div>
+                <label
+                    for="message"
+                    class="text-xl font-bold text-(--color-white) sm:text-2xl"
+                >
+                    Mensaje
+                </label>
+                <textarea
+                    id="message"
+                    name="message"
+                    rows="5"
+                    required
+                    placeholder="Mensaje!!"
+                    class="w-full border-0 border-b border-(--border-color) bg-transparent py-2 text-base text-(--color-white) transition-colors placeholder:text-(--text-grey-secondary) focus:border-(--text-blue-primary) focus:outline-none sm:text-lg"
+                ></textarea>
+            </div>
+        </div>
+
+        <div class="flex flex-col gap-4">
+            <p
+                id={statusId}
+                data-contact-form-status
+                role="status"
+                aria-live="polite"
+                class="hidden text-2x font-semibold text-(--text-blue-primary) sm:text-2xl"
+            >
+            </p>
+
+            <div class="grid grid-cols-1 gap-3 sm:grid-cols-2 sm:gap-4">
+                <button
+                    type="submit"
+                    class="w-full cursor-pointer bg-(--text-blue-primary) px-6 py-2.5 font-semibold text-(--color-white) transition-colors hover:bg-(--blue-accent) focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--text-blue-primary)"
+                >
+                    Enviar
+                </button>
+                <button
+                    type="reset"
+                    class="w-full cursor-pointer border border-(--border-color) bg-transparent px-6 py-2.5 font-semibold text-(--color-white) transition-colors hover:border-(--text-blue-primary) focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--text-blue-primary)"
+                >
+                    Cancelar
+                </button>
+            </div>
+        </div>
+    </form>
+</section>
+
+<script>
+    const forms =
+        document.querySelectorAll<HTMLFormElement>("[data-contact-form]");
+
+    forms.forEach((form) => {
+        const status = form.querySelector<HTMLParagraphElement>(
+            "[data-contact-form-status]",
+        );
+
+        if (!status) return;
+
+        // Hide the confirmation message and clear its text.
+        const clearStatus = () => {
+            status.textContent = "";
+            status.classList.add("hidden");
+        };
+
+        form.addEventListener("submit", (event) => {
+            event.preventDefault();
+
+            // Validate required fields before confirming the submission.
+            if (!form.checkValidity()) {
+                form.reportValidity();
+                return;
+            }
+
+            const nameField = form.elements.namedItem(
+                "name",
+            ) as HTMLInputElement | null;
+            const name = nameField?.value.trim() || "jugador";
+
+            // Reset first: the reset event clears any previous message.
+            form.reset();
+            status.textContent = `¡Gracias, ${name}! Tu mensaje fue enviado correctamente.`;
+            status.classList.remove("hidden");
+        });
+
+        // The Cancelar button resets values and clears the status message.
+        form.addEventListener("reset", clearStatus);
+    });
+</script>
