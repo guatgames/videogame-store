@@ -10,6 +10,11 @@ export interface ProductPlatform {
 
 export type ProductType = "product" | "videogame";
 
+export interface ProductDetailItem {
+    label: string;
+    value: string;
+}
+
 export interface Product {
     id: string;
     slug: string;
@@ -19,6 +24,12 @@ export interface Product {
     platforms: ProductPlatform[];
     price: number;
     image?: string;
+    gallery?: string[];
+    shortDescription?: string;
+    descriptionTitle?: string;
+    description?: string;
+    edition?: string;
+    details?: Record<string, string> | ProductDetailItem[];
     type?: ProductType;
 }
 

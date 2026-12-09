@@ -1,0 +1,48 @@
+---
+import type { Product, ProductType } from "../types/product";
+import ProductBreadcrumbs from "./product-details/ProductBreadcrumbs.astro";
+import ProductGallery from "./product-details/ProductGallery.astro";
+import ProductInfo from "./product-details/ProductInfo.astro";
+import ProductSummary from "./product-details/ProductSummary.astro";
+import RelatedProducts from "./product-details/RelatedProducts.astro";
+
+interface Props {
+    product: Product;
+    type: ProductType;
+    related?: Product[];
+}
+
+const { product, type, related = [] } = Astro.props;
+---
+
+<div class="bg-(--bg-color)">
+    <ProductBreadcrumbs product={product} type={type} />
+
+    <section
+        class="mx-auto max-w-7xl px-4 pb-10 pt-6 sm:px-6 sm:pb-12 sm:pt-8"
+        aria-labelledby="product-detail-title"
+    >
+        <div class="grid gap-8 lg:grid-cols-12 lg:gap-10">
+            <ProductSummary product={product} />
+            <ProductGallery product={product} />
+        </div>
+    </section>
+
+    <ProductInfo product={product} />
+
+    <RelatedProducts products={related} />
+</div>
+
+<script>
+    // Fix relative icon paths from Navbar and Footer on nested routes
+    document
+        .querySelectorAll<HTMLImageElement>('img[src^="icons/"]')
+        .forEach((image: HTMLImageElement): void => {
+            const src: string | null = image.getAttribute("src");
+            if (src) image.src = `/${src}`;
+        });
+
+    const favicon: HTMLLinkElement | null =
+        document.querySelector<HTMLLinkElement>('link[rel="icon"]');
+    if (favicon) favicon.href = "/icons/logo_gaming.png";
+</script>

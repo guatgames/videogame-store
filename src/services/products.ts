@@ -5,7 +5,7 @@ import productsData from "../data/products.json";
 const API_BASE_URL = import.meta.env.PUBLIC_API_URL;
 const RESOURCE = "/products";
 
-const products = productsData as Product[];
+const products = productsData as unknown as Product[];
 
 // Validates if the response is ok, otherwise throws an error with the status code and path
 async function fetchJson<T>(path: string): Promise<T> {

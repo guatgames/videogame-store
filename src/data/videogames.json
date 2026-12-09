@@ -4,30 +4,235 @@
     "slug": "grand-theft-auto-vi",
     "title": "Grand Theft Auto VI",
     "categories": [
-      { "name": "Acción", "slug": "accion" },
-      { "name": "Aventura", "slug": "aventura" }
+      {
+        "name": "Acción",
+        "slug": "accion"
+      },
+      {
+        "name": "Aventura",
+        "slug": "aventura"
+      }
     ],
     "rating": 4.9,
     "platforms": [
-      { "name": "PS5", "slug": "ps5" },
-      { "name": "Xbox Series X / S", "slug": "xbox-series-x-s" }
+      {
+        "name": "PS5",
+        "slug": "ps5"
+      }
     ],
     "price": 850,
-    "image": "img/videogames/gta6.png",
-    "type": "videogame"
+    "shortDescription": "Vive la historia de Jason y Lucía en el estado de Leonida, la nueva entrega de Grand Theft Auto.",
+    "descriptionTitle": "Bienvenido a Vice City",
+    "description": "Vice City, Estados Unidos. Jason y Lucía siempre han sabido que la cubierta está apilada contra ellos. Pero cuando una puntuación fácil sale mal, se encuentran en el lado más oscuro del lugar más soleado de Estados Unidos, en medio de una conspiración criminal que se extiende por el estado de Leonida. Obligados a confiar el uno en el otro más que nunca si quieren salir vivos, explorarán playas, barrios y negocios en un mundo abierto más vivo que nunca.",
+    "edition": "Estándar",
+    "details": {
+      "Desarrollador": "Rockstar Games",
+      "Distribuidora": "Rockstar Games",
+      "Género": "Acción y aventura",
+      "Lanzamiento": "2026",
+      "Jugadores": "1",
+      "Formato": "Código digital en caja física",
+      "Idioma": "Español / Inglés"
+    },
+    "type": "videogame",
+    "image": "/img/videogames/grand-theft-auto-vi-1.webp",
+    "gallery": [
+      "/img/videogames/grand-theft-auto-vi-1.webp",
+      "/img/videogames/grand-theft-auto-vi-2.webp",
+      "/img/videogames/grand-theft-auto-vi-3.webp"
+    ]
   },
   {
     "id": "grand-theft-auto-vi-limited-edition",
     "slug": "grand-theft-auto-vi-limited-edition",
-    "title": "Grand Theft Auto VI Edicion Limitada",
-    "categories": [{ "name": "Limitado", "slug": "limited" }],
-    "rating": 2.3,
+    "title": "Grand Theft Auto VI Edición Limitada",
+    "categories": [
+      {
+        "name": "Limitado",
+        "slug": "limited"
+      }
+    ],
+    "rating": 4.8,
     "platforms": [
-      { "name": "PS5", "slug": "ps5" },
-      { "name": "Xbox Series X / S", "slug": "xbox-series-x-s" }
+      {
+        "name": "PS5",
+        "slug": "ps5"
+      },
+      {
+        "name": "Xbox Series X / S",
+        "slug": "xbox-series-x-s"
+      }
     ],
     "price": 1700,
-    "image": "img/products/gta6LimitedEdition.png",
+    "image": "/img/products/gta6LimitedEdition.png",
+    "gallery": ["/img/products/gta6LimitedEdition.png"],
+    "shortDescription": "La edición de coleccionista de GTA VI con contenido exclusivo y empaque premium.",
+    "descriptionTitle": "Colecciona la leyenda",
+    "description": "Esta edición limitada reúne el juego base de Grand Theft Auto VI junto a una caja metálica, un mapa detallado de Leonida, litografías numeradas y contenido digital exclusivo. Una pieza pensada para quienes quieren conservar un pedazo de Vice City para siempre.",
+    "edition": "Coleccionista",
+    "details": {
+      "Desarrollador": "Rockstar Games",
+      "Formato": "Físico",
+      "Contenido": "Juego + caja metálica + mapa + litografías",
+      "Género": "Acción y aventura",
+      "Idioma": "Español / Inglés"
+    },
     "type": "videogame"
+  },
+  {
+    "id": "ea-sports-fc-27",
+    "slug": "ea-sports-fc-27",
+    "title": "EA Sports FC 27",
+    "categories": [
+      {
+        "name": "Deportes",
+        "slug": "sports"
+      }
+    ],
+    "rating": 4.6,
+    "platforms": [
+      {
+        "name": "PS5",
+        "slug": "ps5"
+      }
+    ],
+    "price": 745,
+    "shortDescription": "La nueva temporada de EA Sports FC con clubes, ligas y modos competitivos actualizados.",
+    "descriptionTitle": "El fútbol vuelve al campo",
+    "description": "EA Sports FC 27 llega con una nueva temporada de clubes, ligas y competiciones oficiales. Disfruta de partidos locales para 1 a 4 jugadores o compite en línea contra hasta 99 jugadores con PS Plus. El juego incluye modos de gestión, ultimate team y compras dentro del juego opcionales.",
+    "edition": "Estándar",
+    "details": {
+      "Desarrollador": "EA Vancouver",
+      "Distribuidora": "EA Sports",
+      "Género": "Deportes",
+      "Jugadores": "1-4 local / hasta 99 en línea",
+      "Clasificación": "E (Todos)",
+      "Lanzamiento": "2026",
+      "Idioma": "Español / Inglés"
+    },
+    "type": "videogame",
+    "image": "/img/videogames/ea-sports-fc-27-1.webp",
+    "gallery": [
+      "/img/videogames/ea-sports-fc-27-1.webp",
+      "/img/videogames/ea-sports-fc-27-2.webp",
+      "/img/videogames/ea-sports-fc-27-3.webp",
+      "/img/videogames/ea-sports-fc-27-4.webp"
+    ]
+  },
+  {
+    "id": "mario-kart-world",
+    "slug": "mario-kart-world",
+    "title": "Mario Kart World",
+    "categories": [
+      {
+        "name": "Familiar",
+        "slug": "family"
+      }
+    ],
+    "rating": 4.8,
+    "platforms": [
+      {
+        "name": "Switch 2",
+        "slug": "switch-2"
+      }
+    ],
+    "price": 796,
+    "shortDescription": "Carreras multijugador para toda la familia con pistas conectadas y hasta 24 jugadores en línea.",
+    "descriptionTitle": "La carrera no termina",
+    "description": "Mario Kart World lleva las carreras de Nintendo a un mundo conectado con pistas que se enlazan sin interrupciones. Juega solo o comparte la pantalla con hasta 4 jugadores en una consola, 8 de forma inalámbrica local y 24 en línea. Compatible con los modos TV, semiportátil y portátil.",
+    "edition": "Estándar",
+    "details": {
+      "Desarrollador": "Nintendo",
+      "Distribuidora": "Nintendo",
+      "Género": "Carreras / multijugador",
+      "Jugadores": "1-4 local / 2-8 inalámbrico / 2-24 en línea",
+      "Clasificación": "E (Todos)",
+      "Lanzamiento": "2025",
+      "Idioma": "Español / Inglés"
+    },
+    "type": "videogame",
+    "image": "/img/videogames/mario-kart-world-1.webp",
+    "gallery": [
+      "/img/videogames/mario-kart-world-1.webp",
+      "/img/videogames/mario-kart-world-2.webp",
+      "/img/videogames/mario-kart-world-3.webp"
+    ]
+  },
+  {
+    "id": "zelda-tears-of-the-kingdom",
+    "slug": "zelda-tears-of-the-kingdom",
+    "title": "The Legend of Zelda: Tears of the Kingdom",
+    "categories": [
+      {
+        "name": "Fantasía",
+        "slug": "fantasy"
+      }
+    ],
+    "rating": 4.9,
+    "platforms": [
+      {
+        "name": "Switch 2",
+        "slug": "switch-2"
+      }
+    ],
+    "price": 796,
+    "shortDescription": "Explora Hyrule desde el cielo hasta el subsuelo en la aventura épica de Link.",
+    "descriptionTitle": "Hyrule te espera",
+    "description": "The Legend of Zelda: Tears of the Kingdom amplía la aventura de Breath of the Wild con cielos flotantes, cavernas y nuevas habilidades para construir, fusionar y manipular el mundo. Acompaña a Link en una historia de acción, aventura y rol mientras descubre los secretos del reino de Hyrule.",
+    "edition": "Switch 2 Edition",
+    "details": {
+      "Desarrollador": "Nintendo EPD",
+      "Distribuidora": "Nintendo",
+      "Género": "Acción / aventura / rol",
+      "Jugadores": "1",
+      "Clasificación": "E10+",
+      "Lanzamiento": "2023",
+      "Idioma": "Español / Inglés"
+    },
+    "type": "videogame",
+    "image": "/img/videogames/zelda-tears-of-the-kingdom-1.webp",
+    "gallery": [
+      "/img/videogames/zelda-tears-of-the-kingdom-1.webp",
+      "/img/videogames/zelda-tears-of-the-kingdom-2.webp"
+    ]
+  },
+  {
+    "id": "kirby-forgotten-land",
+    "slug": "kirby-forgotten-land",
+    "title": "Kirby and the Forgotten Land + Star-Crossed World",
+    "categories": [
+      {
+        "name": "Plataformas",
+        "slug": "plataforms"
+      }
+    ],
+    "rating": 4.7,
+    "platforms": [
+      {
+        "name": "Switch 2",
+        "slug": "switch-2"
+      }
+    ],
+    "price": 796,
+    "shortDescription": "Aventura de plataformas 3D de Kirby con el contenido extra Star-Crossed World para Switch 2.",
+    "descriptionTitle": "Un mundo por descubrir",
+    "description": "Únete a Kirby en una aventura de plataformas en 3D a través de un misterioso mundo lleno de estructuras abandonadas. Esta edición para Nintendo Switch 2 incluye la historia Star-Crossed World y mejoras de resolución y rendimiento. Usa las habilidades de Kirby para abrirte paso y resolver los secretos del meteorito.",
+    "edition": "Switch 2 Edition",
+    "details": {
+      "Desarrollador": "HAL Laboratory",
+      "Distribuidora": "Nintendo",
+      "Género": "Plataformas 3D",
+      "Jugadores": "1-2",
+      "Clasificación": "E (Todos)",
+      "Lanzamiento": "2025",
+      "Idioma": "Español / Inglés"
+    },
+    "type": "videogame",
+    "image": "/img/videogames/kirby-forgotten-land-1.webp",
+    "gallery": [
+      "/img/videogames/kirby-forgotten-land-1.webp",
+      "/img/videogames/kirby-forgotten-land-2.webp",
+      "/img/videogames/kirby-forgotten-land-3.webp"
+    ]
   }
 ]

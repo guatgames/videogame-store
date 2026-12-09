@@ -1,0 +1,62 @@
+---
+import type { ProductPlatform } from "../../types/product";
+
+interface Props {
+    platforms: ProductPlatform[];
+    edition?: string;
+}
+
+const { platforms, edition = "estándar" } = Astro.props;
+---
+
+{
+    platforms.length > 0 && (
+        <div class="mt-7">
+            <p class="text-sm font-semibold text-(--color-white)">
+                Plataforma
+            </p>
+            <div
+                class="mt-3 flex flex-wrap gap-2.5"
+                role="group"
+                aria-label="Seleccionar plataforma"
+            >
+                {platforms.map((platform, index) => (
+                    <button
+                        type="button"
+                        data-platform-button
+                        data-platform-name={platform.name}
+                        aria-pressed={index === 0 ? "true" : "false"}
+                        class="border border-(--border-color) px-6 py-2 text-sm text-(--color-white) transition-colors hover:border-(--text-blue-primary) focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--text-blue-primary) aria-pressed:border-(--text-blue-primary) aria-pressed:bg-(--text-blue-primary) aria-pressed:font-semibold"
+                    >
+                        {platform.name}
+                    </button>
+                ))}
+            </div>
+            <p class="mt-3 text-xs text-(--text-grey-primary)">
+                Edición {edition}
+            </p>
+        </div>
+    )
+}
+
+<script>
+    const platformButtons = Array.from(
+        document.querySelectorAll<HTMLButtonElement>("[data-platform-button]"),
+    );
+    const platformValue = document.querySelector<HTMLElement>(
+        "[data-selected-platform]",
+    );
+
+    // Keep the summary table in sync with the selected platform
+    platformButtons.forEach((button: HTMLButtonElement): void => {
+        button.addEventListener("click", (): void => {
+            platformButtons.forEach((item: HTMLButtonElement): void => {
+                item.setAttribute("aria-pressed", String(item === button));
+            });
+
+            if (platformValue) {
+                platformValue.textContent = button.dataset.platformName ?? "";
+            }
+        });
+    });
+</script>

@@ -4,192 +4,632 @@
     "slug": "gta-vi-collector",
     "title": "GTA VI Coleccionista",
     "categories": [
-      { "name": "Limitado", "slug": "limited" },
-      { "name": "Coleccionables", "slug": "collectibles" }
+      {
+        "name": "Limitado",
+        "slug": "limited"
+      },
+      {
+        "name": "Coleccionables",
+        "slug": "collectibles"
+      }
     ],
-    "rating": 4.8,
     "platforms": [
-      { "name": "PS5", "slug": "ps5" },
-      { "name": "Xbox Series X / S", "slug": "xbox-series-x-s" }
+      {
+        "name": "PS5",
+        "slug": "ps5"
+      },
+      {
+        "name": "Xbox Series X / S",
+        "slug": "xbox-series-x-s"
+      }
     ],
     "price": 1700,
+    "rating": 4.8,
     "image": "/img/products/gta6LimitedEdition.png",
+    "gallery": ["/img/products/gta6LimitedEdition.png"],
+    "shortDescription": "Edición de coleccionista de GTA VI con caja metálica, mapa de Leonida y contenido digital exclusivo.",
+    "descriptionTitle": "Colecciona la leyenda",
+    "description": "Esta edición limitada reúne el juego base de Grand Theft Auto VI junto a una caja metálica, un mapa detallado de Leonida, litografías numeradas y contenido digital exclusivo. Una pieza pensada para quienes quieren conservar un pedazo de Vice City para siempre.",
+    "edition": "Coleccionista",
+    "details": {
+      "Marca": "Rockstar Games",
+      "Formato": "Físico",
+      "Contenido": "Juego + caja metálica + mapa + litografías",
+      "Plataformas": "PS5 / Xbox Series X|S",
+      "Garantía": "3 meses"
+    },
     "type": "product"
   },
   {
     "id": "play-5",
     "slug": "play-5",
-    "title": "PlayStation 5",
-    "categories": [{ "name": "Consolas", "slug": "consoles" }],
+    "title": "Consola PlayStation 5 Slim Digital",
+    "categories": [
+      {
+        "name": "Consolas",
+        "slug": "consoles"
+      }
+    ],
+    "platforms": [
+      {
+        "name": "PS5",
+        "slug": "ps5"
+      }
+    ],
+    "price": 7295,
     "rating": 4.9,
-    "platforms": [{ "name": "PS5", "slug": "ps5" }],
-    "price": 1700,
-    "image": "/img/products/play5.png",
-    "type": "product"
+    "shortDescription": "Consola PS5 Slim Digital con SSD de 825 GB, gráficos 4K y dos juegos incluidos.",
+    "descriptionTitle": "Potencia de nueva generación",
+    "description": "La PlayStation 5 Slim Digital ofrece un diseño más compacto sin renunciar a la potencia de la nueva generación. Disfruta de tiempos de carga casi instantáneos gracias a su SSD de alta velocidad, gráficos 4K con ray tracing y el control DualSense con respuesta háptica. Incluye dos juegos para empezar a jugar de inmediato.",
+    "edition": "Slim Digital",
+    "details": {
+      "Marca": "Sony",
+      "Modelo": "PlayStation 5 Slim Digital",
+      "Almacenamiento": "825 GB SSD",
+      "Resolución": "Hasta 4K",
+      "Incluye": "2 juegos",
+      "Garantía": "12 meses"
+    },
+    "type": "product",
+    "image": "/img/products/play-5-1.webp",
+    "gallery": [
+      "/img/products/play-5-1.webp",
+      "/img/products/play-5-2.webp",
+      "/img/products/play-5-3.webp"
+    ]
   },
   {
     "id": "headphones",
-    "slug": "headphones",
-    "title": "Auriculares",
-    "categories": [{ "name": "Auriculares", "slug": "headphones" }],
-    "rating": 4.9,
-    "platforms": [
-      { "name": "PS5", "slug": "ps5" },
-      { "name": "PS4", "slug": "ps4" },
-      { "name": "Xbox Series X / S", "slug": "xbox-series-x-s" },
-      { "name": "PC", "slug": "pc" }
+    "slug": "audifonos-jbl-quantum-360x",
+    "title": "Audífonos Gamer JBL Quantum 360X",
+    "categories": [
+      {
+        "name": "Auriculares",
+        "slug": "headphones"
+      }
     ],
-    "price": 220,
-    "image": "/img/products/headphones.png",
-    "type": "product"
+    "platforms": [
+      {
+        "name": "Xbox Series X / S",
+        "slug": "xbox-series-x-s"
+      },
+      {
+        "name": "PC",
+        "slug": "pc"
+      }
+    ],
+    "price": 765,
+    "rating": 4.7,
+    "shortDescription": "Audífonos inalámbricos over-ear con audio JBL QuantumSOUND, micrófono desmontable y hasta 26 horas de batería.",
+    "descriptionTitle": "Sonido que te sumerge",
+    "description": "Los JBL Quantum 360X para Xbox combinan conectividad inalámbrica de 2,4 GHz y Bluetooth 5.2 para ofrecer audio de baja latencia en consola, PC y dispositivos móviles. Sus controladores de 40 mm con QuantumSOUND Signature y el micrófono desmontable con enfoque de voz te mantienen dentro de la partida. La batería rinde hasta 22 horas por 2,4 GHz o 26 horas por Bluetooth, y con 5 minutos de carga obtienes una hora adicional de juego.",
+    "edition": "Inalámbrica",
+    "details": {
+      "Marca": "JBL",
+      "Modelo": "Quantum 360X",
+      "Conectividad": "2,4 GHz / Bluetooth 5.2",
+      "Batería": "22 h (2,4 GHz) / 26 h (Bluetooth)",
+      "Micrófono": "Desmontable con enfoque de voz",
+      "Compatibilidad": "Xbox / PC / PlayStation / Switch",
+      "Peso": "250 g"
+    },
+    "type": "product",
+    "image": "/img/products/headphones-1.webp",
+    "gallery": [
+      "/img/products/headphones-1.webp",
+      "/img/products/headphones-2.webp",
+      "/img/products/headphones-3.webp",
+      "/img/products/headphones-4.webp"
+    ]
   },
   {
     "id": "dualsense",
-    "slug": "dualsense",
-    "title": "Control DualSense",
-    "categories": [{ "name": "Mandos", "slug": "controls" }],
+    "slug": "control-dualsense",
+    "title": "Control Sony DualSense Inalámbrico",
+    "categories": [
+      {
+        "name": "Mandos",
+        "slug": "controls"
+      }
+    ],
+    "platforms": [
+      {
+        "name": "PS5",
+        "slug": "ps5"
+      }
+    ],
+    "price": 700,
     "rating": 4.8,
-    "platforms": [{ "name": "PS5", "slug": "ps5" }],
-    "price": 550,
-    "type": "product"
+    "shortDescription": "Control inalámbrico para PS5 con retroalimentación háptica, gatillos adaptativos y micrófono integrado.",
+    "descriptionTitle": "Siente cada partida",
+    "description": "El DualSense lleva la inmersión a otro nivel con retroalimentación háptica que reemplaza la vibración tradicional por actuadores capaces de simular texturas, impactos y retrocesos. Sus gatillos adaptativos ajustan la resistencia según la acción, mientras que el micrófono integrado y el botón Create facilitan compartir tus mejores momentos. Conectividad inalámbrica de alta fidelidad y batería recargable de larga duración.",
+    "edition": "Blanco",
+    "details": {
+      "Marca": "Sony",
+      "Modelo": "DualSense Wireless Controller",
+      "Color": "Blanco",
+      "Conectividad": "Bluetooth",
+      "Batería": "Recargable de litio",
+      "Compatibilidad": "PlayStation 5",
+      "Garantía": "12 meses"
+    },
+    "type": "product",
+    "image": "/img/products/dualsense-1.webp",
+    "gallery": [
+      "/img/products/dualsense-1.webp",
+      "/img/products/dualsense-2.webp",
+      "/img/products/dualsense-3.webp",
+      "/img/products/dualsense-4.webp"
+    ]
   },
   {
     "id": "xbox-series-x",
     "slug": "xbox-series-x",
-    "title": "Xbox Series X",
-    "categories": [{ "name": "Consolas", "slug": "consoles" }],
-    "rating": 4.7,
-    "platforms": [{ "name": "Xbox Series X / S", "slug": "xbox-series-x-s" }],
-    "price": 2500,
-    "type": "product"
+    "title": "Xbox Series X 1TB + Control",
+    "categories": [
+      {
+        "name": "Consolas",
+        "slug": "consoles"
+      }
+    ],
+    "platforms": [
+      {
+        "name": "Xbox Series X / S",
+        "slug": "xbox-series-x-s"
+      }
+    ],
+    "price": 8196,
+    "rating": 4.8,
+    "shortDescription": "La consola más potente de Xbox con SSD de 1 TB, juegos en 4K y un control inalámbrico incluido.",
+    "descriptionTitle": "Juega sin límites",
+    "description": "Xbox Series X ofrece 12 teraflops de potencia gráfica, un SSD personalizado de 1 TB y Quick Resume para cambiar entre juegos al instante. Disfruta de tus títulos en 4K con hasta 120 fps, tiempos de carga mínimos y retrocompatibilidad con cuatro generaciones de Xbox. Este paquete incluye un control inalámbrico para empezar a jugar desde el primer día.",
+    "edition": "1 TB + Control",
+    "details": {
+      "Marca": "Microsoft",
+      "Modelo": "Xbox Series X",
+      "Almacenamiento": "1 TB SSD",
+      "Resolución": "Hasta 4K a 120 fps",
+      "Incluye": "1 control inalámbrico",
+      "Garantía": "12 meses"
+    },
+    "type": "product",
+    "image": "/img/products/xbox-series-x-1.webp",
+    "gallery": [
+      "/img/products/xbox-series-x-1.webp",
+      "/img/products/xbox-series-x-2.webp",
+      "/img/products/xbox-series-x-3.webp"
+    ]
   },
   {
     "id": "nintendo-switch-2",
     "slug": "nintendo-switch-2",
-    "title": "Nintendo Switch 2",
-    "categories": [{ "name": "Consolas", "slug": "consoles" }],
+    "title": "Consola Nintendo Switch 2",
+    "categories": [
+      {
+        "name": "Consolas",
+        "slug": "consoles"
+      }
+    ],
+    "platforms": [
+      {
+        "name": "Switch 2",
+        "slug": "switch-2"
+      }
+    ],
+    "price": 5980,
     "rating": 4.8,
-    "platforms": [{ "name": "Switch 2", "slug": "switch-2" }],
-    "price": 2800,
-    "type": "product"
+    "shortDescription": "La nueva consola de Nintendo con pantalla de 7,9\", salida 4K y controles Joy-Con 2.",
+    "descriptionTitle": "La próxima aventura",
+    "description": "Nintendo Switch 2 combina el juego portátil y de sobremesa con una pantalla de 7,9 pulgadas a 1080p y una base que permite hasta 4K y 120 fps en televisores compatibles. Sus controles Joy-Con 2 mejoran la ergonomía y suman nuevas formas de jugar, mientras que el sistema mantiene la versatilidad que hizo única a la familia Switch.",
+    "edition": "Estándar",
+    "details": {
+      "Marca": "Nintendo",
+      "Modelo": "Switch 2",
+      "Pantalla": "7,9\" 1080p",
+      "Almacenamiento": "256 GB",
+      "Resolución en TV": "Hasta 4K",
+      "Incluye": "Joy-Con 2",
+      "Garantía": "12 meses"
+    },
+    "type": "product",
+    "image": "/img/products/nintendo-switch-2-1.webp",
+    "gallery": [
+      "/img/products/nintendo-switch-2-1.webp",
+      "/img/products/nintendo-switch-2-2.webp",
+      "/img/products/nintendo-switch-2-3.webp"
+    ]
   },
   {
     "id": "keyboard-rgb",
-    "slug": "keyboard-rgb",
-    "title": "Teclado Mecánico RGB",
-    "categories": [{ "name": "Teclados", "slug": "keyboards" }],
+    "slug": "teclado-hyperx-alloy-core-rgb",
+    "title": "Teclado Gamer HyperX Alloy Core RGB",
+    "categories": [
+      {
+        "name": "Teclados",
+        "slug": "keyboards"
+      }
+    ],
+    "platforms": [
+      {
+        "name": "PC",
+        "slug": "pc"
+      }
+    ],
+    "price": 400,
     "rating": 4.6,
-    "platforms": [{ "name": "PC", "slug": "pc" }],
-    "price": 450,
-    "type": "product"
+    "shortDescription": "Teclado de tamaño completo con retroiluminación RGB, teclas multimedia y conexión USB.",
+    "descriptionTitle": "Ilumina tu setup",
+    "description": "El HyperX Alloy Core RGB está pensado para sesiones largas de juego gracias a su estructura resistente y su formato completo con teclado numérico. La iluminación RGB personalizable y las teclas multimedia de acceso rápido permiten controlar el volumen y la reproducción sin salir del juego. Su conexión USB ofrece una respuesta estable en PC.",
+    "edition": "Full size",
+    "details": {
+      "Marca": "HyperX",
+      "Modelo": "Alloy Core RGB (4P4F5AI)",
+      "Formato": "Completo con teclado numérico",
+      "Iluminación": "RGB personalizable",
+      "Conexión": "USB",
+      "Garantía": "12 meses"
+    },
+    "type": "product",
+    "image": "/img/products/keyboard-rgb-1.webp",
+    "gallery": [
+      "/img/products/keyboard-rgb-1.webp",
+      "/img/products/keyboard-rgb-2.webp",
+      "/img/products/keyboard-rgb-3.webp",
+      "/img/products/keyboard-rgb-4.webp"
+    ]
   },
   {
     "id": "monitor-odyssey",
-    "slug": "monitor-odyssey",
-    "title": "Monitor Samsung Odyssey G5",
-    "categories": [{ "name": "Monitores", "slug": "monitors" }],
+    "slug": "monitor-samsung-odyssey-g4",
+    "title": "Monitor Samsung Odyssey G4 27\"",
+    "categories": [
+      {
+        "name": "Monitores",
+        "slug": "monitors"
+      }
+    ],
+    "platforms": [
+      {
+        "name": "PC",
+        "slug": "pc"
+      }
+    ],
+    "price": 3220,
     "rating": 4.7,
-    "platforms": [{ "name": "PC", "slug": "pc" }],
-    "price": 1800,
-    "type": "product"
+    "shortDescription": "Monitor gaming de 27\" con 240 Hz, 1 ms, panel IPS y compatibilidad FreeSync Premium.",
+    "descriptionTitle": "Velocidad competitiva",
+    "description": "El Samsung Odyssey G4 de 27 pulgadas ofrece una experiencia fluida con su tasa de refresco de 240 Hz y tiempo de respuesta de 1 ms. Su panel IPS Full HD entrega colores definidos y amplios ángulos de visión, mientras que la compatibilidad con AMD FreeSync Premium y NVIDIA G-Sync reduce el tearing en juegos de alta velocidad. Incluye modos de protección visual para sesiones prolongadas.",
+    "edition": "Odyssey G4",
+    "details": {
+      "Marca": "Samsung",
+      "Modelo": "LS27BG402ENXGO",
+      "Tamaño": "27 pulgadas",
+      "Resolución": "Full HD 1920 x 1080",
+      "Refresco": "240 Hz",
+      "Respuesta": "1 ms (GTG)",
+      "Panel": "IPS con HDR10",
+      "Garantía": "12 meses"
+    },
+    "type": "product",
+    "image": "/img/products/monitor-odyssey-1.webp",
+    "gallery": [
+      "/img/products/monitor-odyssey-1.webp",
+      "/img/products/monitor-odyssey-2.webp",
+      "/img/products/monitor-odyssey-3.webp",
+      "/img/products/monitor-odyssey-4.webp"
+    ]
   },
   {
     "id": "mouse-logitech-g-pro",
-    "slug": "mouse-logitech-g-pro",
-    "title": "Ratón Logitech G Pro",
-    "categories": [{ "name": "Ratones", "slug": "mouses" }],
+    "slug": "mouse-logitech-g502-hero",
+    "title": "Mouse Logitech G502 HERO",
+    "categories": [
+      {
+        "name": "Ratones",
+        "slug": "mouses"
+      }
+    ],
+    "platforms": [
+      {
+        "name": "PC",
+        "slug": "pc"
+      }
+    ],
+    "price": 595,
     "rating": 4.8,
-    "platforms": [{ "name": "PC", "slug": "pc" }],
-    "price": 500,
-    "type": "product"
+    "shortDescription": "Mouse gaming con sensor HERO 25K, 11 botones programables, RGB y peso ajustable.",
+    "descriptionTitle": "Precisión legendaria",
+    "description": "El Logitech G502 HERO es un mouse gaming de alto rendimiento con sensor óptico HERO 25K, capaz de ajustar la sensibilidad entre 200 y 25 600 DPI. Incluye 11 botones programables, memoria integrada y un sistema de cinco pesas de 3,6 g para encontrar el equilibrio perfecto. La iluminación LIGHTSYNC RGB se sincroniza con otros productos Logitech G.",
+    "edition": "HERO 25K",
+    "details": {
+      "Marca": "Logitech",
+      "Modelo": "G502 HERO",
+      "Sensor": "HERO 25K",
+      "DPI": "200 - 25 600",
+      "Botones": "11 programables",
+      "Conexión": "USB",
+      "Garantía": "12 meses"
+    },
+    "type": "product",
+    "image": "/img/products/mouse-logitech-g-pro-1.webp",
+    "gallery": [
+      "/img/products/mouse-logitech-g-pro-1.webp",
+      "/img/products/mouse-logitech-g-pro-2.webp",
+      "/img/products/mouse-logitech-g-pro-3.webp",
+      "/img/products/mouse-logitech-g-pro-4.webp"
+    ]
   },
   {
     "id": "control-xbox",
     "slug": "control-xbox",
-    "title": "Control Xbox Inalámbrico",
-    "categories": [{ "name": "Mandos", "slug": "controls" }],
-    "rating": 4.6,
-    "platforms": [
-      { "name": "Xbox Series X / S", "slug": "xbox-series-x-s" },
-      { "name": "PC", "slug": "pc" }
+    "title": "Control Xbox Inalámbrico Negro",
+    "categories": [
+      {
+        "name": "Mandos",
+        "slug": "controls"
+      }
     ],
-    "price": 400,
-    "type": "product"
+    "platforms": [
+      {
+        "name": "Xbox Series X / S",
+        "slug": "xbox-series-x-s"
+      },
+      {
+        "name": "PC",
+        "slug": "pc"
+      }
+    ],
+    "price": 700,
+    "rating": 4.6,
+    "shortDescription": "Control inalámbrico para Xbox Series X|S y PC con Bluetooth, textura antideslizante y hasta 40 horas de batería.",
+    "descriptionTitle": "Tu mando, tu estilo",
+    "description": "El control inalámbrico de Xbox ofrece un diseño ergonómico con textura antideslizante en los gatillos y la parte trasera para un agarre más seguro. Conéctalo por Bluetooth a Xbox Series X|S, PC, Android o iOS, o usa el cable USB-C para jugar sin interrupciones. Incluye un botón Compartir dedicado para capturar y enviar tus momentos favoritos.",
+    "edition": "Negro Carbón",
+    "details": {
+      "Marca": "Microsoft",
+      "Color": "Negro Carbón",
+      "Conectividad": "Bluetooth / USB-C",
+      "Batería": "Hasta 40 horas",
+      "Compatibilidad": "Xbox / PC / Android / iOS",
+      "Garantía": "6 meses"
+    },
+    "type": "product",
+    "image": "/img/products/control-xbox-1.webp",
+    "gallery": ["/img/products/control-xbox-1.webp", "/img/products/control-xbox-2.webp"]
   },
   {
     "id": "keyboard-redragon",
-    "slug": "keyboard-redragon",
-    "title": "Teclado Redragon Kumara",
-    "categories": [{ "name": "Teclados", "slug": "keyboards" }],
-    "rating": 4.4,
-    "platforms": [{ "name": "PC", "slug": "pc" }],
-    "price": 250,
-    "type": "product"
+    "slug": "teclado-redragon-kumara-k552",
+    "title": "Teclado Redragon Kumara K552",
+    "categories": [
+      {
+        "name": "Teclados",
+        "slug": "keyboards"
+      }
+    ],
+    "platforms": [
+      {
+        "name": "PC",
+        "slug": "pc"
+      }
+    ],
+    "price": 391,
+    "rating": 4.7,
+    "shortDescription": "Teclado mecánico TKL con switches rojos, iluminación RGB y estructura compacta para gaming.",
+    "descriptionTitle": "Compacto y mecánico",
+    "description": "El Redragon Kumara K552 es un teclado mecánico de formato TKL que ahorra espacio en el escritorio sin sacrificar funciones. Sus switches rojos ofrecen una pulsación lineal y silenciosa, ideal para gaming y escritura. La retroiluminación RGB, las teclas de doble inyección y su estructura de metal lo convierten en una opción resistente para sesiones intensas.",
+    "edition": "K552 Kumara",
+    "details": {
+      "Marca": "Redragon",
+      "Modelo": "K552 Kumara",
+      "Switches": "Rojos lineales",
+      "Formato": "TKL",
+      "Iluminación": "RGB",
+      "Conexión": "USB",
+      "Garantía": "6 meses"
+    },
+    "type": "product",
+    "image": "/img/products/keyboard-redragon-1.webp",
+    "gallery": [
+      "/img/products/keyboard-redragon-1.webp",
+      "/img/products/keyboard-redragon-2.webp",
+      "/img/products/keyboard-redragon-3.webp"
+    ]
   },
   {
     "id": "monitor-lg-ultragear",
-    "slug": "monitor-lg-ultragear",
-    "title": "Monitor LG UltraGear",
-    "categories": [{ "name": "Monitores", "slug": "monitors" }],
+    "slug": "monitor-lg-ultragear-g5",
+    "title": "Monitor LG UltraGear G5 27\"",
+    "categories": [
+      {
+        "name": "Monitores",
+        "slug": "monitors"
+      }
+    ],
+    "platforms": [
+      {
+        "name": "PC",
+        "slug": "pc"
+      }
+    ],
+    "price": 2196,
     "rating": 4.7,
-    "platforms": [{ "name": "PC", "slug": "pc" }],
-    "price": 2200,
-    "type": "product"
+    "shortDescription": "Monitor LG UltraGear de 27\" con 300 Hz, 1 ms, panel IPS y compatibilidad G-Sync/FreeSync.",
+    "descriptionTitle": "Juego a 300 Hz",
+    "description": "El LG UltraGear G5 27G550B-B está diseñado para jugadores que buscan velocidad y precisión. Su pantalla IPS Full HD de 27 pulgadas alcanza 300 Hz con 1 ms de respuesta y cobertura sRGB del 99 %, mientras que la compatibilidad con NVIDIA G-Sync y AMD FreeSync Premium mantiene la acción fluida y sin tearing.",
+    "edition": "UltraGear G5",
+    "details": {
+      "Marca": "LG",
+      "Modelo": "27G550B-B",
+      "Tamaño": "27 pulgadas",
+      "Resolución": "Full HD 1920 x 1080",
+      "Refresco": "300 Hz",
+      "Respuesta": "1 ms",
+      "Panel": "IPS",
+      "Garantía": "12 meses"
+    },
+    "type": "product",
+    "image": "/img/products/monitor-lg-ultragear-1.webp",
+    "gallery": [
+      "/img/products/monitor-lg-ultragear-1.webp",
+      "/img/products/monitor-lg-ultragear-2.webp",
+      "/img/products/monitor-lg-ultragear-3.webp"
+    ]
   },
   {
     "id": "mouse-razer-deathadder",
-    "slug": "mouse-razer-deathadder",
-    "title": "Ratón Razer DeathAdder",
-    "categories": [{ "name": "Ratones", "slug": "mouses" }],
+    "slug": "mouse-razer-ergonomico",
+    "title": "Mouse Gamer Razer Ergonómico",
+    "categories": [
+      {
+        "name": "Ratones",
+        "slug": "mouses"
+      }
+    ],
+    "platforms": [
+      {
+        "name": "PC",
+        "slug": "pc"
+      }
+    ],
+    "price": 195,
     "rating": 4.5,
-    "platforms": [{ "name": "PC", "slug": "pc" }],
-    "price": 350,
-    "type": "product"
+    "shortDescription": "Mouse Razer con sensor óptico, diseño ergonómico y construcción ligera para largas sesiones.",
+    "descriptionTitle": "Comodidad Razer",
+    "description": "El mouse gamer Razer ergonómico combina un sensor óptico avanzado con una forma pensada para largas sesiones de juego. Su construcción ligera de aproximadamente 80 g y su agarre cómodo reducen la fatiga, mientras que los botones principales ofrecen una respuesta precisa para competir con confianza.",
+    "edition": "Ergonómico",
+    "details": {
+      "Marca": "Razer",
+      "Modelo": "Ergonómico",
+      "Sensor": "Óptico",
+      "Peso": "80 g aproximadamente",
+      "Conexión": "USB",
+      "Garantía": "12 meses"
+    },
+    "type": "product",
+    "image": "/img/products/mouse-razer-deathadder-1.webp",
+    "gallery": [
+      "/img/products/mouse-razer-deathadder-1.webp",
+      "/img/products/mouse-razer-deathadder-2.webp",
+      "/img/products/mouse-razer-deathadder-3.webp",
+      "/img/products/mouse-razer-deathadder-4.webp"
+    ]
   },
   {
     "id": "headphones-hyperx",
-    "slug": "headphones-hyperx",
-    "title": "Audífonos HyperX Cloud III",
-    "categories": [{ "name": "Auriculares", "slug": "headphones" }],
-    "rating": 4.7,
-    "platforms": [
-      { "name": "PC", "slug": "pc" },
-      { "name": "PS5", "slug": "ps5" }
+    "slug": "audifonos-hyperx-cloud-stinger-core-2",
+    "title": "Headset HyperX Cloud Stinger Core 2",
+    "categories": [
+      {
+        "name": "Auriculares",
+        "slug": "headphones"
+      }
     ],
-    "price": 350,
-    "type": "product"
-  },
-  {
-    "id": "master-chief-figure",
-    "slug": "master-chief-figure",
-    "title": "Figura Coleccionable Master Chief",
-    "categories": [{ "name": "Coleccionables", "slug": "collectibles" }],
-    "rating": 4.9,
-    "platforms": [{ "name": "Xbox Series X / S", "slug": "xbox-series-x-s" }],
-    "price": 650,
-    "type": "product"
+    "platforms": [
+      {
+        "name": "PC",
+        "slug": "pc"
+      },
+      {
+        "name": "PS5",
+        "slug": "ps5"
+      }
+    ],
+    "price": 300,
+    "rating": 4.7,
+    "shortDescription": "Headset ligero con micrófono con cancelación de ruido, audio envolvente y conexión USB.",
+    "descriptionTitle": "Audio claro, juego cómodo",
+    "description": "El HyperX Cloud Stinger Core 2 ofrece drivers optimizados para un sonido envolvente y un micrófono con cancelación de ruido que mantiene tu voz clara durante las partidas. Su diseño de diadema ajustable y almohadillas suaves permiten jugar durante horas, mientras que la conexión USB garantiza compatibilidad con PC y consolas.",
+    "edition": "Cloud Stinger Core 2",
+    "details": {
+      "Marca": "HyperX",
+      "Modelo": "683L9AA",
+      "Tipo": "Diadema over-ear",
+      "Micrófono": "Con cancelación de ruido",
+      "Conexión": "USB",
+      "Compatibilidad": "PC / consolas",
+      "Garantía": "12 meses"
+    },
+    "type": "product",
+    "image": "/img/products/headphones-hyperx-1.webp",
+    "gallery": [
+      "/img/products/headphones-hyperx-1.webp",
+      "/img/products/headphones-hyperx-2.webp",
+      "/img/products/headphones-hyperx-3.webp",
+      "/img/products/headphones-hyperx-4.webp"
+    ]
   },
   {
     "id": "dualsense-charging-station",
-    "slug": "dualsense-charging-station",
-    "title": "Base de Carga DualSense",
-    "categories": [{ "name": "Accesorios", "slug": "accessories" }],
+    "slug": "estacion-carga-dualsense",
+    "title": "Estación de Carga DualSense",
+    "categories": [
+      {
+        "name": "Accesorios",
+        "slug": "accessories"
+      }
+    ],
+    "platforms": [
+      {
+        "name": "PS5",
+        "slug": "ps5"
+      }
+    ],
+    "price": 295,
     "rating": 4.5,
-    "platforms": [{ "name": "PS5", "slug": "ps5" }],
-    "price": 180,
-    "type": "product"
+    "shortDescription": "Carga dos controles DualSense al mismo tiempo sin ocupar los puertos USB de la consola.",
+    "descriptionTitle": "Siempre listos para jugar",
+    "description": "La estación de carga oficial para PS5 permite cargar hasta dos controles inalámbricos DualSense a la vez, con la misma velocidad que si estuvieran conectados a la consola. Su diseño blanco y negro se integra con la estética de PlayStation 5 y libera los puertos USB para otros accesorios.",
+    "edition": "Oficial",
+    "details": {
+      "Marca": "Sony",
+      "Capacidad": "2 controles DualSense",
+      "Compatibilidad": "PlayStation 5",
+      "Color": "Blanco / Negro",
+      "Garantía": "6 meses"
+    },
+    "type": "product",
+    "image": "/img/products/dualsense-charging-station-1.webp",
+    "gallery": ["/img/products/dualsense-charging-station-1.webp"]
   },
   {
     "id": "controller-thumb-grips",
-    "slug": "controller-thumb-grips",
-    "title": "Grips para Mando",
-    "categories": [{ "name": "Accesorios", "slug": "accessories" }],
-    "rating": 4.3,
+    "slug": "grips-mando-ps5",
+    "title": "Grips para Mando PS5 / PS4",
+    "categories": [
+      {
+        "name": "Accesorios",
+        "slug": "accessories"
+      }
+    ],
     "platforms": [
-      { "name": "PS5", "slug": "ps5" },
-      { "name": "Xbox Series X / S", "slug": "xbox-series-x-s" }
+      {
+        "name": "PS5",
+        "slug": "ps5"
+      },
+      {
+        "name": "Xbox Series X / S",
+        "slug": "xbox-series-x-s"
+      }
     ],
     "price": 60,
-    "type": "product"
+    "rating": 4.3,
+    "shortDescription": "Fundas de silicona antideslizante para los sticks de controles PS5, PS4 y Xbox.",
+    "descriptionTitle": "Más agarre, más control",
+    "description": "Estos grips de silicona se colocan sobre los sticks analógicos para mejorar el agarre y reducir el desgaste. Su textura antideslizante ayuda a mantener la precisión en movimientos rápidos y prolonga la vida útil de los controles. Compatibles con mandos de PS5, PS4 y Xbox.",
+    "edition": "Pack 8 piezas",
+    "details": {
+      "Material": "Silicona antideslizante",
+      "Piezas": "8 unidades",
+      "Compatibilidad": "PS5 / PS4 / Xbox",
+      "Color": "Negro",
+      "Garantía": "3 meses"
+    },
+    "type": "product",
+    "image": "/img/products/controller-thumb-grips-1.webp",
+    "gallery": [
+      "/img/products/controller-thumb-grips-1.webp",
+      "/img/products/controller-thumb-grips-2.webp"
+    ]
   }
 ]

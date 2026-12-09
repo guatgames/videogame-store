@@ -1,0 +1,50 @@
+---
+---
+
+<div class="mt-7 flex flex-col gap-3">
+    <button
+        type="button"
+        data-cart-button
+        class="w-full bg-(--text-blue-primary) py-3 font-semibold text-(--color-white) transition-colors hover:bg-(--blue-accent) focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--text-blue-primary)"
+    >
+        Agregar al carrito
+    </button>
+    <button
+        type="button"
+        data-favorite-button
+        aria-pressed="false"
+        class="w-full border border-(--border-color) bg-transparent py-3 font-semibold text-(--color-white) transition-colors hover:border-(--text-blue-primary) focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--text-blue-primary) aria-pressed:border-(--text-blue-primary) aria-pressed:text-(--text-blue-primary)"
+    >
+        Guardar en favoritos
+    </button>
+</div>
+
+<script>
+    const cartButton =
+        document.querySelector<HTMLButtonElement>("[data-cart-button]");
+    const favoriteButton = document.querySelector<HTMLButtonElement>(
+        "[data-favorite-button]",
+    );
+
+    // Visual feedback only: there is no cart persistence yet
+    if (cartButton) {
+        const defaultLabel: string = cartButton.textContent ?? "";
+
+        cartButton.addEventListener("click", (): void => {
+            cartButton.textContent = "¡Agregado!";
+            window.setTimeout((): void => {
+                cartButton.textContent = defaultLabel;
+            }, 1800);
+        });
+    }
+
+    favoriteButton?.addEventListener("click", (): void => {
+        const isActive: boolean =
+            favoriteButton.getAttribute("aria-pressed") === "true";
+
+        favoriteButton.setAttribute("aria-pressed", String(!isActive));
+        favoriteButton.textContent = isActive
+            ? "Guardar en favoritos"
+            : "Guardado en favoritos";
+    });
+</script>

@@ -5,7 +5,7 @@ import videogamesData from "../data/videogames.json";
 const API_BASE_URL = import.meta.env.PUBLIC_API_URL;
 const RESOURCE = "/videogames";
 
-const videogames = videogamesData as Product[];
+const videogames = videogamesData as unknown as Product[];
 
 // Validates if the response is ok, otherwise throws an error with the status code and path
 async function fetchJson<T>(path: string): Promise<T> {

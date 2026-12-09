@@ -1,0 +1,35 @@
+---
+import type { GetStaticPaths } from "astro";
+import MainLayout from "../../layout/MainLayout.astro";
+import ProductDetail from "../../components/ProductDetail.astro";
+import { getProductBySlug, getProducts } from "../../services/products";
+
+export const getStaticPaths = (async () => {
+  const products = await getProducts();
+
+  return products.map((product) => ({
+    params: { slug: product.slug },
+  }));
+}) satisfies GetStaticPaths;
+
+const slug = Astro.params.slug ?? "";
+const product = await getProductBySlug(slug);
+
+if (!product) {
+  throw new Error(`Product not found: ${slug}`);
+}
+
+const products = await getProducts();
+const related = products
+  .filter((item) => item.id !== product.id)
+  .sort(() => Math.random() - 0.5)
+  .slice(0, 4);
+---
+
+<MainLayout
+  title={`${product.title} | Videogame Store`}
+  description={product.shortDescription ??
+    `Descubre ${product.title} en Videogame Store.`}
+>
+  <ProductDetail product={product} type="product" related={related} />
+</MainLayout>
