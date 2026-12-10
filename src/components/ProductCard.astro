@@ -42,7 +42,7 @@ const remainingCategories = categories.length - visibleCategories.length;
         aria-label={`Ver detalles de ${title}`}
     ></a>
 
-    <div class="flex aspect-square w-full shrink-0 items-center justify-center bg-(--color-white)">
+    <figure class="flex aspect-square w-full shrink-0 items-center justify-center bg-(--color-white)">
         {
             imageSrc ? (
                 <img
@@ -70,7 +70,7 @@ const remainingCategories = categories.length - visibleCategories.length;
                 </svg>
             )
         }
-    </div>
+    </figure>
 
     <div class="flex flex-1 flex-col p-3 sm:p-5">
         <h3 class="truncate text-[16px] font-semibold text-(--color-white) sm:text-[20px]">
