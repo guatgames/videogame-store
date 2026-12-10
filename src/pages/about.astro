@@ -1,0 +1,141 @@
+---
+import MainLayout from "../layout/MainLayout.astro";
+
+const galleryImages = [
+  {
+    src: "/img/about/1.webp",
+    alt: "Jugadores compartiendo una partida en un espacio gamer",
+    width: 756,
+    height: 888,
+    span: "col-span-2 row-span-2",
+  },
+  {
+    src: "/img/about/6.webp",
+    alt: "Ambiente de juego con consolas y accesorios",
+    width: 708,
+    height: 548,
+    span: "col-span-1 row-span-1 md:col-span-2 md:row-span-1",
+  },
+  {
+    src: "/img/about/2.webp",
+    alt: "Rincón de entretenimiento con videojuegos y pantalla",
+    width: 756,
+    height: 608,
+    span: "col-span-1 row-span-1 md:col-span-1 md:row-span-1",
+  },
+  {
+    src: "/img/about/5.webp",
+    alt: "Jugadora con auriculares disfrutando de un videojuego",
+    width: 708,
+    height: 948,
+    span: "col-span-1 row-span-3",
+  },
+  {
+    src: "/img/about/7.webp",
+    alt: "Jugador explorando una aventura con un mando",
+    width: 516,
+    height: 636,
+    span: "col-span-1 row-span-2",
+  },
+  {
+    src: "/img/about/8.webp",
+    alt: "Espacio dedicado a videojuegos y coleccionables",
+    width: 516,
+    height: 860,
+    span: "col-span-1 row-span-1 md:row-span-2",
+  },
+  {
+    src: "/img/about/4.webp",
+    alt: "Jugador concentrado frente a su computadora",
+    width: 612,
+    height: 880,
+    span: "col-span-1 row-span-1",
+  },
+  {
+    src: "/img/about/3.webp",
+    alt: "Detalle de un mando de videojuegos con iluminación ambiental",
+    width: 612,
+    height: 616,
+    span: "col-span-2 row-span-1 md:col-span-1",
+  },
+];
+---
+
+<MainLayout
+  title="Nosotros | Videogame Store"
+  description="Conoce más sobre Videogame Store, nuestra misión, visión y valores. Descubre cómo nos esforzamos por ofrecer la mejor experiencia de compra de videojuegos."
+>
+  <section
+    class="relative isolate overflow-hidden border-b-2 border-(--border-color) bg-[#0b0c10]"
+    aria-labelledby="about-hero-title"
+  >
+    <div class="grid grid-flow-dense grid-cols-2 gap-1.5 auto-rows-[76px] sm:auto-rows-[92px] sm:gap-2 md:grid-cols-4 md:auto-rows-[128px] md:gap-3 lg:auto-rows-[150px] xl:auto-rows-[168px]">
+      {galleryImages.map((image, index) => (
+      <figure class={`relative overflow-hidden ${image.span}`}>
+        <img
+          src={image.src}
+          alt={image.alt}
+          width={image.width}
+          height={image.height}
+          class="h-full w-full object-cover object-center"
+          loading={index < 4 ? "eager" : "lazy"}
+          decoding="async"
+          fetchpriority={index === 0 ? "high" : undefined}
+        />
+      </figure>
+      ))}
+    </div>
+
+    <div
+      class="pointer-events-none absolute inset-0 z-10 bg-gradient-to-b from-black/65 via-black/55 to-black/70"
+      aria-hidden="true"
+    ></div>
+
+    <div class="absolute inset-0 z-20 flex flex-col items-center justify-center px-6 py-10 text-center sm:px-10 md:py-12">
+      <p class="mb-4 text-[10px] font-semibold uppercase tracking-[0.38em] text-(--text-blue-primary) sm:text-xs md:mb-5">
+        SOBRE NOSOTROS
+      </p>
+
+      <h1
+        id="about-hero-title"
+        class="max-w-3xl text-balance text-[38px] font-bold leading-[0.95] tracking-[-0.03em] text-white sm:text-5xl md:text-6xl lg:text-7xl xl:text-[80px]"
+      >
+        El juego nos une
+      </h1>
+
+      <p class="mt-5 max-w-xl text-pretty text-sm leading-relaxed text-white/80 sm:text-base md:mt-6 md:max-w-2xl md:text-lg">
+        Más que videojuegos, compartimos una pasión. Un espacio para
+        descubrir tu próxima aventura y conectar con quienes juegan como
+        tú.
+      </p>
+
+      <div class="mt-8 flex flex-col items-center gap-4 md:mt-10">
+        <span class="h-px w-12 bg-white/40" aria-hidden="true"></span>
+        <p class="text-xl font-bold uppercase tracking-[0.28em] text-white/75 sm:text-xl">
+          PARA CADA JUGADOR. PARA CADA AVENTURA.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section
+    class="border-b-2 border-(--border-color) bg-(--bg-color)"
+    aria-labelledby="about-intro-title"
+  >
+    <div class="mx-auto grid max-w-7xl grid-cols-1 gap-10 px-6 py-16 sm:px-8 md:grid-cols-2 md:items-start md:gap-16 md:px-10 md:py-24 lg:px-12 lg:py-28">
+      <h2
+        id="about-intro-title"
+        class="max-w-md text-balance text-[32px] font-bold leading-[1.05] tracking-[-0.02em] text-white sm:text-4xl md:text-5xl lg:text-6xl"
+      >
+        Somos jugadores, como tú.
+      </h2>
+
+      <p class="max-w-xl text-pretty text-base leading-relaxed text-(--text-grey-primary) md:justify-self-end md:text-lg lg:text-xl">
+        Creemos en esas historias que se quedan contigo, en una partida
+        más y en la emoción de descubrir algo nuevo. Por eso reunimos
+        videojuegos, productos y contenido para acompañarte dentro y
+        fuera de la pantalla.
+      </p>
+    </div>
+  </section>
+</MainLayout>
