@@ -1,34 +1,269 @@
 ---
 import MainLayout from "../layout/MainLayout.astro";
 import BlogCard from "../components/BlogCard.astro";
+import MainBlogCard from "../components/MainBlogCard.astro";
+import FilterCarousel from "../components/FilterCarousel.astro";
+import FilterButton from "../components/FilterButton.astro";
+import type { FilterNavItem } from "../types/filter";
+import { getProductCategories } from "../services/product-categories";
+import { getVideogameCategories } from "../services/videogame-categories";
+import { getVideogamePlatforms } from "../services/videogame-platforms";
 
 const posts = Object.values(
   import.meta.glob("../data/blogs/*.md", { eager: true })
 ) as any[];
+
+type FilterType = "category" | "platform";
+
+interface FilterOption {
+  name: string;
+  slug: string;
+  type: FilterType;
+}
+
+const [productCategories, videogameCategories, platforms] = await Promise.all([
+  getProductCategories(),
+  getVideogameCategories(),
+  getVideogamePlatforms(),
+]);
+
+// Combine the product categories, videogame categories and platforms,
+// removing duplicated slugs (e.g. the shared "Todos" entry)
+const filters: FilterOption[] = [
+  ...productCategories.map(
+    (category: FilterNavItem): FilterOption => ({
+      name: category.name,
+      slug: category.slug,
+      type: "category",
+    })
+  ),
+  ...videogameCategories.map(
+    (category: FilterNavItem): FilterOption => ({
+      name: category.name,
+      slug: category.slug,
+      type: "category",
+    })
+  ),
+  ...platforms.map(
+    (platform: FilterNavItem): FilterOption => ({
+      name: platform.name,
+      slug: platform.slug,
+      type: "platform",
+    })
+  ),
+].filter(
+  (filter: FilterOption, index: number, all: FilterOption[]): boolean =>
+    all.findIndex(
+      (candidate: FilterOption): boolean =>
+        candidate.slug === filter.slug && candidate.type === filter.type
+    ) === index
+);
+
+const allFilter: FilterOption =
+  filters.find((filter: FilterOption): boolean => filter.slug === "all") ?? {
+    name: "Todos",
+    slug: "all",
+    type: "category",
+  };
+
+const getTags = (post: any): string[] =>
+  Array.isArray(post.frontmatter?.tags) ? post.frontmatter.tags : [];
+
+// Normalize text so tags can match names or slugs (accents, spaces and case)
+const normalizeKey = (value: string): string =>
+  value
+    .toLowerCase()
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-+|-+$/g, "");
 ---
 
-<MainLayout 
-  title="Blogs | Videogame Store" 
-  description="Descubre los últimos blogs sobre videojuegos y productos en Videogame Store.">
+<MainLayout
+  title="Blogs | Videogame Store"
+  description="Descubre los últimos blogs sobre videojuegos y productos en Videogame Store."
+>
+  <section class=" max-w-full px-6 py-10 sm:px-8 sm:py-12">
+    <MainBlogCard />
+  </section>
   <section class="mx-auto max-w-7xl px-4 py-10 sm:px-6 sm:py-12">
+    <div class="flex flex-wrap items-center gap-3 lg:flex-nowrap">
+      <svg
+        xmlns="http://www.w3.org/2000/svg"
+        viewBox="0 0 24 24"
+        fill="currentColor"
+        class="h-5 w-5 shrink-0 text-(--color-white)"
+        aria-hidden="true"
+      >
+        <path d="M3 4h18l-7 8v6l-4 2v-8L3 4z" />
+      </svg>
 
-  </section> 
-  <section class="mx-auto max-w-7xl px-4 py-10 sm:px-6 sm:py-12">
-
-    <div class="grid grid-cols-2 gap-3 md:grid-cols-1 md:gap-6">
-      {posts.map((post) => (
-      <BlogCard
-        title={post.frontmatter?.title}
-        description={post.frontmatter?.description}
-        cover={post.frontmatter?.cover}
-        tags={post.frontmatter?.tags}
-        date={post.frontmatter?.date}
-        author={post.frontmatter?.author}
-        href={post.url}
-        readingTime={post.frontmatter?.readingTime}
-      />
-      ))}
+      <FilterCarousel
+        label="Filtrar artículos del blog"
+        className="w-full lg:w-auto lg:flex-1"
+      >
+        {
+          filters.map((filter: FilterOption) => (
+            <FilterButton
+              name={filter.name}
+              slug={filter.slug}
+              filterType={filter.type}
+              active={filter.slug === allFilter.slug && filter.type === allFilter.type}
+            />
+          ))
+        }
+      </FilterCarousel>
     </div>
+
+    <h2
+      data-blog-results-title
+      aria-live="polite"
+      class="mt-8 text-left text-[22px] font-bold leading-tight text-(--color-white) sm:mt-10 sm:text-[26px] md:text-[30px]"
+    >
+      Todos los artículos
+    </h2>
+  </section>
+
+  <section class="mx-auto max-w-7xl px-4 pb-10 sm:px-6 sm:pb-12">
+    <div
+      data-blog-grid
+      class="grid grid-cols-2 gap-3 md:grid-cols-1 md:gap-6"
+    >
+      {posts.map((post) => {
+        const tags: string[] = getTags(post);
+        return (
+          <div
+            class="h-full"
+            data-blog-item
+            data-tags={tags.map(normalizeKey).join(" ")}
+            data-title={post.frontmatter?.title ?? ""}
+          >
+            <BlogCard
+              title={post.frontmatter?.title}
+              description={post.frontmatter?.description}
+              cover={post.frontmatter?.cover}
+              tags={tags}
+              date={post.frontmatter?.date}
+              author={post.frontmatter?.author}
+              href={post.url}
+              readingTime={post.frontmatter?.readingTime}
+            />
+          </div>
+        );
+      })}
+    </div>
+
+    <p
+      data-blog-empty-state
+      class="mt-8 hidden border border-(--border-color) bg-(--color-cards) px-6 py-12 text-center text-sm text-(--text-grey-primary)"
+      role="status"
+    >
+      No se encontraron artículos para este filtro. Prueba con otra categoría o
+      plataforma.
+    </p>
   </section>
 </MainLayout>
 
+<script>
+  type FilterType = "category" | "platform";
+
+  // Normalize text so tags can match names or slugs (accents, spaces and case)
+  const normalizeKey = (value: string): string =>
+    value
+      .toLowerCase()
+      .normalize("NFD")
+      .replace(/[\u0300-\u036f]/g, "")
+      .replace(/[^a-z0-9]+/g, "-")
+      .replace(/^-+|-+$/g, "");
+
+  const filterButtons: HTMLButtonElement[] = Array.from(
+    document.querySelectorAll<HTMLButtonElement>("button[data-category]")
+  );
+  const blogItems: HTMLElement[] = Array.from(
+    document.querySelectorAll<HTMLElement>("[data-blog-item]")
+  );
+  const resultsTitle: HTMLElement | null = document.querySelector<HTMLElement>(
+    "[data-blog-results-title]"
+  );
+  const emptyState: HTMLElement | null = document.querySelector<HTMLElement>(
+    "[data-blog-empty-state]"
+  );
+
+  const getButtonType = (button: HTMLButtonElement): FilterType =>
+    button.dataset.filterType === "platform" ? "platform" : "category";
+
+  const allFilterSlug: string = "all";
+  const allFilterTitle: string = "Todos los artículos";
+
+  const initialButton: HTMLButtonElement | undefined = filterButtons.find(
+    (button: HTMLButtonElement): boolean =>
+      button.getAttribute("aria-pressed") === "true"
+  );
+
+  let activeFilter: string = initialButton?.dataset.category ?? allFilterSlug;
+  let activeFilterType: FilterType = initialButton
+    ? getButtonType(initialButton)
+    : "category";
+
+  // Posts match when one of their tags equals the active filter name or slug
+  const applyFilters = (): void => {
+    const activeButton: HTMLButtonElement | undefined = filterButtons.find(
+      (button: HTMLButtonElement): boolean =>
+        button.dataset.category === activeFilter &&
+        getButtonType(button) === activeFilterType
+    );
+    const activeKeys: string[] = [activeFilter, activeButton?.dataset.categoryName]
+      .filter((value: string | undefined): value is string => Boolean(value))
+      .map(normalizeKey);
+
+    let visibleCount: number = 0;
+
+    blogItems.forEach((item: HTMLElement): void => {
+      const tags: string[] = (item.dataset.tags ?? "")
+        .split(/\s+/)
+        .filter(Boolean);
+      const matchesFilter: boolean =
+        activeFilter === allFilterSlug ||
+        tags.some((tag: string): boolean => activeKeys.includes(tag));
+
+      item.hidden = !matchesFilter;
+      if (matchesFilter) visibleCount += 1;
+    });
+
+    if (emptyState) {
+      emptyState.classList.toggle("hidden", visibleCount > 0);
+    }
+  };
+
+  const setActiveFilter = (slug: string, name: string, type: FilterType): void => {
+    activeFilter = slug;
+    activeFilterType = type;
+
+    filterButtons.forEach((button: HTMLButtonElement): void => {
+      button.setAttribute(
+        "aria-pressed",
+        String(
+          button.dataset.category === slug && getButtonType(button) === type
+        )
+      );
+    });
+
+    if (resultsTitle) {
+      resultsTitle.textContent = slug === allFilterSlug ? allFilterTitle : name;
+    }
+
+    applyFilters();
+  };
+
+  filterButtons.forEach((button: HTMLButtonElement): void => {
+    button.addEventListener("click", (): void => {
+      setActiveFilter(
+        button.dataset.category ?? allFilterSlug,
+        button.dataset.categoryName ?? button.textContent?.trim() ?? "",
+        getButtonType(button)
+      );
+    });
+  });
+
+  applyFilters();
+</script>
