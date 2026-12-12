@@ -175,6 +175,41 @@ const normalizeKey = (value: string): string =>
       No se encontraron artículos para este filtro. Prueba con otra categoría o
       plataforma.
     </p>
+
+    <nav
+      data-blog-pagination
+      aria-label="Paginación de artículos del blog"
+      class="mt-10 hidden flex-col items-center gap-3"
+      hidden
+    >
+      <div class="flex flex-wrap items-center justify-center gap-2">
+        <button
+          type="button"
+          data-blog-pagination-prev
+          class="cursor-pointer border border-(--border-color) bg-transparent px-4 py-1.5 text-xs font-semibold text-(--text-grey-primary) transition-colors hover:border-(--text-blue-primary) hover:text-(--color-white) focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--text-blue-primary) disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:border-(--border-color) disabled:hover:text-(--text-grey-primary) sm:text-sm"
+        >
+          Anterior
+        </button>
+        <div
+          data-blog-pagination-pages
+          class="flex flex-wrap items-center justify-center gap-2"
+        >
+        </div>
+        <button
+          type="button"
+          data-blog-pagination-next
+          class="cursor-pointer border border-(--border-color) bg-transparent px-4 py-1.5 text-xs font-semibold text-(--text-grey-primary) transition-colors hover:border-(--text-blue-primary) hover:text-(--color-white) focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--text-blue-primary) disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:border-(--border-color) disabled:hover:text-(--text-grey-primary) sm:text-sm"
+        >
+          Siguiente
+        </button>
+      </div>
+      <p
+        data-blog-pagination-info
+        aria-live="polite"
+        class="text-xs text-(--text-grey-primary)"
+      >
+      </p>
+    </nav>
   </section>
 </MainLayout>
 
@@ -202,6 +237,26 @@ const normalizeKey = (value: string): string =>
   const emptyState: HTMLElement | null = document.querySelector<HTMLElement>(
     "[data-blog-empty-state]"
   );
+  const blogGrid: HTMLElement | null = document.querySelector<HTMLElement>(
+    "[data-blog-grid]"
+  );
+  const paginationNav: HTMLElement | null = document.querySelector<HTMLElement>(
+    "[data-blog-pagination]"
+  );
+  const paginationPages: HTMLElement | null = document.querySelector<HTMLElement>(
+    "[data-blog-pagination-pages]"
+  );
+  const paginationPrev: HTMLButtonElement | null =
+    document.querySelector<HTMLButtonElement>("[data-blog-pagination-prev]");
+  const paginationNext: HTMLButtonElement | null =
+    document.querySelector<HTMLButtonElement>("[data-blog-pagination-next]");
+  const paginationInfo: HTMLElement | null = document.querySelector<HTMLElement>(
+    "[data-blog-pagination-info]"
+  );
+
+  const PAGE_SIZE: number = 8;
+  const pageButtonClass: string =
+    "min-w-9 cursor-pointer border border-(--border-color) bg-transparent px-3.5 py-1.5 text-center text-xs font-semibold text-(--text-grey-primary) transition-colors hover:border-(--text-blue-primary) hover:text-(--color-white) focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--text-blue-primary) aria-pressed:border-(--text-blue-primary) aria-pressed:bg-(--text-blue-primary) aria-pressed:text-(--color-white) sm:text-sm";
 
   const getButtonType = (button: HTMLButtonElement): FilterType =>
     button.dataset.filterType === "platform" ? "platform" : "category";
@@ -219,8 +274,60 @@ const normalizeKey = (value: string): string =>
     ? getButtonType(initialButton)
     : "category";
 
+  const initialPage: number = Number(
+    new URLSearchParams(window.location.search).get("page")
+  );
+  let currentPage: number =
+    Number.isInteger(initialPage) && initialPage >= 1 ? initialPage : 1;
+  let totalPages: number = 1;
+
+  const renderPagination = (matchedCount: number): void => {
+    if (!paginationNav || !paginationPages || !paginationPrev || !paginationNext) {
+      return;
+    }
+
+    const hasPagination: boolean = totalPages > 1;
+
+    paginationNav.hidden = !hasPagination;
+    paginationNav.classList.toggle("hidden", !hasPagination);
+    paginationNav.classList.toggle("flex", hasPagination);
+
+    if (paginationInfo) {
+      paginationInfo.textContent = hasPagination
+        ? `Página ${currentPage} de ${totalPages} · ${matchedCount} artículo${matchedCount === 1 ? "" : "s"}`
+        : "";
+    }
+
+    if (!hasPagination) {
+      paginationPages.replaceChildren();
+      return;
+    }
+
+    paginationPrev.disabled = currentPage <= 1;
+    paginationNext.disabled = currentPage >= totalPages;
+
+    paginationPages.replaceChildren();
+
+    for (let page: number = 1; page <= totalPages; page += 1) {
+      const pageButton: HTMLButtonElement = document.createElement("button");
+      pageButton.type = "button";
+      pageButton.className = pageButtonClass;
+      pageButton.textContent = String(page);
+      pageButton.dataset.page = String(page);
+      pageButton.setAttribute("aria-label", `Ir a la página ${page}`);
+      pageButton.setAttribute("aria-pressed", String(page === currentPage));
+      if (page === currentPage) {
+        pageButton.setAttribute("aria-current", "page");
+      }
+      pageButton.addEventListener("click", (): void => {
+        goToPage(page);
+      });
+      paginationPages.appendChild(pageButton);
+    }
+  };
+
   // blogs match when one of their tags equals the active filter name or slug
-  const applyFilters = (): void => {
+  const applyFilters = (scrollToGrid: boolean = false): void => {
     const activeButton: HTMLButtonElement | undefined = filterButtons.find(
       (button: HTMLButtonElement): boolean =>
         button.dataset.category === activeFilter &&
@@ -230,24 +337,62 @@ const normalizeKey = (value: string): string =>
       .filter((value: string | undefined): value is string => Boolean(value))
       .map(normalizeKey);
 
-    let visibleCount: number = 0;
+    const matchedItems: HTMLElement[] = blogItems.filter(
+      (item: HTMLElement): boolean => {
+        const tags: string[] = (item.dataset.tags ?? "")
+          .split(/\s+/)
+          .filter(Boolean);
+        return (
+          activeFilter === allFilterSlug ||
+          tags.some((tag: string): boolean => activeKeys.includes(tag))
+        );
+      }
+    );
+
+    totalPages = Math.max(1, Math.ceil(matchedItems.length / PAGE_SIZE));
+    if (currentPage > totalPages) currentPage = totalPages;
+    if (currentPage < 1) currentPage = 1;
+
+    const start: number = (currentPage - 1) * PAGE_SIZE;
+    const visibleItems: Set<HTMLElement> = new Set(
+      matchedItems.slice(start, start + PAGE_SIZE)
+    );
 
     blogItems.forEach((item: HTMLElement): void => {
-      const tags: string[] = (item.dataset.tags ?? "")
-        .split(/\s+/)
-        .filter(Boolean);
-      const matchesFilter: boolean =
-        activeFilter === allFilterSlug ||
-        tags.some((tag: string): boolean => activeKeys.includes(tag));
-
-      item.hidden = !matchesFilter;
-      if (matchesFilter) visibleCount += 1;
+      item.hidden = !visibleItems.has(item);
     });
 
     if (emptyState) {
-      emptyState.classList.toggle("hidden", visibleCount > 0);
+      emptyState.classList.toggle("hidden", matchedItems.length > 0);
+    }
+
+    renderPagination(matchedItems.length);
+
+    const url: URL = new URL(window.location.href);
+    if (currentPage > 1) {
+      url.searchParams.set("page", String(currentPage));
+    } else {
+      url.searchParams.delete("page");
+    }
+    window.history.replaceState(null, "", url.toString());
+
+    if (scrollToGrid) {
+      blogGrid?.scrollIntoView({ behavior: "smooth", block: "start" });
     }
   };
+
+  const goToPage = (page: number): void => {
+    currentPage = Math.min(Math.max(1, page), totalPages);
+    applyFilters(true);
+  };
+
+  paginationPrev?.addEventListener("click", (): void => {
+    goToPage(currentPage - 1);
+  });
+
+  paginationNext?.addEventListener("click", (): void => {
+    goToPage(currentPage + 1);
+  });
 
   const setActiveFilter = (slug: string, name: string, type: FilterType): void => {
     activeFilter = slug;
@@ -266,6 +411,7 @@ const normalizeKey = (value: string): string =>
       resultsTitle.textContent = slug === allFilterSlug ? allFilterTitle : name;
     }
 
+    currentPage = 1;
     applyFilters();
   };
 
