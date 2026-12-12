@@ -26,43 +26,47 @@ const metaParts = [
   author ? `Por ${author}` : "",
   readingTime,
 ].filter(Boolean);
+const normalizedCover = /^(https?:)?\/\//.test(cover) || cover.startsWith("/") ? cover : `/${cover}`;
 ---
 
-<article class="group relative flex flex-col lg:flex-row lg:min-h-[448px] overflow-hidden border-2 border-(--border-color) bg-(--bg-color)">
-  <figure class="w-full lg:w-1/2 xl:w-[55%] shrink-0 overflow-hidden">
+<article class="group relative flex h-[580px] flex-col overflow-hidden border-2 border-(--border-color) bg-(--bg-color) sm:h-[560px] lg:h-[448px] lg:flex-row">
+  <a href={href} class="absolute inset-0 z-0 focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-(--text-blue-primary)" aria-label={`Leer ${title}`}></a>
+  <figure class="relative h-56 w-full shrink-0 overflow-hidden sm:h-60 lg:h-auto lg:w-1/2 xl:w-[55%]">
     <img
-      src={cover}
+      src={normalizedCover}
       alt={title}
-      class="h-60 sm:h-72 lg:h-full w-full object-cover object-center transition-transform duration-300 group-hover:scale-105"
+      width="1024"
+      height="448"
+      class="absolute inset-0 h-full w-full object-cover object-center transition-transform duration-300 group-hover:scale-105"
     />
   </figure>
 
-  <div class="flex flex-col justify-between w-full p-6 sm:p-8 lg:p-12">
-    <div>
-      <p class="text-[13px] sm:text-[14px] font-bold uppercase tracking-wide text-(--text-blue-primary)">
+  <div class="flex min-h-0 w-full flex-col justify-between p-6 sm:p-8 lg:p-12">
+    <div class="min-h-0">
+      <p class="truncate text-[13px] sm:text-[14px] font-bold uppercase tracking-wide text-(--text-blue-primary)">
         {featuredLabel} <span class="mx-1">/</span> {category}
       </p>
 
-      <h2 class="mt-3 text-[26px] sm:text-[32px] lg:text-[40px] leading-[1.15] font-bold text-(--color-white)">
+      <h2 class="mt-3 line-clamp-2 text-[26px] sm:text-[32px] lg:text-[40px] leading-[1.15] font-bold text-(--color-white) sm:line-clamp-3">
         {title}
       </h2>
 
       {description && (
-        <p class="mt-4 text-[15px] sm:text-[16px] lg:text-[18px] leading-relaxed text-(--text-grey-primary)">
+        <p class="mt-4 line-clamp-3 text-[15px] sm:text-[16px] lg:text-[18px] leading-relaxed text-(--text-grey-primary) lg:line-clamp-4">
           {description}
         </p>
       )}
 
       {metaParts.length > 0 && (
-        <p class="mt-6 text-[13px] sm:text-[14px] text-(--text-grey-primary)">
+        <p class="mt-6 truncate text-[13px] sm:text-[14px] text-(--text-grey-primary)">
           {metaParts.join(" · ")}
         </p>
       )}
     </div>
 
-    <a
+      <a
       href={href}
-      class="mt-8 block w-full sm:w-52 bg-(--text-blue-primary) py-3.5 px-6 text-center text-[15px] sm:text-[16px] font-bold text-(--color-white) transition-colors hover:bg-(--blue-accent) focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--text-blue-primary)"
+      class="relative z-10 mt-8 block w-full shrink-0 sm:w-52 bg-(--text-blue-primary) py-3.5 px-6 text-center text-[15px] sm:text-[16px] font-bold text-(--color-white) transition-colors hover:bg-(--blue-accent) focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--text-blue-primary)"
     >
       Leer artículo
     </a>

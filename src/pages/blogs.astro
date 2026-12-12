@@ -9,9 +9,14 @@ import { getProductCategories } from "../services/product-categories";
 import { getVideogameCategories } from "../services/videogame-categories";
 import { getVideogamePlatforms } from "../services/videogame-platforms";
 
-const posts = Object.values(
-  import.meta.glob("../data/blogs/*.md", { eager: true })
-) as any[];
+const blogsModules = import.meta.glob("../data/blogs/*.md", { eager: true }) as Record<string, any>;
+const blogs = Object.values(blogsModules).map((blog: any) => {
+  const fileName = (blog.file ?? "").split("/").pop() ?? "";
+  const slug = fileName.replace(/\.md$/, "");
+  return { ...blog, __slug: slug, __href: `/blogs/${slug}` };
+});
+
+const featuredBlogs = blogs.find((blog: any) => blog.frontmatter?.featured) ?? blogs[0];
 
 type FilterType = "category" | "platform";
 
@@ -66,8 +71,8 @@ const allFilter: FilterOption =
     type: "category",
   };
 
-const getTags = (post: any): string[] =>
-  Array.isArray(post.frontmatter?.tags) ? post.frontmatter.tags : [];
+const getTags = (blog: any): string[] =>
+  Array.isArray(blog.frontmatter?.tags) ? blog.frontmatter.tags : [];
 
 // Normalize text so tags can match names or slugs (accents, spaces and case)
 const normalizeKey = (value: string): string =>
@@ -84,7 +89,16 @@ const normalizeKey = (value: string): string =>
   description="Descubre los últimos blogs sobre videojuegos y productos en Videogame Store."
 >
   <section class=" max-w-full px-6 py-10 sm:px-8 sm:py-12">
-    <MainBlogCard />
+    <MainBlogCard
+      title={featuredBlogs?.frontmatter?.title}
+      description={featuredBlogs?.frontmatter?.description}
+      cover={featuredBlogs?.frontmatter?.cover}
+      tags={featuredBlogs?.frontmatter?.tags}
+      author={featuredBlogs?.frontmatter?.author}
+      href={featuredBlogs?.__href ?? "/blogs"}
+      readingTime={featuredBlogs?.frontmatter?.readingTime}
+      featuredLabel={featuredBlogs?.frontmatter?.featured ? "DESTACADO" : "NOVEDADES"}
+    />
   </section>
   <section class="mx-auto max-w-7xl px-4 py-10 sm:px-6 sm:py-12">
     <div class="flex flex-wrap items-center gap-3 lg:flex-nowrap">
@@ -129,24 +143,24 @@ const normalizeKey = (value: string): string =>
       data-blog-grid
       class="grid grid-cols-2 gap-3 md:grid-cols-1 md:gap-6"
     >
-      {posts.map((post) => {
-        const tags: string[] = getTags(post);
+      {blogs.map((blog) => {
+        const tags: string[] = getTags(blog);
         return (
           <div
             class="h-full"
             data-blog-item
             data-tags={tags.map(normalizeKey).join(" ")}
-            data-title={post.frontmatter?.title ?? ""}
+            data-title={blog.frontmatter?.title ?? ""}
           >
             <BlogCard
-              title={post.frontmatter?.title}
-              description={post.frontmatter?.description}
-              cover={post.frontmatter?.cover}
+              title={blog.frontmatter?.title}
+              description={blog.frontmatter?.description}
+              cover={blog.frontmatter?.cover}
               tags={tags}
-              date={post.frontmatter?.date}
-              author={post.frontmatter?.author}
-              href={post.url}
-              readingTime={post.frontmatter?.readingTime}
+              date={blog.frontmatter?.date}
+              author={blog.frontmatter?.author}
+              href={blog.__href}
+              readingTime={blog.frontmatter?.readingTime}
             />
           </div>
         );
@@ -205,7 +219,7 @@ const normalizeKey = (value: string): string =>
     ? getButtonType(initialButton)
     : "category";
 
-  // Posts match when one of their tags equals the active filter name or slug
+  // blogs match when one of their tags equals the active filter name or slug
   const applyFilters = (): void => {
     const activeButton: HTMLButtonElement | undefined = filterButtons.find(
       (button: HTMLButtonElement): boolean =>

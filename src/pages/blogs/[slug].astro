@@ -1,0 +1,233 @@
+---
+import MainLayout from "../../layout/MainLayout.astro";
+import BlogCard from "../../components/BlogCard.astro";
+
+interface BlogFrontmatter {
+  title?: string;
+  description?: string;
+  cover?: string;
+  tags?: string[];
+  author?: string;
+  date?: string | Date;
+  readingTime?: string;
+  featured?: boolean;
+  subtitle?: string;
+  publisher?: string;
+  heroLabel?: string;
+}
+
+interface BlogModule {
+  frontmatter: BlogFrontmatter;
+  Content: any;
+  file: string;
+}
+
+export async function getStaticPaths() {
+  const getSlug = (file: string): string => {
+    const name = file.split("/").pop() ?? "";
+    return name.replace(/\.md$/, "");
+  };
+
+  const modules = import.meta.glob("../../data/blogs/*.md", { eager: true }) as Record<string, BlogModule>;
+
+  return Object.values(modules).map((post) => {
+    const slug = getSlug(post.file);
+    return {
+      params: { slug },
+      props: { post, slug },
+    };
+  });
+}
+
+const normalizeCover = (cover?: string): string => {
+  const value = cover?.trim() || "/img/hero.png";
+  if (/^(https?:)?\/\//.test(value) || value.startsWith("/")) return value;
+  return `/${value}`;
+};
+
+const getSlug = (file: string): string => {
+  const name = file.split("/").pop() ?? "";
+  return name.replace(/\.md$/, "");
+};
+
+const { post, slug: currentSlug } = Astro.props as { post: BlogModule; slug: string };
+const { frontmatter, Content } = post;
+
+const title = frontmatter.title ?? "Sin título";
+const description = frontmatter.description ?? "";
+const cover = normalizeCover(frontmatter.cover);
+const tags = Array.isArray(frontmatter.tags) ? frontmatter.tags : [];
+const author = frontmatter.author ?? "Videogame Store";
+const readingTime = frontmatter.readingTime ?? "5 min";
+const category = tags[0] ?? "Novedades";
+const heroLabel = frontmatter.heroLabel ?? `${category} · ${frontmatter.publisher ?? "Rockstar Games"}`;
+
+const allModules = import.meta.glob("../../data/blogs/*.md", { eager: true }) as Record<string, BlogModule>;
+const relatedPosts = Object.values(allModules)
+  .map((entry) => {
+    const relSlug = getSlug(entry.file);
+    const fm = entry.frontmatter ?? {};
+    return {
+      slug: relSlug,
+      title: fm.title ?? "Sin título",
+      description: fm.description ?? "",
+      cover: normalizeCover(fm.cover),
+      tags: Array.isArray(fm.tags) ? fm.tags : [],
+      author: fm.author ?? "Videogame Store",
+      readingTime: fm.readingTime ?? "5 min",
+      date: fm.date,
+    };
+  })
+  .filter((entry) => entry.slug !== currentSlug)
+  .slice(0, 3);
+
+const leftRelated = relatedPosts.slice(0, 2);
+const rightRelated = relatedPosts.slice(2, 3);
+const mobileRelated = relatedPosts;
+---
+
+<MainLayout title={`${title} | Videogame Store`} description={description}>
+  <section class="relative w-full overflow-hidden h-[340px] sm:h-[420px] lg:h-[520px]">
+    <img
+      src={cover}
+      alt={title}
+      class="absolute inset-0 h-full w-full object-cover object-center"
+      loading="eager"
+      decoding="async"
+    />
+    <div class="absolute inset-0 bg-gradient-to-t from-(--bg-color) via-(--bg-color)/60 to-black/30"></div>
+    <div class="absolute inset-0 bg-gradient-to-r from-black/35 via-transparent to-transparent"></div>
+
+    <div class="relative z-10 mx-auto flex h-full max-w-7xl flex-col justify-between px-4 py-6 sm:px-6 sm:py-8 lg:py-10">
+      <nav aria-label="Breadcrumb" class="text-[11px] sm:text-xs font-semibold uppercase tracking-wider text-(--color-white)/80">
+        <a href="/blogs" class="transition-colors hover:text-(--color-white)">BLOGS</a>
+        <span class="mx-2 text-(--color-white)/50">/</span>
+        <span class="text-(--color-white)/90">{category.toUpperCase()}</span>
+      </nav>
+
+      <div class="max-w-3xl pb-2 sm:pb-4">
+        <p class="text-[11px] sm:text-xs font-bold uppercase tracking-wider text-(--color-white)/90">
+          {heroLabel.toUpperCase()}
+        </p>
+        <h1 class="mt-3 text-3xl sm:text-5xl lg:text-6xl font-bold leading-tight text-(--color-white)">
+          {title}
+        </h1>
+        <p class="mt-3 text-xs sm:text-sm text-(--text-grey-primary)">
+          {author ? `Por ${author}` : ""}{author && readingTime ? " · " : ""}{readingTime}
+        </p>
+      </div>
+    </div>
+  </section>
+  <section class="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:py-12">
+    <div class="lg:grid lg:grid-cols-12 lg:gap-8">
+      <aside class="hidden lg:block lg:col-span-2" aria-label="Artículos recomendados">
+        {leftRelated.length > 0 && (
+          <div class="lg:sticky lg:top-24">
+            <p class="mb-3 text-[10px] font-semibold uppercase tracking-widest text-(--text-grey-primary)">Publicidad</p>
+            <div class="space-y-6">
+              {leftRelated.map((item) => (
+                <article class="group relative overflow-hidden border border-(--border-color) bg-(--color-cards) transition-colors hover:border-(--text-blue-primary)/60">
+                  <a href={`/blogs/${item.slug}`} class="absolute inset-0 z-10" aria-label={`Leer ${item.title}`}></a>
+                  <img src={item.cover} alt={item.title} class="h-28 w-full object-cover object-center transition-transform duration-300 group-hover:scale-[1.03]" loading="lazy" />
+                  <div class="p-3">
+                    <p class="text-[10px] font-bold uppercase tracking-wide text-(--text-blue-primary)">
+                      {(item.tags[0] ?? "Blog")}
+                    </p>
+                    <h3 class="mt-1.5 line-clamp-2 text-xs font-bold leading-snug text-(--color-white)">
+                      {item.title}
+                    </h3>
+                    <p class="mt-1.5 line-clamp-2 text-[11px] leading-relaxed text-(--text-grey-primary)">
+                      {item.description}
+                    </p>
+                  </div>
+                </article>
+              ))}
+            </div>
+          </div>
+        )}
+      </aside>
+
+      <div class="lg:col-span-8">
+        <article class="mx-auto max-w-3xl">
+          <div class="blog-content text-(--text-grey-primary) [&_h2]:mt-8 [&_h2]:mb-4 [&_h2]:text-2xl [&_h2]:font-bold [&_h2]:leading-tight [&_h2]:text-(--color-white) sm:[&_h2]:text-3xl lg:[&_h2]:text-4xl [&_h2:first-child]:mt-0 [&_h3]:my-8 [&_h3]:text-xl [&_h3]:font-bold [&_h3]:leading-snug [&_h3]:text-(--color-white) sm:[&_h3]:text-2xl [&_p]:mb-5 [&_p]:text-sm [&_p]:leading-relaxed sm:[&_p]:text-base [&_p:last-child]:mb-0 [&_strong]:font-semibold [&_strong]:text-(--color-white) [&_a]:text-(--text-blue-primary) [&_a]:underline [&_a]:underline-offset-2 hover:[&_a]:text-(--blue-accent) [&_ul]:mb-5 [&_ul]:list-disc [&_ul]:space-y-2 [&_ul]:pl-5 [&_ol]:mb-5 [&_ol]:list-decimal [&_ol]:space-y-2 [&_ol]:pl-5 [&_li]:text-sm sm:[&_li]:text-base [&_blockquote]:my-8 [&_blockquote]:border-l-0 [&_blockquote]:pl-0 [&_blockquote]:text-lg [&_blockquote]:font-bold [&_blockquote]:leading-snug [&_blockquote]:text-(--color-white) sm:[&_blockquote]:text-2xl [&_img]:my-6 [&_img]:w-full [&_img]:border [&_img]:border-(--border-color) [&_img]:object-cover [&_hr]:my-8 [&_hr]:border-(--border-color)/50">
+            <Content />
+          </div>
+
+          {tags.length > 0 && (
+            <div class="mt-8 flex flex-wrap gap-2 border-t border-(--border-color)/50 pt-6">
+              {tags.map((tag) => (
+                <span class="border border-(--border-color) bg-(--color-cards) px-3 py-1.5 text-xs font-medium text-(--text-grey-primary)">
+                  {tag}
+                </span>
+              ))}
+            </div>
+          )}
+
+          <div class="mt-8 border-b border-(--border-color)/50 pb-8">
+            <h2 class="text-xl sm:text-2xl font-bold text-(--color-white)">
+              ¿Tú también tienes ganas de volver?
+            </h2>
+            <p class="mt-1 text-xs sm:text-sm text-(--text-grey-primary)">
+              Sigue explorando nuestras novedades, guías y recomendaciones para tu próxima partida.
+            </p>
+            <a
+              href="/blogs"
+              class="mt-3 inline-flex items-center gap-1.5 text-xs sm:text-sm font-semibold text-(--text-blue-primary) transition-colors hover:underline"
+            >
+              Explorar más artículos <span aria-hidden="true">→</span>
+            </a>
+          </div>
+        </article>
+
+        {mobileRelated.length > 0 && (
+          <div class="mt-8 lg:hidden">
+            <p class="mb-3 text-[10px] font-semibold uppercase tracking-widest text-(--text-grey-primary)">Recomendados</p>
+            <div class="grid grid-cols-2 gap-3">
+              {mobileRelated.map((item) => (
+                <div class="h-full">
+                  <BlogCard
+                    title={item.title}
+                    description={item.description}
+                    cover={item.cover}
+                    tags={item.tags}
+                    date={item.date}
+                    author={item.author}
+                    href={`/blogs/${item.slug}`}
+                    readingTime={item.readingTime}
+                  />
+                </div>
+              ))}
+            </div>
+          </div>
+        )}
+      </div>
+
+      <aside class="hidden lg:block lg:col-span-2" aria-label="Más artículos recomendados">
+        {rightRelated.length > 0 && (
+          <div class="lg:sticky lg:top-24">
+            <p class="mb-3 text-[10px] font-semibold uppercase tracking-widest text-(--text-grey-primary)">Publicidad</p>
+            <div class="space-y-6">
+              {rightRelated.map((item) => (
+                <article class="group relative overflow-hidden border border-(--border-color) bg-(--color-cards) transition-colors hover:border-(--text-blue-primary)/60">
+                  <a href={`/blogs/${item.slug}`} class="absolute inset-0 z-10" aria-label={`Leer ${item.title}`}></a>
+                  <img src={item.cover} alt={item.title} class="h-28 w-full object-cover object-center transition-transform duration-300 group-hover:scale-[1.03]" loading="lazy" />
+                  <div class="p-3">
+                    <p class="text-[10px] font-bold uppercase tracking-wide text-(--text-blue-primary)">
+                      {(item.tags[0] ?? "Blog")}
+                    </p>
+                    <h3 class="mt-1.5 line-clamp-2 text-xs font-bold leading-snug text-(--color-white)">
+                      {item.title}
+                    </h3>
+                    <p class="mt-1.5 line-clamp-2 text-[11px] leading-relaxed text-(--text-grey-primary)">
+                      {item.description}
+                    </p>
+                  </div>
+                </article>
+              ))}
+            </div>
+          </div>
+        )}
+      </aside>
+    </div>
+  </section>
+</MainLayout>
