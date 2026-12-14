@@ -1,0 +1,81 @@
+---
+import MainLayout from "../layout/MainLayout.astro";
+import FilterCategoryCard from "../components/FilterCategoryCard.astro";
+import All from "../icons/All.astro";
+import Consoles from "../icons/products/Consoles.astro";
+import Controllers from "../icons/products/Controllers.astro";
+import Headphones from "../icons/products/Headphones.astro";
+import Keyboards from "../icons/products/Keyboards.astro";
+import Mice from "../icons/products/Mice.astro";
+import Monitors from "../icons/products/Monitors.astro";
+import Accessories from "../icons/products/Accessories.astro";
+import Collectibles from "../icons/products/Collectibles.astro";
+import Limited from "../icons/products/Limited.astro";
+import { getProductCategories } from "../services/product-categories";
+
+const categories = await getProductCategories();
+const categoryHref = (slug: string) =>
+    slug === "all" ? "/products/list" : `/products/list/${slug}`;
+
+const iconMap = {
+    all: All,
+    consoles: Consoles,
+    controllers: Controllers,
+    headphones: Headphones,
+    keyboards: Keyboards,
+    mice: Mice,
+    monitors: Monitors,
+    accessories: Accessories,
+    collectibles: Collectibles,
+    limited: Limited,
+} as const;
+---
+
+<MainLayout
+    title="Productos | Videogame Store"
+    description="Explora las categorías de productos de Videogame Store: consolas, mandos, auriculares, teclados, ratones, monitores, accesorios y coleccionables."
+>
+    <div class="bg-(--bg-color)">
+        <section
+            class="flex h-[160px] w-full items-center justify-center bg-(--bg-blue-texts) sm:h-[220px] md:h-[260px]"
+            aria-labelledby="products-title"
+        >
+            <h1
+                id="products-title"
+                class="px-4 text-center text-4xl font-bold leading-tight text-(--text-blue-primary) sm:text-5xl md:text-6xl"
+            >
+                Productos
+            </h1>
+        </section>
+
+        <div class="mx-auto max-w-7xl px-4 py-10 sm:px-6 sm:py-12">
+            <section aria-labelledby="categories-title">
+                <h2
+                    id="categories-title"
+                    class="mb-6 text-left text-[24px] font-bold leading-tight text-(--color-white) sm:mb-8 sm:text-[28px] md:text-[32px]"
+                >
+                    Categorías
+                </h2>
+
+                <div class="grid grid-cols-2 gap-4 lg:grid-cols-4 lg:gap-5">
+                    {
+                        categories.map((category) => {
+                            const Icon = iconMap[category.icon as keyof typeof iconMap];
+                            return (
+                                <FilterCategoryCard
+                                    name={category.name}
+                                    href={categoryHref(category.slug)}
+                                    labelPosition={category.labelPosition}
+                                    iconPosition={category.iconPosition}
+                                    ariaLabel={`Ver productos de la categoría ${category.name}`}
+                                >
+                                    {Icon && <Icon slot="icon" />}
+                                </FilterCategoryCard>
+                            );
+                        })
+                    }
+                </div>
+            </section>
+        </div>
+    </div>
+</MainLayout>

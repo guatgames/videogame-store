@@ -1,0 +1,125 @@
+---
+import type { Product, ProductDetailItem } from "../../types/product";
+
+interface Props {
+    product: Product;
+}
+
+const { product } = Astro.props;
+
+// Accept both record and array shapes for product details
+const detailItems: ProductDetailItem[] = Array.isArray(product.details)
+    ? product.details
+    : Object.entries(product.details ?? {}).map(([label, value]) => ({
+          label,
+          value,
+      }));
+---
+
+<div>
+    <div
+        class="flex gap-8 border-b border-(--border-color)"
+        role="tablist"
+        aria-label="Secciones de información"
+    >
+        <button
+            type="button"
+            role="tab"
+            id="tab-description"
+            aria-controls="panel-description"
+            aria-selected="true"
+            data-tab-button="description"
+            class="-mb-px border-b-2 border-transparent pb-3 text-sm font-semibold text-(--text-grey-primary) transition-colors hover:text-(--color-white) focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--text-blue-primary) aria-selected:border-(--text-blue-primary) aria-selected:font-bold aria-selected:text-(--text-blue-primary)"
+        >
+            Descripción
+        </button>
+        <button
+            type="button"
+            role="tab"
+            id="tab-details"
+            aria-controls="panel-details"
+            aria-selected="false"
+            data-tab-button="details"
+            class="-mb-px border-b-2 border-transparent pb-3 text-sm font-semibold text-(--text-grey-primary) transition-colors hover:text-(--color-white) focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--text-blue-primary) aria-selected:border-(--text-blue-primary) aria-selected:font-bold aria-selected:text-(--text-blue-primary)"
+        >
+            Detalles del producto
+        </button>
+    </div>
+
+    <div class="mt-6">
+        <div
+            role="tabpanel"
+            id="panel-description"
+            aria-labelledby="tab-description"
+            data-tab-panel="description"
+        >
+            {
+                product.descriptionTitle && (
+                    <h2 class="text-xl font-bold text-(--color-white) sm:text-2xl">
+                        {product.descriptionTitle}
+                    </h2>
+                )
+            }
+            <p class="mt-3 text-sm leading-relaxed text-(--text-grey-primary)">
+                {
+                    product.description ??
+                        product.shortDescription ??
+                        "Descripción no disponible."
+                }
+            </p>
+        </div>
+
+        <div
+            role="tabpanel"
+            id="panel-details"
+            aria-labelledby="tab-details"
+            data-tab-panel="details"
+            hidden
+        >
+            {
+                detailItems.length > 0 ? (
+                    <dl class="space-y-3">
+                        {detailItems.map((item) => (
+                            <div class="flex flex-wrap items-baseline justify-between gap-2 border-b border-(--border-color) pb-2.5">
+                                <dt class="text-xs font-semibold uppercase tracking-wide text-(--text-grey-secondary)">
+                                    {item.label}
+                                </dt>
+                                <dd class="text-sm text-(--color-white)">
+                                    {item.value}
+                                </dd>
+                            </div>
+                        ))}
+                    </dl>
+                ) : (
+                    <p class="text-sm text-(--text-grey-primary)">
+                        No hay detalles adicionales disponibles.
+                    </p>
+                )
+            }
+        </div>
+    </div>
+</div>
+
+<script>
+    const tabButtons = Array.from(
+        document.querySelectorAll<HTMLButtonElement>("[data-tab-button]"),
+    );
+    const tabPanels = Array.from(
+        document.querySelectorAll<HTMLElement>("[data-tab-panel]"),
+    );
+
+    // Toggle between the description and product details panels
+    tabButtons.forEach((button: HTMLButtonElement): void => {
+        button.addEventListener("click", (): void => {
+            const target: string | undefined = button.dataset.tabButton;
+
+            tabButtons.forEach((item: HTMLButtonElement): void => {
+                item.setAttribute("aria-selected", String(item === button));
+            });
+
+            tabPanels.forEach((panel: HTMLElement): void => {
+                panel.hidden = panel.dataset.tabPanel !== target;
+            });
+        });
+    });
+</script>

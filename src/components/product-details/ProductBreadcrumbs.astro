@@ -1,0 +1,57 @@
+---
+import type { Product, ProductType } from "../../types/product";
+
+interface Props {
+    product: Product;
+    type: ProductType;
+}
+
+const { product, type } = Astro.props;
+
+const isVideogame = type === "videogame";
+const sectionLabel = isVideogame ? "Videojuegos" : "Productos";
+const sectionHref = isVideogame ? "/videogames" : "/products";
+const listingHref = `${sectionHref}/list`;
+
+const primaryCategory = product.categories[0];
+const categoryHref = primaryCategory
+    ? `${listingHref}?categoria=${encodeURIComponent(primaryCategory.slug)}`
+    : listingHref;
+---
+
+<div class="mx-auto max-w-7xl px-4 pt-5 sm:px-6 sm:pt-6">
+    <nav aria-label="Ruta de navegación">
+        <ol class="flex flex-wrap items-center gap-2 text-xs text-(--text-grey-primary)">
+            <li>
+                <a
+                    href={sectionHref}
+                    class="transition-colors hover:text-(--color-white) focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--text-blue-primary)"
+                >
+                    {sectionLabel}
+                </a>
+            </li>
+            {
+                primaryCategory && (
+                    <>
+                        <li aria-hidden="true">/</li>
+                        <li>
+                            <a
+                                href={categoryHref}
+                                class="transition-colors hover:text-(--color-white) focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--text-blue-primary)"
+                            >
+                                {primaryCategory.name}
+                            </a>
+                        </li>
+                    </>
+                )
+            }
+            <li aria-hidden="true">/</li>
+            <li>
+                <span
+                    class="text-(--text-grey-secondary)"
+                    aria-current="page">{product.title}</span
+                >
+            </li>
+        </ol>
+    </nav>
+</div>

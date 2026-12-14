@@ -1,0 +1,29 @@
+---
+import type { GetStaticPaths } from "astro";
+import MainLayout from "../../../layout/MainLayout.astro";
+import ProductListing from "../../../components/ProductListing.astro";
+import { getProducts } from "../../../services/products";
+import { getProductCategories } from "../../../services/product-categories";
+
+export const getStaticPaths = (async () => {
+    const categories = await getProductCategories();
+
+    return categories.map((category) => ({
+        params: { slug: category.slug },
+    }));
+}) satisfies GetStaticPaths;
+
+const products = await getProducts();
+const categories = await getProductCategories();
+---
+
+<MainLayout
+    title="Lista de Productos | Videogame Store"
+    description="Explora el catálogo completo de productos de Videogame Store: consolas, mandos, auriculares, teclados, monitores, ratones, accesorios y coleccionables."
+>
+    <ProductListing
+        products={products}
+        categories={categories}
+        initialCategory={Astro.params.slug}
+    />
+</MainLayout>

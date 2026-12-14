@@ -1,0 +1,158 @@
+---
+interface Props {
+    label?: string;
+    className?: string;
+}
+
+const { label = "Filtrar por categoría", className = "" } = Astro.props;
+---
+
+<div
+    class:list={["flex min-w-0 items-center gap-2", className]}
+    data-carousel
+    role="group"
+    aria-label={label}
+>
+    <button
+        type="button"
+        data-carousel-prev
+        aria-label="Ver categorías anteriores"
+        class="inline-flex h-8 w-8 shrink-0 cursor-pointer items-center justify-center border border-(--border-color) bg-transparent text-(--color-white) transition-colors hover:border-(--text-blue-primary) hover:text-(--text-blue-primary) focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--text-blue-primary) disabled:pointer-events-none disabled:opacity-30"
+    >
+        <svg
+            xmlns="http://www.w3.org/2000/svg"
+            viewBox="0 0 24 24"
+            fill="currentColor"
+            class="h-5 w-5"
+            aria-hidden="true"
+        >
+            <path d="M15.41 7.41 14 6l-6 6 6 6 1.41-1.41L10.83 12z" />
+        </svg>
+    </button>
+
+    <div
+        data-carousel-track
+        class="flex min-w-0 flex-1 snap-x snap-proximity items-center gap-2 overflow-x-auto overscroll-x-contain scroll-smooth [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+    >
+        <slot />
+    </div>
+
+    <button
+        type="button"
+        data-carousel-next
+        aria-label="Ver más categorías"
+        class="inline-flex h-8 w-8 shrink-0 cursor-pointer items-center justify-center border border-(--border-color) bg-transparent text-(--color-white) transition-colors hover:border-(--text-blue-primary) hover:text-(--text-blue-primary) focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--text-blue-primary) disabled:pointer-events-none disabled:opacity-30"
+    >
+        <svg
+            xmlns="http://www.w3.org/2000/svg"
+            viewBox="0 0 24 24"
+            fill="currentColor"
+            class="h-5 w-5"
+            aria-hidden="true"
+        >
+            <path d="M8.59 16.59 10 18l6-6-6-6-1.41 1.41L13.17 12z" />
+        </svg>
+    </button>
+</div>
+
+<script>
+    const carousels: HTMLElement[] = Array.from(
+        document.querySelectorAll<HTMLElement>("[data-carousel]"),
+    );
+
+    carousels.forEach((carousel: HTMLElement): void => {
+        const track: HTMLElement | null =
+            carousel.querySelector<HTMLElement>("[data-carousel-track]");
+        const prevButton: HTMLButtonElement | null =
+            carousel.querySelector<HTMLButtonElement>("[data-carousel-prev]");
+        const nextButton: HTMLButtonElement | null =
+            carousel.querySelector<HTMLButtonElement>("[data-carousel-next]");
+
+        if (!track) return;
+
+        const updateControls = (): void => {
+            const maxScroll: number = track.scrollWidth - track.clientWidth;
+            const atStart: boolean = track.scrollLeft <= 1;
+            const atEnd: boolean = track.scrollLeft >= maxScroll - 1;
+
+            if (prevButton) prevButton.disabled = atStart;
+            if (nextButton) nextButton.disabled = maxScroll <= 1 || atEnd;
+        };
+
+        const scrollByPage = (direction: number): void => {
+            track.scrollBy({
+                left: direction * Math.max(track.clientWidth * 0.8, 160),
+                behavior: "smooth",
+            });
+        };
+
+        prevButton?.addEventListener("click", (): void => scrollByPage(-1));
+        nextButton?.addEventListener("click", (): void => scrollByPage(1));
+        track.addEventListener("scroll", updateControls, { passive: true });
+
+        // Keep the arrows in sync when the viewport or content changes
+        if (typeof ResizeObserver !== "undefined") {
+            new ResizeObserver(updateControls).observe(track);
+        } else {
+            window.addEventListener("resize", updateControls);
+        }
+
+        // Drag to scroll with the mouse; touch already scrolls natively
+        let isDragging: boolean = false;
+        let startX: number = 0;
+        let startScroll: number = 0;
+        let didMove: boolean = false;
+
+        track.addEventListener("pointerdown", (event: PointerEvent): void => {
+            if (event.pointerType !== "mouse" || event.button !== 0) return;
+            isDragging = true;
+            didMove = false;
+            startX = event.clientX;
+            startScroll = track.scrollLeft;
+        });
+
+        track.addEventListener("pointermove", (event: PointerEvent): void => {
+            if (!isDragging) return;
+
+            const delta: number = event.clientX - startX;
+            if (!didMove && Math.abs(delta) > 4) {
+                didMove = true;
+                // Capture only after a real drag so plain clicks still work
+                track.setPointerCapture(event.pointerId);
+            }
+            if (!didMove) return;
+
+            track.scrollLeft = startScroll - delta;
+            event.preventDefault();
+        });
+
+        const endDrag = (event: PointerEvent): void => {
+            if (!isDragging) return;
+            isDragging = false;
+            if (track.hasPointerCapture(event.pointerId)) {
+                track.releasePointerCapture(event.pointerId);
+            }
+        };
+
+        track.addEventListener("pointerup", endDrag);
+        track.addEventListener("pointercancel", endDrag);
+        track.addEventListener("pointerleave", (event: PointerEvent): void => {
+            if (event.pointerType === "mouse") endDrag(event);
+        });
+
+        // Avoid triggering a pill after a drag gesture
+        track.addEventListener(
+            "click",
+            (event: MouseEvent): void => {
+                if (!didMove) return;
+                event.preventDefault();
+                event.stopPropagation();
+                didMove = false;
+            },
+            true,
+        );
+
+        updateControls();
+        window.requestAnimationFrame(updateControls);
+    });
+</script>
