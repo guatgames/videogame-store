@@ -1,7 +1,7 @@
 ---
 import type { GetStaticPaths } from "astro";
 import MainLayout from "../../layout/MainLayout.astro";
-import ProductDetail from "../../components/ProductDetail.astro";
+import ProductDetail from "../../components/products/ProductDetail.astro";
 import { getProductBySlug, getProducts } from "../../services/products";
 
 export const getStaticPaths = (async () => {

@@ -1,5 +1,5 @@
 ---
-import type { ProductActionsProps } from "../../type/product";
+import type { ProductActionsProps } from "../../../type/product";
 
 const { product }= Astro.props as ProductActionsProps;
 const productPayload = JSON.stringify(product);
@@ -25,8 +25,8 @@ const productPayload = JSON.stringify(product);
 </div>
 
 <script>
-    import { addToCart } from "../../utils/cart";
-    import type { Product } from "../../type/product";
+    import { addToCart } from "../../../utils/cart";
+    import type { Product } from "../../../type/product";
 
     const cartButton =
         document.querySelector<HTMLButtonElement>("[data-cart-button]");

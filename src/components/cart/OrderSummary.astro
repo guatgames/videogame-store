@@ -1,0 +1,77 @@
+---
+
+---
+
+<aside class="lg:col-span-4 lg:sticky lg:top-6">
+    <form
+        id="order-summary-form"
+        class="border border-(--border-color) bg-(--color-cards) p-5 sm:p-6"
+        novalidate
+    >
+        <h2 class="text-xl font-bold text-(--color-white)">Resumen del pedido</h2>
+
+        <div class="mt-6 space-y-4 text-sm">
+            <div class="flex items-center justify-between gap-4">
+                <span id="summary-subtotal-label" class="text-(--text-grey-primary)">Subtotal (0 productos)</span>
+                <span id="summary-subtotal" class="font-semibold text-(--color-white)">Q0</span>
+            </div>
+            <div class="flex items-start justify-between gap-4">
+                <span class="text-(--text-grey-primary)">Envío</span>
+                <span class="text-right font-medium text-(--color-white)">Por calcular</span>
+            </div>
+            <p class="text-xs leading-relaxed text-(--text-grey-secondary)">
+                El costo de envío se calcula al ingresar tu dirección.
+            </p>
+        </div>
+
+        <div class="mt-6 border-t border-(--border-color) pt-6">
+            <label for="coupon-code" class="block text-sm font-medium text-(--color-white)">
+                ¿Tienes un cupón de descuento?
+            </label>
+            <div class="mt-3 flex flex-col gap-2 sm:flex-row">
+                <input
+                    id="coupon-code"
+                    name="coupon"
+                    type="text"
+                    inputmode="text"
+                    autocomplete="off"
+                    placeholder="Código de cupón"
+                    class="min-w-0 flex-1 border border-(--border-color) bg-(--bg-color) px-3 py-3 text-sm text-(--color-white) placeholder:text-(--text-grey-secondary) focus:border-(--text-blue-primary) focus:outline-none"
+                />
+                <button
+                    id="apply-coupon"
+                    type="submit"
+                    class="border border-(--border-color) bg-transparent px-5 py-3 text-sm font-semibold text-(--color-white) transition-colors hover:border-(--text-blue-primary) hover:text-(--text-blue-primary) focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--text-blue-primary)"
+                >
+                    Aplicar
+                </button>
+            </div>
+            <p id="coupon-feedback" class="mt-2 min-h-[1.25rem] text-xs text-(--text-grey-secondary)" aria-live="polite"></p>
+            <div id="discount-row" class="mt-3 hidden items-center justify-between gap-4 text-sm">
+                <span class="text-(--text-grey-primary)">Descuento</span>
+                <span id="summary-discount" class="font-semibold text-[#7DD3A8]">-Q0</span>
+            </div>
+        </div>
+
+        <div class="mt-6 border-t border-(--border-color) pt-6">
+            <div class="flex items-end justify-between gap-4">
+                <span class="text-base font-semibold text-(--color-white)">Total</span>
+                <span id="summary-total" class="text-3xl font-bold text-(--color-white)">Q0</span>
+            </div>
+            <p class="mt-2 text-xs text-(--text-grey-secondary)">Más gastos de envío, si corresponden.</p>
+
+            <button
+                id="checkout-btn"
+                type="button"
+                disabled
+                class="mt-6 w-full bg-[#3B66F5] px-5 py-3.5 text-sm font-semibold text-white transition-colors hover:bg-(--blue-accent) focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--text-blue-primary) disabled:cursor-not-allowed disabled:opacity-60"
+            >
+                Continuar con el pago
+            </button>
+            <p id="checkout-feedback" class="mt-3 min-h-[1.25rem] text-xs text-(--text-grey-secondary)" aria-live="polite"></p>
+            <p class="mt-2 text-xs leading-relaxed text-(--text-grey-secondary)">
+                Revisa tus datos y el método de pago en el siguiente paso.
+            </p>
+        </div>
+    </form>
+</aside>
