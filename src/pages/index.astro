@@ -1,0 +1,48 @@
+---
+import MainLayout from "../layout/MainLayout.astro";
+import ProductCard from "../components/ProductCard.astro";
+import { getFeaturedProducts } from "../services/featured";
+
+const featuredProducts = await getFeaturedProducts();
+---
+
+<MainLayout
+    title="Inicio | Videogame Store"
+    description="Descubre los productos destacados de Videogame Store."
+>
+    <div class="bg-(--bg-color)">
+        <section
+            class="relative h-[320px] w-full overflow-hidden sm:h-[380px] md:h-[420px] xl:h-[480px] border-2 border-(--border-color)"
+            aria-labelledby="hero-title"
+        >
+                <img
+                    src="img/hero.png"
+                    alt="Portada de Videogame Store"
+                    class="absolute inset-0 h-full w-full object-cover object-center"
+                />
+            
+        </section>
+
+        <section
+            class="mx-auto max-w-7xl px-4 py-10 sm:px-6 sm:py-12"
+            aria-labelledby="featured-products-title"
+        >
+            <h2
+                id="featured-products-title"
+                class="mb-6 text-left text-[28px] font-bold leading-tight text-(--color-white) sm:mb-8 md:text-[32px] lg:text-[36px]"
+            >
+                Productos Destacados
+            </h2>
+
+            <div
+                class="grid grid-cols-2 gap-3 sm:gap-6 lg:grid-cols-4"
+            >
+                {
+                    featuredProducts.map((product) => (
+                        <ProductCard product={product} />
+                    ))
+                }
+            </div>
+        </section>
+    </div>
+</MainLayout>

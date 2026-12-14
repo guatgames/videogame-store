@@ -1,0 +1,111 @@
+---
+import MainLayout from "../layout/MainLayout.astro";
+import FilterCategoryCard from "../components/FilterCategoryCard.astro";
+import All from "../icons/All.astro";
+import Switch2 from "../icons/filters/Switch2.astro";
+import PlaystationFill from "../icons/filters/PlaystationFill.astro";
+import Xbox from "../icons/filters/Xbox.astro";
+import Sports from "../icons/filters/Sports.astro";
+import Family from "../icons/filters/Family.astro";
+import MagicWand from "../icons/filters/MagicWand.astro";
+import Star from "../icons/filters/Star.astro";
+import { getVideogamePlatforms } from "../services/videogame-platforms";
+import { getVideogameCategories } from "../services/videogame-categories";
+
+const platforms = await getVideogamePlatforms();
+const categories = await getVideogameCategories();
+
+const platformHref = (slug: string) => `/videogames/list/${slug}`;
+const categoryHref = (slug: string) => `/videogames/list/${slug}`;
+
+const platformIconMap = {
+    switch2: Switch2,
+    playstation: PlaystationFill,
+    xbox: Xbox,
+} as const;
+
+const categoryIconMap = {
+    all: All,
+    sports: Sports,
+    family: Family,
+    "magic-wand": MagicWand,
+    star: Star,
+} as const;
+---
+
+<MainLayout
+    title="Videojuegos | Videogame Store"
+    description="Explora nuestro catálogo de videojuegos por plataforma y categoría en Videogame Store. Comienza eligiendo una categoria de videojuegos de tu interes"
+>
+    <div class="bg-(--bg-color)">
+        <section
+            class="flex h-[160px] w-full items-center justify-center bg-(--bg-blue-texts) sm:h-[220px] md:h-[260px]"
+            aria-labelledby="videogames-title"
+        >
+            <h1
+                id="videogames-title"
+                class="px-4 text-center text-4xl font-bold leading-tight text-(--text-blue-primary) sm:text-5xl md:text-6xl"
+            >
+                Videojuegos
+            </h1>
+        </section>
+
+        <div class="mx-auto max-w-7xl px-4 py-10 sm:px-6 sm:py-12">
+            <section aria-labelledby="platforms-title">
+                <h2
+                    id="platforms-title"
+                    class="mb-6 text-left text-[24px] font-bold leading-tight text-(--color-white) sm:mb-8 sm:text-[28px] md:text-[32px]"
+                >
+                    Plataforma
+                </h2>
+
+                <div class="grid grid-cols-2 gap-4 sm:grid-cols-3 sm:gap-5 lg:grid-cols-4">
+                    {
+                        platforms.map((platform) => {
+                            const Icon = platformIconMap[platform.icon as keyof typeof platformIconMap];
+                            return (
+                                <FilterCategoryCard
+                                    name={platform.name}
+                                    href={platformHref(platform.slug)}
+                                    labelPosition={platform.labelPosition}
+                                    iconPosition={platform.iconPosition}
+                                    ariaLabel={`Ver videojuegos de la plataforma ${platform.name}`}
+                                >
+                                    {Icon && <Icon slot="icon" />}
+                                </FilterCategoryCard>
+                            );
+                        })
+                    }
+                </div>
+            </section>
+
+            <section class="mt-10 sm:mt-14" aria-labelledby="categories-title">
+                <h2
+                    id="categories-title"
+                    class="mb-6 text-left text-[24px] font-bold leading-tight text-(--color-white) sm:mb-8 sm:text-[28px] md:text-[32px]"
+                >
+                    Categorias
+                </h2>
+
+                <div class="grid grid-cols-2 gap-4 lg:grid-cols-4 lg:gap-5">
+                    {
+                        categories.map((category) => {
+                            const Icon = categoryIconMap[category.icon as keyof typeof categoryIconMap];
+                            return (
+                                <FilterCategoryCard
+                                    name={category.name}
+                                    href={categoryHref(category.slug)}
+                                    labelPosition={category.labelPosition}
+                                    iconPosition={category.iconPosition}
+                                    ariaLabel={`Ver videojuegos de la categoría ${category.name}`}
+                                >
+                                    {Icon && <Icon slot="icon" />}
+                                </FilterCategoryCard>
+                            );
+                        })
+                    }
+                </div>
+            </section>
+        </div>
+    </div>
+</MainLayout>

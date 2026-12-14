@@ -1,0 +1,47 @@
+---
+import type { GetStaticPaths } from "astro";
+import MainLayout from "../../layout/MainLayout.astro";
+import ProductDetail from "../../components/ProductDetail.astro";
+import type { Product } from "../../types/product";
+import { getVideogameBySlug, getVideogames } from "../../services/videogames";
+import { getProducts } from "../../services/products";
+
+export const getStaticPaths = (async () => {
+    const videogames = await getVideogames();
+
+    return videogames.map((videogame) => ({
+        params: { slug: videogame.slug },
+    }));
+}) satisfies GetStaticPaths;
+
+const slug = Astro.params.slug ?? "";
+const product = await getVideogameBySlug(slug);
+
+if (!product) {
+    throw new Error(`Videogame not found: ${slug}`);
+}
+
+const videogames = await getVideogames();
+const products = await getProducts();
+
+// Prefer related videogames that share a category, then fill with products
+const sharesCategory = (item: Product): boolean =>
+    item.categories.some((category) =>
+        product.categories.some((current) => current.slug === category.slug),
+    );
+
+const otherVideogames = videogames.filter((item) => item.id !== product.id);
+const related = [
+    ...otherVideogames.filter(sharesCategory),
+    ...otherVideogames.filter((item) => !sharesCategory(item)),
+    ...products,
+].slice(0, 4);
+---
+
+<MainLayout
+    title={`${product.title} | Videogame Store`}
+    description={product.shortDescription ??
+        `Descubre ${product.title} en Videogame Store.`}
+>
+    <ProductDetail product={product} type="videogame" related={related} />
+</MainLayout>

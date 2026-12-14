@@ -1,0 +1,23 @@
+[
+  {
+    "name": "Switch 2",
+    "slug": "switch-2",
+    "icon": "switch2",
+    "labelPosition": "bottom-right",
+    "iconPosition": "top-left"
+  },
+  {
+    "name": "Playstation 5",
+    "slug": "ps5",
+    "icon": "playstation",
+    "labelPosition": "top-left",
+    "iconPosition": "bottom-right"
+  },
+  {
+    "name": "Xbox Series S/X",
+    "slug": "xbox-series-x-s",
+    "icon": "xbox",
+    "labelPosition": "bottom-left",
+    "iconPosition": "top-right"
+  }
+]

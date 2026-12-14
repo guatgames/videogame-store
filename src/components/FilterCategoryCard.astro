@@ -1,0 +1,51 @@
+---
+import type {
+    FilterCategoryCardProps,
+    FilterPosition,
+} from "../types/filter";
+
+type Props = FilterCategoryCardProps;
+
+const {
+    name,
+    href,
+    labelPosition = "bottom-left",
+    iconPosition = "top-right",
+    ariaLabel,
+}: Props = Astro.props;
+
+const iconPositionClasses: Partial<Record<FilterPosition, string>> = {
+    "top-left": "top-0 left-0",
+    "top-right": "top-0 right-0",
+    "bottom-left": "bottom-0 left-0",
+    "bottom-right": "bottom-0 right-0",
+};
+
+const labelPositionClasses: Partial<Record<FilterPosition, string>> = {
+    "top-left": "top-0 left-0 text-left",
+    "top-right": "top-0 right-0 text-right",
+    "bottom-left": "bottom-0 left-0 text-left",
+    "bottom-right": "bottom-0 right-0 text-right",
+};
+---
+
+<a
+    href={href}
+    aria-label={ariaLabel ?? name}
+    class="relative block aspect-square overflow-hidden border border-(--border-color) bg-(--color-cards) text-(--text-blue-primary) transition-[scale,border-color] duration-200 ease-in-out hover:scale-[1.02] hover:border-(--text-blue-primary) focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-(--text-blue-primary) motion-reduce:transition-none motion-reduce:hover:scale-100"
+>
+    <span class="pointer-events-none absolute inset-4 sm:inset-5">
+        <span
+            class={`absolute h-[64%] w-[64%] sm:h-[45%] sm:w-[45%] lg:h-[64%] lg:w-[64%] [&>svg]:h-full [&>svg]:w-full ${iconPositionClasses[iconPosition] ?? ""}`}
+            aria-hidden="true"
+        >
+            <slot name="icon" />
+        </span>
+
+        <span
+            class={`absolute w-full text-xl font-bold leading-tight sm:text-2xl lg:text-3xl ${labelPositionClasses[labelPosition] ?? ""}`}
+        >
+            {name}
+        </span>
+    </span>
+</a>
