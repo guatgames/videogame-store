@@ -1,12 +1,5 @@
 ---
-interface Props {
-    name: string;
-    slug: string;
-    aliases?: string[];
-    filterType?: "category" | "platform";
-    active?: boolean;
-    className?: string;
-}
+import type { FilterButtonProps } from "../type/filter";
 
 const {
     name,
@@ -15,7 +8,7 @@ const {
     filterType = "category",
     active = false,
     className = "",
-} = Astro.props;
+}= Astro.props as FilterButtonProps;
 ---
 
 <button

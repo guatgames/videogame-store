@@ -1,14 +1,5 @@
 ---
-interface Props {
-  title?: string;
-  description?: string;
-  cover?: string;
-  tags?: string[];
-  author?: string;
-  href?: string;
-  readingTime?: string;
-  featuredLabel?: string;
-}
+import type { MainBlogCardProps } from "../type/blog";
 
 const {
   title = "Sin título",
@@ -19,7 +10,7 @@ const {
   href = "#",
   readingTime = "5 min",
   featuredLabel = "DESTACADO",
-} = Astro.props as Props;
+}= Astro.props as MainBlogCardProps;
 
 const category = tags[0] ?? "Novedades";
 const metaParts = [

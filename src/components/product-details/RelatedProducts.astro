@@ -1,12 +1,8 @@
 ---
-import type { Product } from "../../types/product";
+import type { RelatedProductsProps } from "../../type/product";
 import ProductCard from "../ProductCard.astro";
 
-interface Props {
-    products: Product[];
-}
-
-const { products } = Astro.props;
+const { products }= Astro.props as RelatedProductsProps;
 ---
 
 {

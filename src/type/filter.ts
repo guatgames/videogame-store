@@ -15,3 +15,25 @@ export interface FilterNavItem {
   labelPosition?: FilterPosition;
   iconPosition?: FilterPosition;
 }
+
+export type FilterType = "category" | "platform";
+
+export interface FilterOption {
+  name: string;
+  slug: string;
+  type: FilterType;
+}
+
+export interface FilterButtonProps {
+    name: string;
+    slug: string;
+    aliases?: string[];
+    filterType?: FilterType;
+    active?: boolean;
+    className?: string;
+}
+
+export interface FilterCarouselProps {
+    label?: string;
+    className?: string;
+}

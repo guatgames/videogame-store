@@ -4,7 +4,7 @@ import BlogCard from "../components/BlogCard.astro";
 import MainBlogCard from "../components/MainBlogCard.astro";
 import FilterCarousel from "../components/FilterCarousel.astro";
 import FilterButton from "../components/FilterButton.astro";
-import type { FilterNavItem } from "../types/filter";
+import type { FilterNavItem, FilterOption } from "../type/filter";
 import { getProductCategories } from "../services/product-categories";
 import { getVideogameCategories } from "../services/videogame-categories";
 import { getVideogamePlatforms } from "../services/videogame-platforms";
@@ -18,13 +18,6 @@ const blogs = Object.values(blogsModules).map((blog: any) => {
 
 const featuredBlogs = blogs.find((blog: any) => blog.frontmatter?.featured) ?? blogs[0];
 
-type FilterType = "category" | "platform";
-
-interface FilterOption {
-  name: string;
-  slug: string;
-  type: FilterType;
-}
 
 const [productCategories, videogameCategories, platforms] = await Promise.all([
   getProductCategories(),
@@ -214,7 +207,7 @@ const normalizeKey = (value: string): string =>
 </MainLayout>
 
 <script>
-  type FilterType = "category" | "platform";
+  import type { FilterType } from "../type/filter";
 
   // Normalize text so tags can match names or slugs (accents, spaces and case)
   const normalizeKey = (value: string): string =>

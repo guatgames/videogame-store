@@ -1,13 +1,9 @@
 ---
-import type { Product } from "../../types/product";
+import type { ProductInfoProps } from "../../type/product";
 import ProductInfoTabs from "./ProductInfoTabs.astro";
 import ProductSpecs from "./ProductSpecs.astro";
 
-interface Props {
-    product: Product;
-}
-
-const { product } = Astro.props;
+const { product }= Astro.props as ProductInfoProps;
 ---
 
 <section

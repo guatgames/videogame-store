@@ -6,24 +6,10 @@ import type {
     Product,
     ProductCategory,
     ProductPlatform,
-} from "../types/product";
-import type { FilterNavItem } from "../types/filter";
+    ProductListingProps,
+} from "../type/product";
+import type { FilterNavItem, FilterOption } from "../type/filter";
 
-interface Props {
-    products: Product[];
-    categories: FilterNavItem[];
-    platforms?: FilterNavItem[];
-    initialCategory?: string;
-    heading?: string;
-    allTitle?: string;
-    emptyMessage?: string;
-}
-
-interface FilterOption {
-    name: string;
-    slug: string;
-    type: "category" | "platform";
-}
 
 const {
     products,
@@ -33,7 +19,7 @@ const {
     heading = "Productos",
     allTitle = "Todos los productos",
     emptyMessage = "No se encontraron productos que coincidan con tu búsqueda. Prueba con otra categoría o término.",
-}: Props = Astro.props;
+}= Astro.props as ProductListingProps;
 
 // Filters come from the category JSON plus the platform JSON
 const categoryOptions: FilterOption[] = categories.map(
@@ -203,7 +189,7 @@ const activeTitle: string =
 </div>
 
 <script>
-    type FilterType = "category" | "platform";
+    import type { FilterType } from "../type/filter";
 
     // Normalize text for accent-insensitive matching
     const normalizeText = (value: string): string =>

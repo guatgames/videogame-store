@@ -1,13 +1,9 @@
 ---
-import type { Product } from "../../types/product";
+import type { ProductSummaryProps } from "../../type/product";
 import ProductActions from "./ProductActions.astro";
 import ProductPlatformSelector from "./ProductPlatformSelector.astro";
 
-interface Props {
-    product: Product;
-}
-
-const { product } = Astro.props;
+const { product }= Astro.props as ProductSummaryProps;
 
 const platforms = product.platforms ?? [];
 const formattedPrice = `Q${product.price.toLocaleString("es-GT")}`;

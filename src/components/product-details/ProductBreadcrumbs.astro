@@ -1,12 +1,7 @@
 ---
-import type { Product, ProductType } from "../../types/product";
+import type { ProductBreadcrumbsProps } from "../../type/product";
 
-interface Props {
-    product: Product;
-    type: ProductType;
-}
-
-const { product, type } = Astro.props;
+const { product, type }= Astro.props as ProductBreadcrumbsProps;
 
 const isVideogame = type === "videogame";
 const sectionLabel = isVideogame ? "Videojuegos" : "Productos";

@@ -1,15 +1,5 @@
 ---
-interface Props {
-  title?: string;
-  description?: string;
-  cover?: string;
-  tags?: string[];
-  date?: Date | string;
-  author?: string;
-  href?: string;
-  readingTime?: string;
-  slug?: string;
-}
+import type { BlogCardProps } from "../type/blog";
 
 const {
   title = "Sin título",
@@ -21,7 +11,7 @@ const {
   href = "#",
   readingTime = "",
   slug = "",
-} = Astro.props as Props;
+}= Astro.props as BlogCardProps;
 
 const category = tags[0] ?? "Blog";
 const normalizedCover = /^(https?:)?\/\//.test(cover) || cover.startsWith("/") ? cover : `/${cover}`;

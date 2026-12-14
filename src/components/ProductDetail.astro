@@ -1,18 +1,12 @@
 ---
-import type { Product, ProductType } from "../types/product";
+import type { ProductDetailProps } from "../type/product";
 import ProductBreadcrumbs from "./product-details/ProductBreadcrumbs.astro";
 import ProductGallery from "./product-details/ProductGallery.astro";
 import ProductInfo from "./product-details/ProductInfo.astro";
 import ProductSummary from "./product-details/ProductSummary.astro";
 import RelatedProducts from "./product-details/RelatedProducts.astro";
 
-interface Props {
-    product: Product;
-    type: ProductType;
-    related?: Product[];
-}
-
-const { product, type, related = [] } = Astro.props;
+const { product, type, related = [] }= Astro.props as ProductDetailProps;
 ---
 
 <div class="bg-(--bg-color)">

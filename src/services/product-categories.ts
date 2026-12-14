@@ -1,4 +1,4 @@
-import type { FilterNavItem } from "../types/filter";
+import type { FilterNavItem } from "../type/filter";
 import productCategoriesData from "../data/product-categories.json";
 
 // Use local by default, API if PUBLIC_API_URL is defined

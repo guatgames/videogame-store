@@ -1,14 +1,12 @@
 ---
 import Navbar from "../components/Navbar.astro";
 import Footer from "../components/Footer.astro";
-import type { LayoutProps } from "../types/layout";
-
-type Props = LayoutProps;
+import type { LayoutProps } from "../type/layout";
 
 const {
     title = "Videogame Store",
     description = "A videogame store built with Astro and TailwindCSS.",
-} = Astro.props;
+}= Astro.props as LayoutProps;
 
 import "../styles/global.css";
 ---

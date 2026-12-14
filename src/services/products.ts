@@ -1,4 +1,4 @@
-import type { Product } from "../types/product";
+import type { Product } from "../type/product";
 import productsData from "../data/products.json";
 
 // Use local by default and switch to API when PUBLIC_API_URL is set

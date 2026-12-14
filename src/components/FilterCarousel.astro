@@ -1,10 +1,7 @@
 ---
-interface Props {
-    label?: string;
-    className?: string;
-}
+import type { FilterCarouselProps } from "../type/filter";
 
-const { label = "Filtrar por categoría", className = "" } = Astro.props;
+const { label = "Filtrar por categoría", className = "" }= Astro.props as FilterCarouselProps;
 ---
 
 <div

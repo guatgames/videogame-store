@@ -1,9 +1,7 @@
 ---
-import type { ProductCardProps, ProductCategory, ProductPlatform } from "../types/product";
+import type { ProductCardProps, ProductCategory, ProductPlatform } from "../type/product";
 
-type Props = ProductCardProps;
-
-const { product, type } = Astro.props;
+const { product, type }= Astro.props as ProductCardProps;
 const { title, categories, rating, platforms, price, image } = product;
 
 // Keep relative image paths working from nested routes

@@ -1,9 +1,7 @@
-import type { Product, ProductType } from "../types/product";
+import type { Product, FeaturedRef } from "../type/product";
 import featuredData from "../data/featured.json";
 import { getProductById } from "./products";
 import { getVideogameById } from "./videogames";
-
-type FeaturedRef = { id: string; type: ProductType };
 
 const featuredItems = featuredData as FeaturedRef[];
 

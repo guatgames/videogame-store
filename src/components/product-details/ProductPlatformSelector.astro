@@ -1,12 +1,7 @@
 ---
-import type { ProductPlatform } from "../../types/product";
+import type { ProductPlatformSelectorProps } from "../../type/product";
 
-interface Props {
-    platforms: ProductPlatform[];
-    edition?: string;
-}
-
-const { platforms, edition = "estándar" } = Astro.props;
+const { platforms, edition = "estándar" }= Astro.props as ProductPlatformSelectorProps;
 ---
 
 {

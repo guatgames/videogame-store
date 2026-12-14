@@ -1,9 +1,7 @@
 ---
-import type { ContactInfoItem } from "../../types/contact";
+import type { ContactInfoItem } from "../../type/contact";
 
-type Props = ContactInfoItem;
-
-const { label, value, href, icon } = Astro.props;
+const { label, value, href, icon }= Astro.props as ContactInfoItem;
 
 const Tag = href ? "a" : "div";
 ---

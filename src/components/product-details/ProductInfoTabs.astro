@@ -1,11 +1,7 @@
 ---
-import type { Product, ProductDetailItem } from "../../types/product";
+import type { ProductDetailItem, ProductInfoTabsProps } from "../../type/product";
 
-interface Props {
-    product: Product;
-}
-
-const { product } = Astro.props;
+const { product }= Astro.props as ProductInfoTabsProps;
 
 // Accept both record and array shapes for product details
 const detailItems: ProductDetailItem[] = Array.isArray(product.details)

@@ -1,11 +1,7 @@
 ---
-import type { Product } from "../../types/product";
+import type { ProductSpecsProps } from "../../type/product";
 
-interface Props {
-    product: Product;
-}
-
-const { product } = Astro.props;
+const { product }= Astro.props as ProductSpecsProps;
 
 const primaryCategory = product.categories[0];
 const selectedPlatform = product.platforms[0]?.name ?? "—";

@@ -1,28 +1,13 @@
-import type { Product } from "../types/product";
+import type { Product } from "../type/product";
+import type { CartItem, Coupon } from "../type/cart";
+
+export type { CartItem, Coupon } from "../type/cart";
 
 export const CART_STORAGE_KEY = "videogame_store_cart";
 export const CART_COUPON_KEY = "videogame_store_coupon";
 export const CART_UPDATED_EVENT = "cart:updated";
 
-export interface CartItem {
-  id: string;
-  slug: string;
-  title: string;
-  image?: string;
-  price: number;
-  rating: number;
-  category: string;
-  platforms: string[];
-  quantity: number;
-  type?: "product" | "videogame";
-}
 
-export interface Coupon {
-  code: string;
-  label: string;
-  kind: "percent" | "fixed";
-  value: number;
-}
 
 export const COUPONS: Record<string, Coupon> = {
   GAMER10: {

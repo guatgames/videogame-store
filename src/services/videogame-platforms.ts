@@ -1,4 +1,4 @@
-import type { FilterNavItem } from "../types/filter";
+import type { FilterNavItem } from "../type/filter";
 import videogamePlatformsData from "../data/videogame-platforms.json";
 
 // Use local by default and switch to API when PUBLIC_API_URL is set

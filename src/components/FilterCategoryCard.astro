@@ -2,9 +2,7 @@
 import type {
     FilterCategoryCardProps,
     FilterPosition,
-} from "../types/filter";
-
-type Props = FilterCategoryCardProps;
+} from "../type/filter";
 
 const {
     name,
@@ -12,7 +10,7 @@ const {
     labelPosition = "bottom-left",
     iconPosition = "top-right",
     ariaLabel,
-}: Props = Astro.props;
+}= Astro.props as FilterCategoryCardProps;
 
 const iconPositionClasses: Partial<Record<FilterPosition, string>> = {
     "top-left": "top-0 left-0",

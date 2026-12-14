@@ -1,11 +1,7 @@
 ---
-import type { Product } from "../../types/product";
+import type { ProductGalleryProps } from "../../type/product";
 
-interface Props {
-    product: Product;
-}
-
-const { product } = Astro.props;
+const { product }= Astro.props as ProductGalleryProps;
 
 // Keep relative image paths working from nested routes
 const normalizeImage = (src?: string): string | undefined => {
