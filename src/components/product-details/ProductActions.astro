@@ -1,10 +1,19 @@
 ---
+import type { Product } from "../../types/product";
+
+interface Props {
+    product: Product;
+}
+
+const { product } = Astro.props;
+const productPayload = JSON.stringify(product);
 ---
 
 <div class="mt-7 flex flex-col gap-3">
     <button
         type="button"
         data-cart-button
+        data-product={productPayload}
         class="w-full bg-(--text-blue-primary) py-3 font-semibold text-(--color-white) transition-colors hover:bg-(--blue-accent) focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--text-blue-primary)"
     >
         Agregar al carrito
@@ -20,21 +29,34 @@
 </div>
 
 <script>
+    import { addToCart } from "../../utils/cart";
+    import type { Product } from "../../types/product";
+
     const cartButton =
         document.querySelector<HTMLButtonElement>("[data-cart-button]");
     const favoriteButton = document.querySelector<HTMLButtonElement>(
         "[data-favorite-button]",
     );
 
-    // Visual feedback only: there is no cart persistence yet
     if (cartButton) {
-        const defaultLabel: string = cartButton.textContent ?? "";
+        const defaultLabel: string = cartButton.textContent?.trim() || "Agregar al carrito";
 
         cartButton.addEventListener("click", (): void => {
-            cartButton.textContent = "¡Agregado!";
-            window.setTimeout((): void => {
-                cartButton.textContent = defaultLabel;
-            }, 1800);
+            const raw = cartButton.dataset.product;
+            if (!raw) return;
+
+            try {
+                const product = JSON.parse(raw) as Product;
+                addToCart(product, 1);
+                cartButton.textContent = "¡Agregado!";
+                cartButton.disabled = true;
+                window.setTimeout((): void => {
+                    cartButton.textContent = defaultLabel;
+                    cartButton.disabled = false;
+                }, 1200);
+            } catch (error) {
+                console.error("No se pudo agregar el producto al carrito", error);
+            }
         });
     }
 

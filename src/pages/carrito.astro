@@ -1,0 +1,407 @@
+---
+import MainLayout from "../layout/MainLayout.astro";
+---
+
+<MainLayout
+    title="Carrito de compra | Videogame Store"
+    description="Revisa tus productos antes de continuar con el pago."
+>
+    <div class="bg-(--bg-color)">
+        <section class="mx-auto max-w-7xl px-4 py-8 sm:px-6 sm:py-10">
+            <header class="flex flex-col gap-4 md:flex-row md:items-start md:justify-between">
+                <div>
+                    <p class="text-xs font-semibold uppercase tracking-[0.18em] text-(--text-blue-primary)">Tu compra</p>
+                    <h1 class="mt-2 text-3xl font-bold text-(--color-white) sm:text-4xl">Carrito de compra</h1>
+                    <p class="mt-2 max-w-2xl text-sm text-(--text-grey-primary) sm:text-base">
+                        Revisa tus productos antes de continuar con el pago.
+                    </p>
+                </div>
+                <a
+                    href="/products"
+                    class="inline-flex w-full items-center justify-center border border-(--border-color) bg-transparent px-5 py-3 text-sm font-semibold text-(--color-white) transition-colors hover:border-(--text-blue-primary) hover:text-(--text-blue-primary) focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--text-blue-primary) md:w-auto"
+                >
+                    Seguir comprando
+                </a>
+            </header>
+
+            <div id="cart-empty" class="mt-10 hidden border border-(--border-color) bg-(--color-cards) px-6 py-14 text-center">
+                <div class="mx-auto flex h-16 w-16 items-center justify-center border border-(--border-color) bg-(--bg-color) text-(--text-blue-primary)">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="h-8 w-8" fill="currentColor" aria-hidden="true">
+                        <path d="M5.59,21.41Q5,20.83 5,20t0.59-1.41T7,18q0.83,0 1.41,0.59Q9,19.18 9,20T8.41,21.41Q7.83,22 7,22T5.59,21.41Zm10,0Q15,20.83 15,20t0.59-1.41T17,18t1.41,0.59Q19,19.18 19,20t-0.59,1.41T17,22t-1.41-0.59ZM6.15,6l2.4,5h7L18.3,6H6.15ZM5.2,4H19.95q0.57,0 0.88,0.51t0.02,1.04l-3.55,6.4q-0.27,0.5-0.74,0.78T15.55,13H8.1L7,15H19v2H7q-1.13,0-1.7-0.99q-0.58-0.99-0.05-1.96L6.6,11.6L3,4H1V2H4.25L5.2,4Zm3.35,7h7h-7Z"/>
+                    </svg>
+                </div>
+                <h2 class="mt-6 text-2xl font-bold text-(--color-white)">Tu carrito está vacío</h2>
+                <p class="mx-auto mt-3 max-w-md text-sm text-(--text-grey-primary)">
+                    Aún no has agregado productos. Explora el catálogo y encuentra tu próxima aventura.
+                </p>
+                <a
+                    href="/videogames"
+                    class="mt-7 inline-flex items-center justify-center bg-[#3B66F5] px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-(--blue-accent) focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--text-blue-primary)"
+                >
+                    Explorar catálogo
+                </a>
+            </div>
+
+            <div id="cart-layout" class="mt-8 grid gap-6 lg:grid-cols-12 lg:items-start">
+                <div class="lg:col-span-8">
+                    <div class="mb-4 flex items-center justify-between gap-4">
+                        <h2 id="cart-products-heading" class="text-lg font-semibold text-(--color-white)">Productos (0)</h2>
+                        <p class="text-xs text-(--text-grey-secondary)">Gestiona tu pedido antes del pago</p>
+                    </div>
+
+                    <div id="cart-items" class="grid gap-5 md:grid-cols-2 xl:grid-cols-3"></div>
+
+                    <div id="cart-notes" class="mt-6 space-y-1 text-xs text-(--text-grey-secondary)">
+                        <p>Precios en quetzales (GTQ).</p>
+                        <p>Puedes modificar las cantidades o eliminar productos antes de pagar.</p>
+                    </div>
+                </div>
+
+                <aside class="lg:col-span-4 lg:sticky lg:top-6">
+                    <div class="border border-(--border-color) bg-(--color-cards) p-5 sm:p-6">
+                        <h2 class="text-xl font-bold text-(--color-white)">Resumen del pedido</h2>
+
+                        <div class="mt-6 space-y-4 text-sm">
+                            <div class="flex items-center justify-between gap-4">
+                                <span id="summary-subtotal-label" class="text-(--text-grey-primary)">Subtotal (0 productos)</span>
+                                <span id="summary-subtotal" class="font-semibold text-(--color-white)">Q0</span>
+                            </div>
+                            <div class="flex items-start justify-between gap-4">
+                                <span class="text-(--text-grey-primary)">Envío</span>
+                                <span class="text-right font-medium text-(--color-white)">Por calcular</span>
+                            </div>
+                            <p class="text-xs leading-relaxed text-(--text-grey-secondary)">
+                                El costo de envío se calcula al ingresar tu dirección.
+                            </p>
+                        </div>
+
+                        <div class="mt-6 border-t border-(--border-color) pt-6">
+                            <label for="coupon-code" class="block text-sm font-medium text-(--color-white)">
+                                ¿Tienes un cupón de descuento?
+                            </label>
+                            <div class="mt-3 flex flex-col gap-2 sm:flex-row">
+                                <input
+                                    id="coupon-code"
+                                    type="text"
+                                    inputmode="text"
+                                    autocomplete="off"
+                                    placeholder="Código de cupón"
+                                    class="min-w-0 flex-1 border border-(--border-color) bg-(--bg-color) px-3 py-3 text-sm text-(--color-white) placeholder:text-(--text-grey-secondary) focus:border-(--text-blue-primary) focus:outline-none"
+                                />
+                                <button
+                                    id="apply-coupon"
+                                    type="button"
+                                    class="border border-(--border-color) bg-transparent px-5 py-3 text-sm font-semibold text-(--color-white) transition-colors hover:border-(--text-blue-primary) hover:text-(--text-blue-primary) focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--text-blue-primary)"
+                                >
+                                    Aplicar
+                                </button>
+                            </div>
+                            <p id="coupon-feedback" class="mt-2 min-h-[1.25rem] text-xs text-(--text-grey-secondary)"></p>
+                            <div id="discount-row" class="mt-3 hidden items-center justify-between gap-4 text-sm">
+                                <span class="text-(--text-grey-primary)">Descuento</span>
+                                <span id="summary-discount" class="font-semibold text-[#7DD3A8]">-Q0</span>
+                            </div>
+                        </div>
+
+                        <div class="mt-6 border-t border-(--border-color) pt-6">
+                            <div class="flex items-end justify-between gap-4">
+                                <span class="text-base font-semibold text-(--color-white)">Total</span>
+                                <span id="summary-total" class="text-3xl font-bold text-(--color-white)">Q0</span>
+                            </div>
+                            <p class="mt-2 text-xs text-(--text-grey-secondary)">Más gastos de envío, si corresponden.</p>
+
+                            <button
+                                id="checkout-btn"
+                                type="button"
+                                class="mt-6 w-full bg-[#3B66F5] px-5 py-3.5 text-sm font-semibold text-white transition-colors hover:bg-(--blue-accent) focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--text-blue-primary) disabled:cursor-not-allowed disabled:opacity-60"
+                            >
+                                Continuar con el pago
+                            </button>
+                            <p id="checkout-feedback" class="mt-3 min-h-[1.25rem] text-xs text-(--text-grey-secondary)"></p>
+                            <p class="mt-2 text-xs leading-relaxed text-(--text-grey-secondary)">
+                                Revisa tus datos y el método de pago en el siguiente paso.
+                            </p>
+                        </div>
+                    </div>
+                </aside>
+            </div>
+        </section>
+    </div>
+</MainLayout>
+
+<script>
+    import {
+        formatGTQ,
+        getCart,
+        getCartCount,
+        getCartSubtotal,
+        getCartTotal,
+        getCoupon,
+        getDiscountAmount,
+        getStoredCouponCode,
+        removeFromCart,
+        saveCart,
+        setStoredCouponCode,
+        updateQuantity,
+        CART_UPDATED_EVENT,
+        type CartItem,
+    } from "../utils/cart";
+
+    const itemsRoot = document.getElementById("cart-items");
+    const emptyState = document.getElementById("cart-empty");
+    const layout = document.getElementById("cart-layout");
+    const productsHeading = document.getElementById("cart-products-heading");
+    const subtotalLabel = document.getElementById("summary-subtotal-label");
+    const subtotalEl = document.getElementById("summary-subtotal");
+    const totalEl = document.getElementById("summary-total");
+    const discountRow = document.getElementById("discount-row");
+    const discountEl = document.getElementById("summary-discount");
+    const couponInput = document.getElementById("coupon-code") as HTMLInputElement | null;
+    const couponFeedback = document.getElementById("coupon-feedback");
+    const applyCouponBtn = document.getElementById("apply-coupon");
+    const checkoutBtn = document.getElementById("checkout-btn") as HTMLButtonElement | null;
+    const checkoutFeedback = document.getElementById("checkout-feedback");
+
+    let appliedCouponCode = getStoredCouponCode();
+
+    function escapeHtml(value: string): string {
+        return value
+            .replace(/&/g, "&amp;")
+            .replace(/</g, "&lt;")
+            .replace(/>/g, "&gt;")
+            .replace(/\"/g, "&quot;")
+            .replace(/'/g, "&#39;");
+    }
+
+    function productHref(item: CartItem): string {
+        const base = item.type === "videogame" ? "/videogames" : "/products";
+        return `${base}/${encodeURIComponent(item.slug)}`;
+    }
+
+    function platformLabel(platforms: string[]): string {
+        return platforms.length ? platforms.join(" - ") : "No especificada";
+    }
+
+    function renderItem(item: CartItem): string {
+        const image = item.image
+            ? `<img src="${escapeHtml(item.image)}" alt="${escapeHtml(item.title)}" class="h-full w-full object-contain object-center" loading="lazy" decoding="async" />`
+            : `<div class="flex h-full w-full items-center justify-center text-(--text-grey-secondary)">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" class="h-10 w-10" aria-hidden="true">
+                        <rect x="3" y="4" width="18" height="16" rx="2"></rect>
+                        <circle cx="9" cy="10" r="2"></circle>
+                        <path d="m21 15-4.5-4.5L9 18"></path>
+                    </svg>
+               </div>`;
+
+        const qtyLabel = item.quantity === 1 ? "1 unidad" : `${item.quantity} unidades`; 
+        return `
+        <article class="border border-(--border-color) bg-(--color-cards)" data-cart-item="${escapeHtml(item.id)}">
+            <div class="flex md:block">
+                <a href="${productHref(item)}" class="flex w-28 shrink-0 items-center justify-center bg-white p-2 sm:w-32 md:aspect-[4/4.6] md:w-full md:p-5" aria-label="Ver ${escapeHtml(item.title)}">
+                    <div class="h-28 w-full sm:h-32 md:h-full md:min-h-[220px]">${image}</div>
+                </a>
+
+                <div class="flex min-w-0 flex-1 flex-col p-3 sm:p-4">
+                    <h3 class="text-base font-bold leading-snug text-(--color-white) sm:text-lg">
+                        <a href="${productHref(item)}" class="hover:text-(--text-blue-primary) transition-colors">${escapeHtml(item.title)}</a>
+                    </h3>
+
+                    <div class="mt-2 flex items-center justify-between gap-3">
+                        <span class="inline-flex max-w-full items-center bg-(--text-blue-thirds) px-2 py-1 text-[10px] font-semibold uppercase tracking-wide text-(--text-blue-primary)">
+                            ${escapeHtml(item.category)}
+                        </span>
+                        <span class="flex shrink-0 items-center gap-1 text-xs font-semibold text-(--text-blue-primary)" aria-label="Calificación ${item.rating.toFixed(1)} de 5">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" class="h-3.5 w-3.5" aria-hidden="true">
+                                <path d="M10 1.5l2.6 5.27 5.82.85-4.21 4.1.99 5.79L10 14.77l-5.2 2.74.99-5.79-4.21-4.1 5.82-.85L10 1.5z"></path>
+                            </svg>
+                            ${item.rating.toFixed(1)}
+                        </span>
+                    </div>
+
+                    <div class="mt-3 border-t border-(--border-color) pt-3">
+                        <div class="flex items-end justify-between gap-3">
+                            <div class="min-w-0">
+                                <p class="text-[11px] text-(--text-grey-secondary)">Plataforma</p>
+                                <p class="mt-1 truncate text-xs text-(--text-grey-primary) sm:text-sm">${escapeHtml(platformLabel(item.platforms))}</p>
+                            </div>
+                            <p class="shrink-0 text-xl font-bold text-(--color-white)">${formatGTQ(item.price)}</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="border-t border-(--border-color) px-3 py-3 sm:px-4">
+                <div class="flex items-center justify-between gap-3">
+                    <span class="text-sm text-(--text-grey-primary)">Cantidad</span>
+                    <div class="inline-flex items-center border border-(--border-color) bg-(--bg-color)">
+                        <button
+                            type="button"
+                            class="h-9 w-9 text-lg text-(--color-white) transition-colors hover:bg-white/5 hover:text-(--text-blue-primary) focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-(--text-blue-primary)"
+                            data-qty-action="decrease"
+                            data-id="${escapeHtml(item.id)}"
+                            aria-label="Disminuir cantidad de ${escapeHtml(item.title)}"
+                        >−</button>
+                        <span class="min-w-10 px-2 text-center text-sm font-semibold text-(--color-white)" aria-live="polite">${item.quantity}</span>
+                        <button
+                            type="button"
+                            class="h-9 w-9 text-lg text-(--color-white) transition-colors hover:bg-white/5 hover:text-(--text-blue-primary) focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-(--text-blue-primary)"
+                            data-qty-action="increase"
+                            data-id="${escapeHtml(item.id)}"
+                            aria-label="Aumentar cantidad de ${escapeHtml(item.title)}"
+                        >+</button>
+                    </div>
+                </div>
+                <div class="mt-3 flex items-center justify-between gap-3">
+                    <p class="text-xs text-(--text-grey-secondary)">${qtyLabel}</p>
+                    <button
+                        type="button"
+                        class="text-xs font-medium text-(--text-grey-primary) underline decoration-transparent underline-offset-4 transition-colors hover:text-(--text-blue-primary) hover:decoration-current focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--text-blue-primary)"
+                        data-remove-id="${escapeHtml(item.id)}"
+                        aria-label="Eliminar ${escapeHtml(item.title)} del carrito"
+                    >
+                        Eliminar
+                    </button>
+                </div>
+            </div>
+        </article>`;
+    }
+
+    function setCouponFeedback(message: string, tone: "muted" | "success" | "error" = "muted"): void {
+        if (!couponFeedback) return;
+        couponFeedback.textContent = message;
+        couponFeedback.className = "mt-2 min-h-[1.25rem] text-xs " + (
+            tone === "success"
+                ? "text-[#7DD3A8]"
+                : tone === "error"
+                    ? "text-[#F29B9B]"
+                    : "text-(--text-grey-secondary)"
+        );
+    }
+
+    function syncCouponInput(): void {
+        if (couponInput) couponInput.value = appliedCouponCode;
+    }
+
+    function render(): void {
+        const items = getCart();
+        const count = getCartCount(items);
+        const subtotal = getCartSubtotal(items);
+        const discount = getDiscountAmount(subtotal, appliedCouponCode);
+        const total = getCartTotal(subtotal, appliedCouponCode);
+        const coupon = getCoupon(appliedCouponCode);
+
+        if (itemsRoot) itemsRoot.innerHTML = items.map(renderItem).join("");
+        if (productsHeading) productsHeading.textContent = `Productos (${count})`;
+        if (subtotalLabel) subtotalLabel.textContent = `Subtotal (${count} ${count === 1 ? "producto" : "productos"})`;
+        if (subtotalEl) subtotalEl.textContent = formatGTQ(subtotal);
+        if (totalEl) totalEl.textContent = formatGTQ(total);
+
+        if (discountRow && discountEl) {
+            if (discount > 0 && coupon) {
+                discountRow.classList.remove("hidden");
+                discountRow.classList.add("flex");
+                discountEl.textContent = `-${formatGTQ(discount)}`;
+            } else {
+                discountRow.classList.add("hidden");
+                discountRow.classList.remove("flex");
+                discountEl.textContent = "-Q0";
+            }
+        }
+
+        const isEmpty = items.length === 0;
+        emptyState?.classList.toggle("hidden", !isEmpty);
+        layout?.classList.toggle("hidden", isEmpty);
+        if (checkoutBtn) checkoutBtn.disabled = isEmpty;
+
+        if (appliedCouponCode) {
+            if (coupon && discount > 0) {
+                setCouponFeedback(`Cupón aplicado: ${coupon.code} (${coupon.label}).`, "success");
+            } else if (coupon && discount === 0) {
+                setCouponFeedback(`Cupón ${coupon.code} válido, pero no aplica a un carrito vacío.`, "muted");
+            } else {
+                setCouponFeedback("El cupón guardado ya no es válido.", "error");
+            }
+        } else {
+            setCouponFeedback("Prueba con GAMER10 o BIENVENIDO50.", "muted");
+        }
+    }
+
+    function applyCoupon(): void {
+        const code = (couponInput?.value ?? "").trim().toUpperCase();
+        if (!code) {
+            appliedCouponCode = "";
+            setStoredCouponCode("");
+            setCouponFeedback("Ingresa un código de cupón.", "error");
+            render();
+            return;
+        }
+
+        const coupon = getCoupon(code);
+        if (!coupon) {
+            appliedCouponCode = "";
+            setStoredCouponCode("");
+            setCouponFeedback("Cupón inválido. Revisa el código e inténtalo de nuevo.", "error");
+            render();
+            return;
+        }
+
+        appliedCouponCode = coupon.code;
+        setStoredCouponCode(coupon.code);
+        if (couponInput) couponInput.value = coupon.code;
+        render();
+    }
+
+    itemsRoot?.addEventListener("click", (event) => {
+        const target = event.target;
+        if (!(target instanceof HTMLElement)) return;
+
+        const removeBtn = target.closest<HTMLButtonElement>("[data-remove-id]");
+        if (removeBtn?.dataset.removeId) {
+            removeFromCart(removeBtn.dataset.removeId);
+            render();
+            return;
+        }
+
+        const qtyBtn = target.closest<HTMLButtonElement>("[data-qty-action]");
+        if (qtyBtn?.dataset.id && qtyBtn.dataset.qtyAction) {
+            const delta = qtyBtn.dataset.qtyAction === "increase" ? 1 : -1;
+            const items = getCart();
+            const item = items.find((entry) => entry.id === qtyBtn.dataset.id);
+            if (!item) return;
+            // Keep minimum at 1 for "-" to match cart UX; removal is explicit via "Eliminar".
+            if (delta === -1 && item.quantity <= 1) return;
+            updateQuantity(qtyBtn.dataset.id, delta);
+            render();
+        }
+    });
+
+    applyCouponBtn?.addEventListener("click", applyCoupon);
+    couponInput?.addEventListener("keydown", (event) => {
+        if (event.key === "Enter") {
+            event.preventDefault();
+            applyCoupon();
+        }
+    });
+
+    checkoutBtn?.addEventListener("click", () => {
+        if (getCartCount() === 0) return;
+        if (checkoutFeedback) {
+            checkoutFeedback.textContent = "El flujo de pago se conectará en el siguiente paso.";
+            checkoutFeedback.className = "mt-3 min-h-[1.25rem] text-xs text-(--text-blue-primary)";
+        }
+    });
+
+    window.addEventListener(CART_UPDATED_EVENT, () => render());
+    window.addEventListener("storage", (event) => {
+        if (event.key === "videogame_store_cart" || event.key === "videogame_store_coupon") {
+            appliedCouponCode = getStoredCouponCode();
+            syncCouponInput();
+            render();
+        }
+    });
+
+    syncCouponInput();
+    // Normalize any legacy/stale shape.
+    saveCart(getCart());
+    render();
+</script>
